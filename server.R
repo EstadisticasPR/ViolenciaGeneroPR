@@ -2455,8 +2455,6 @@ server <- function(input, output, session) {
   # Crear Card con Fuentes
   output$dataTableUI_poli_Malt  <- renderUI({
     if (input$showTable_poli_Malt ) {
-      hyperlinks <- c("https://www.dsp.pr.gov/negociados/negociado-de-la-policia-de-puerto-rico")
-      texts <- c("Policía de Puerto Rico")
       
       tags$div(
         class = "card",
@@ -2469,14 +2467,12 @@ server <- function(input, output, session) {
             style = "width: 98%; max-width: 800px; overflow-x: auto;",  
             DTOutput("dataTable_poli_Malt")
           )
-        ),
-        
-        createFuenteDiv(hyperlinks, texts)
+        )
       )
     }
   })
   
-  #### Tab con datos de victimas y agresores de delitos sexuales por sexo (npprDS_totales, npprDS_victima y npprDS_ofensores) ####
+  #### NO SE USA Tab con datos de victimas y agresores de delitos sexuales por sexo (npprDS_totales, npprDS_victima y npprDS_ofensores) ####
   # # Filtrar el conjunto de datos según los valores seleccionados del el grupo de edad y año
   # npprDS_totales_filt <- reactive({
   #   filter(npprDS_totales,
@@ -2910,7 +2906,7 @@ server <- function(input, output, session) {
   
   
   
-  # #### Gráfica de barras: víctimas de delitos sexuales por sexo ####
+  ### Gráfica de barras: víctimas de delitos sexuales por sexo ###
   
   output$barPlot_npprDS_victima <- renderPlotly({
     
@@ -3008,12 +3004,6 @@ server <- function(input, output, session) {
     
     if (isTRUE(input$showTable_npprDS_victimas)) {
       
-      hyperlinks <- c(
-        "https://www.dsp.pr.gov/negociados/negociado-de-la-policia-de-puerto-rico"
-      )
-      
-      texts <- c("Policía de Puerto Rico")
-      
       tags$div(
         class = "card",
         style = paste(
@@ -3042,9 +3032,7 @@ server <- function(input, output, session) {
             
             DTOutput("dataTable_npprDS_victimas")
           )
-        ),
-        
-        createFuenteDiv(hyperlinks, texts)
+        )
       )
     }
   })
@@ -3238,8 +3226,6 @@ server <- function(input, output, session) {
   
   ### GRÁFICA DE BARRAS: OFENSORES POR GRUPO DE EDAD ###
   
-  # #### Gráfica de barras: ofensores de delitos sexuales por sexo ####
-  
   output$barPlot_npprDS_ofensores <- renderPlotly({
     
     # Verificar si hay opciones seleccionadas
@@ -3335,12 +3321,6 @@ server <- function(input, output, session) {
     
     if (isTRUE(input$showTable_npprDS_ofensores)) {
       
-      hyperlinks <- c(
-        "https://www.dsp.pr.gov/negociados/negociado-de-la-policia-de-puerto-rico"
-      )
-      
-      texts <- c("Policía de Puerto Rico")
-      
       tags$div(
         class = "card",
         style = paste(
@@ -3369,9 +3349,7 @@ server <- function(input, output, session) {
             
             DTOutput("dataTable_npprDS_ofensores")
           )
-        ),
-        
-        createFuenteDiv(hyperlinks, texts)
+        )
       )
     }
   })
@@ -3696,9 +3674,6 @@ server <- function(input, output, session) {
   # Crear Card con Fuentes
   output$dataTableUI_npprDS_victimas_agrupados  <- renderUI({
     if (input$showTable_npprDS_victimas_agrupados) {
-      hyperlinks <- c("https://www.dsp.pr.gov/negociados/negociado-de-la-policia-de-puerto-rico")
-      texts <- c("Policía de Puerto Rico")
-      
       tags$div(
         class = "card",
         style = "padding: 10px; width: 98%; margin: 10px auto; border: 1px solid #ddd; border-radius: 5px; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);",  # Usar margin: 10px auto para centrar el card
@@ -3710,9 +3685,7 @@ server <- function(input, output, session) {
             style = "width: 98%; max-width: 800px; overflow-x: auto;",  
             DTOutput("dataTable_npprDS_victimas_agrupados")
           )
-        ),
-        
-        createFuenteDiv(hyperlinks, texts)
+        )
       )
     }
   })

@@ -1,3 +1,4 @@
+
 // =============================================================================
 // Manejadores del mapa Leaflet
 // =============================================================================
@@ -17,11 +18,47 @@ window.MapHandlers = {
 
 
     // =====================================================
-    // DETECTAR DISPOSITIVO
+    // CONFIGURACIÓN
     // =====================================================
 
     function esMovil() {
       return window.innerWidth <= 600;
+    }
+
+    var zoomInicial = null;
+
+    var minZoom = null;
+    var maxZoom = null;
+
+
+    // =====================================================
+    // ESTABLECER LÍMITES DE ZOOM
+    // =====================================================
+
+    function configurarZoom() {
+
+      zoomInicial = map.getZoom();
+
+      minZoom = zoomInicial - 1;
+      maxZoom = zoomInicial + 1;
+
+      map.setMinZoom(minZoom);
+      map.setMaxZoom(maxZoom);
+
+      // Evitar que el zoom actual quede fuera de los límites
+      if (map.getZoom() < minZoom) {
+        map.setZoom(minZoom, { animate: false });
+      }
+
+      if (map.getZoom() > maxZoom) {
+        map.setZoom(maxZoom, { animate: false });
+      }
+
+      console.log(
+        "Zoom inicial:", zoomInicial,
+        "| Min:", minZoom,
+        "| Max:", maxZoom
+      );
     }
 
 
@@ -35,29 +72,15 @@ window.MapHandlers = {
         animate: false
       });
 
-
-      // ---------------------------------------------------
-      // MÓVIL
-      // ---------------------------------------------------
-
       if (esMovil()) {
 
         map.setView(
           [18.20, -66.50],
           8,
-          {
-            animate: false
-          }
+          { animate: false }
         );
 
-      }
-
-
-      // ---------------------------------------------------
-      // DESKTOP
-      // ---------------------------------------------------
-
-      else {
+      } else {
 
         map.fitBounds(
           islandBounds,
@@ -69,36 +92,8 @@ window.MapHandlers = {
 
       }
 
-
-      // ===================================================
-      // OBTENER EL ZOOM REAL
-      // ===================================================
-
-      var zoomInicial = map.getZoom();
-
-
-      // ===================================================
-      // LIMITES RELATIVOS
-      // ===================================================
-
-      map.setMinZoom(
-        zoomInicial - 1
-      );
-
-      map.setMaxZoom(
-        zoomInicial + 1
-      );
-
-
-      console.log(
-        "Zoom inicial:",
-        zoomInicial,
-        " | Min:",
-        zoomInicial - 1,
-        " | Max:",
-        zoomInicial + 1
-      );
-
+      // Aplicar límites inmediatamente después de la vista
+      configurarZoom();
     }
 
 
@@ -125,21 +120,19 @@ window.MapHandlers = {
 
     if (window.ResizeObserver) {
 
-      var resizeObserver =
-        new ResizeObserver(function() {
+      var resizeObserver = new ResizeObserver(function() {
 
-          clearTimeout(resizeTimeout);
+        clearTimeout(resizeTimeout);
 
-          resizeTimeout = setTimeout(function() {
+        resizeTimeout = setTimeout(function() {
 
-            map.invalidateSize({
-              animate: false
-            });
+          map.invalidateSize({
+            animate: false
+          });
 
-          }, 200);
+        }, 200);
 
-        });
-
+      });
 
       resizeObserver.observe(
         map.getContainer()
@@ -154,19 +147,15 @@ window.MapHandlers = {
 
     function updateInfo(id) {
 
-      var box =
-        document.getElementById('info_box');
+      var box = document.getElementById('info_box');
 
       if (!box) return;
 
-
       if (id) {
 
-        var t =
-          cfg.totals[id] != null
-            ? cfg.totals[id]
-            : 0;
-
+        var t = cfg.totals[id] != null
+          ? cfg.totals[id]
+          : 0;
 
         box.innerHTML =
           '<b>Región Policiaca: ' +
@@ -176,9 +165,7 @@ window.MapHandlers = {
           ': ' +
           t;
 
-      }
-
-      else {
+      } else {
 
         box.innerHTML =
           '<b>' +
@@ -202,26 +189,19 @@ window.MapHandlers = {
         layer.options.layerId
       ) {
 
-        layer.on(
-          'mouseover',
-          function() {
+        layer.on('mouseover', function() {
 
-            updateInfo(
-              this.options.layerId
-            );
+          updateInfo(
+            this.options.layerId
+          );
 
-          }
-        );
+        });
 
+        layer.on('mouseout', function() {
 
-        layer.on(
-          'mouseout',
-          function() {
+          updateInfo(null);
 
-            updateInfo(null);
-
-          }
-        );
+        });
 
       }
 
@@ -232,121 +212,71 @@ window.MapHandlers = {
     // BOTÓN RESET
     // =====================================================
 
-    var ResetControl =
-      L.Control.extend({
+    var ResetControl = L.Control.extend({
 
-        options: {
-          position: 'topleft'
-        },
+      options: {
+        position: 'topleft'
+      },
 
+      onAdd: function() {
 
-        onAdd: function() {
+        var btn = L.DomUtil.create(
+          'button',
+          'leaflet-bar reset-map-btn'
+        );
 
-          var btn =
-            L.DomUtil.create(
-              'button',
-              'leaflet-bar reset-map-btn'
+        btn.innerHTML = '⌂';
+
+        btn.title = 'Volver a la vista inicial';
+
+        btn.style.cssText =
+          'width:34px;' +
+          'height:34px;' +
+          'cursor:pointer;' +
+          'font-size:16px;' +
+          'background:#fff;' +
+          'border:none;';
+
+        L.DomEvent.disableClickPropagation(btn);
+
+        L.DomEvent.on(btn, 'click', function(e) {
+
+          L.DomEvent.stop(e);
+
+          map.invalidateSize({
+            animate: false
+          });
+
+          if (esMovil()) {
+
+            map.setView(
+              [18.20, -66.50],
+              8,
+              { animate: false }
             );
 
+          } else {
 
-          btn.innerHTML = '⌂';
-
-          btn.title =
-            'Volver a la vista inicial';
-
-
-          btn.style.cssText =
-            'width:34px;' +
-            'height:34px;' +
-            'cursor:pointer;' +
-            'font-size:16px;' +
-            'background:#fff;' +
-            'border:none;';
-
-
-          L.DomEvent.on(
-            btn,
-            'click',
-            function(e) {
-
-              L.DomEvent.stop(e);
-
-
-              map.invalidateSize({
+            map.fitBounds(
+              islandBounds,
+              {
+                padding: [10, 10],
                 animate: false
-              });
-
-
-              // =========================================
-              // RESTAURAR VISTA
-              // =========================================
-
-              if (esMovil()) {
-
-                map.setView(
-                  [18.20, -66.50],
-                  7,
-                  {
-                    animate: true
-                  }
-                );
-
               }
+            );
 
-              else {
+          }
 
-                map.fitBounds(
-                  islandBounds,
-                  {
-                    padding: [10, 10],
-                    animate: true
-                  }
-                );
+          // Recalcular límites después de restaurar la vista
+          configurarZoom();
 
-              }
+        });
 
+        return btn;
 
-              // =========================================
-              // RECALCULAR LIMITES
-              // =========================================
+      }
 
-              setTimeout(function() {
-
-                var zoomInicial =
-                  map.getZoom();
-
-
-                map.setMinZoom(
-                  zoomInicial - 1
-                );
-
-
-                map.setMaxZoom(
-                  zoomInicial + 1
-                );
-
-
-                console.log(
-                  "RESET → Zoom:",
-                  zoomInicial,
-                  " | Min:",
-                  zoomInicial - 1,
-                  " | Max:",
-                  zoomInicial + 1
-                );
-
-              }, 300);
-
-            }
-          );
-
-
-          return btn;
-
-        }
-
-      });
-
+    });
 
     map.addControl(
       new ResetControl()

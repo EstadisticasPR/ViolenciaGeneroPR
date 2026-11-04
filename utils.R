@@ -1866,8 +1866,6 @@ createPickerFilter <- function(label, choices, selected = NULL, id) {
 }
 
 #### createPickerFilter_region ####
-
-#### createPickerFilter_region ####
 createPickerFilter_region <- function(label, choices, selected = NULL, id) {
   
   # Limpia las opciones: quita duplicados y las ordena.
@@ -2774,8 +2772,18 @@ renderHeatmap_facets <- function(data,
 renderMap <- function(data, value_col, value_col_region, map_zoom, 
                       municipios_geo) {
   
+  # =====================================================
   # CARTO BASEMAP
+  # =====================================================
+  
   carto_api_key <- Sys.getenv("CARTO_API_KEY")
+  
+  if (carto_api_key == "") {
+    warning(
+      "CARTO_API_KEY no está configurada. ",
+      "Verifica el archivo .Renviron."
+    )
+  }
   
   carto_positron_url <- paste0(
     "https://{s}.basemaps.cartocdn.com/rastertiles/",
@@ -2790,48 +2798,105 @@ renderMap <- function(data, value_col, value_col_region, map_zoom,
     'target="_blank">CARTO</a>'
   )
   
+  
+  # =====================================================
+  # CONFIGURACIÓN DE MAP HANDLERS
+  # =====================================================
+  
+  map_handlers <- "
+    function(el, x) {
+
+      var map = this;
+
+      if (window.MapHandlers) {
+
+        MapHandlers.init(map, {
+
+          bounds: [
+            [17.85, -67.30],
+            [18.55, -65.20]
+          ],
+
+          totals: {},
+
+          legendTitle: 'Casos',
+
+          infoTitle: 'Regiones'
+
+        });
+
+      }
+
+    }
+  "
+  
+  
+  # =====================================================
+  # MAPA BASE
+  # =====================================================
+  
+  mapa_base <- leaflet() %>%
+    
+    setView(
+      lng = -66.5,
+      lat = 18.2,
+      zoom = map_zoom
+    ) %>%
+    
+    addTiles(
+      urlTemplate = carto_positron_url,
+      attribution = carto_attribution,
+      options = tileOptions(
+        subdomains = "abcd",
+        maxZoom = 20
+      )
+    )
+  
+  
+  # =====================================================
   # VERIFICAR DATOS
+  # =====================================================
   
   if (
+    is.null(data) ||
     nrow(data) == 0 ||
     !value_col %in% colnames(data) ||
     !value_col_region %in% colnames(data)
   ) {
+    
     return(
-      leaflet() %>%
-        addTiles()
+      mapa_base %>%
+        htmlwidgets::onRender(map_handlers)
     )
+    
   }
   
-  # Valores dinámicos
-  values <- data[[value_col]]
+  
+  # =====================================================
+  # PREPARAR DATOS
+  # =====================================================
+  
+  values <- suppressWarnings(
+    as.numeric(data[[value_col]])
+  )
+  
   regiones <- data[[value_col_region]]
   
-  # Convertir a numérico si fuera necesario
-  values <- as.numeric(values)
   
+  # =====================================================
   # ESCALA DE COLORES
+  # =====================================================
   
   min_val <- min(values, na.rm = TRUE)
   max_val <- max(values, na.rm = TRUE)
   
   if (!is.finite(min_val) || !is.finite(max_val)) {
+    
     return(
-      leaflet() %>%
-        setView(
-          lng = -66.5,
-          lat = 18.2,
-          zoom = map_zoom
-        ) %>%
-        addTiles(
-          urlTemplate = carto_positron_url,
-          attribution = carto_attribution,
-          options = tileOptions(
-            subdomains = "abcd",
-            maxZoom = 20
-          )
-        )
+      mapa_base %>%
+        htmlwidgets::onRender(map_handlers)
     )
+    
   }
   
   rango <- max_val - min_val
@@ -2839,10 +2904,15 @@ renderMap <- function(data, value_col, value_col_region, map_zoom,
   num_bins <- 3
   
   if (rango < num_bins) {
+    
     step <- 1
+    
     max_val <- min_val + (num_bins - 1) * step
+    
   } else {
+    
     step <- ceiling(rango / num_bins)
+    
   }
   
   bins <- seq(
@@ -2852,8 +2922,13 @@ renderMap <- function(data, value_col, value_col_region, map_zoom,
   )
   
   if (length(bins) < 2) {
+    
     bins <- c(min_val, min_val + step)
+    
   }
+  
+  
+  # PALETA VIOLETA
   
   violet_colors <- c(
     "#f9f5ff",
@@ -2876,24 +2951,39 @@ renderMap <- function(data, value_col, value_col_region, map_zoom,
     na.color = "transparent"
   )
   
-  # LABELS
+  
+  # =====================================================
+  # LABELS INTERACTIVOS
+  # =====================================================
   
   labels <- paste0(
     value_col_region, ": ", regiones,
     "<br>",
-    value_col, ": ", values
+    value_col, ": ",
+    format(
+      values,
+      big.mark = ",",
+      decimal.mark = ".",
+      scientific = FALSE,
+      trim = TRUE
+    )
   ) %>%
     lapply(htmltools::HTML)
   
-  # MAPA
   
-  leaflet(data) %>%
+  # =====================================================
+  # CREAR MAPA COROPLÉTICO
+  # =====================================================
+  
+  mapa <- leaflet(data) %>%
+    
     setView(
       lng = -66.5,
       lat = 18.2,
       zoom = map_zoom
     ) %>%
     
+    # CARTO POSITRON
     addTiles(
       urlTemplate = carto_positron_url,
       attribution = carto_attribution,
@@ -2903,13 +2993,21 @@ renderMap <- function(data, value_col, value_col_region, map_zoom,
       )
     ) %>%
     
+    # POLÍGONOS COROPLÉTICOS
     addPolygons(
+      
       fillColor = pal(values),
+      
       weight = 1,
+      
       opacity = 1,
+      
       color = "#666",
+      
       dashArray = "",
+      
       fillOpacity = 0.7,
+      
       label = labels,
       
       highlightOptions = highlightOptions(
@@ -2921,6 +3019,7 @@ renderMap <- function(data, value_col, value_col_region, map_zoom,
       )
     ) %>%
     
+    # LÍMITES MUNICIPALES
     addPolylines(
       data = municipios_geo,
       weight = 1,
@@ -2928,6 +3027,7 @@ renderMap <- function(data, value_col, value_col_region, map_zoom,
       opacity = 1
     ) %>%
     
+    # LEYENDA COROPLÉTICA
     addLegend(
       pal = pal,
       values = values,
@@ -2936,7 +3036,215 @@ renderMap <- function(data, value_col, value_col_region, map_zoom,
       position = "bottomright",
       labFormat = labelFormat(digits = 0)
     )
+  
+  
+  # =====================================================
+  # MAP HANDLERS
+  # =====================================================
+  
+  mapa <- mapa %>%
+    htmlwidgets::onRender("
+    function(el, x) {
+
+      var map = this;
+
+      if (window.MapHandlers) {
+
+        MapHandlers.init(map, {
+
+          bounds: [
+            [17.85, -67.30],
+            [18.55, -65.20]
+          ],
+
+          totals: {},
+
+          legendTitle: 'Casos',
+
+          infoTitle: 'Regiones'
+
+        });
+
+      }
+
+    }
+  ")
+  
+  # =====================================================
+  # RETORNAR MAPA
+  # =====================================================
+  
+  return(mapa)
 }
+
+# renderMap <- function(data, value_col, value_col_region, map_zoom, 
+#                       municipios_geo) {
+#   
+#   # CARTO BASEMAP
+#   carto_api_key <- Sys.getenv("CARTO_API_KEY")
+#   
+#   carto_positron_url <- paste0(
+#     "https://{s}.basemaps.cartocdn.com/rastertiles/",
+#     "light_all/{z}/{x}/{y}.png?key=",
+#     carto_api_key
+#   )
+#   
+#   carto_attribution <- paste0(
+#     '&copy; <a href="https://www.openstreetmap.org/copyright" ',
+#     'target="_blank">OpenStreetMap</a> contributors ',
+#     '&copy; <a href="https://carto.com/attributions" ',
+#     'target="_blank">CARTO</a>'
+#   )
+#   
+#   # VERIFICAR DATOS
+#   
+#   if (
+#     nrow(data) == 0 ||
+#     !value_col %in% colnames(data) ||
+#     !value_col_region %in% colnames(data)
+#   ) {
+#     return(
+#       leaflet() %>%
+#         addTiles()
+#     )
+#   }
+#   
+#   # Valores dinámicos
+#   values <- data[[value_col]]
+#   regiones <- data[[value_col_region]]
+#   
+#   # Convertir a numérico si fuera necesario
+#   values <- as.numeric(values)
+#   
+#   # ESCALA DE COLORES
+#   
+#   min_val <- min(values, na.rm = TRUE)
+#   max_val <- max(values, na.rm = TRUE)
+#   
+#   if (!is.finite(min_val) || !is.finite(max_val)) {
+#     return(
+#       leaflet() %>%
+#         setView(
+#           lng = -66.5,
+#           lat = 18.2,
+#           zoom = map_zoom
+#         ) %>%
+#         addTiles(
+#           urlTemplate = carto_positron_url,
+#           attribution = carto_attribution,
+#           options = tileOptions(
+#             subdomains = "abcd",
+#             maxZoom = 20
+#           )
+#         )
+#     )
+#   }
+#   
+#   rango <- max_val - min_val
+#   
+#   num_bins <- 3
+#   
+#   if (rango < num_bins) {
+#     step <- 1
+#     max_val <- min_val + (num_bins - 1) * step
+#   } else {
+#     step <- ceiling(rango / num_bins)
+#   }
+#   
+#   bins <- seq(
+#     floor(min_val / step) * step,
+#     ceiling(max_val / step) * step,
+#     by = step
+#   )
+#   
+#   if (length(bins) < 2) {
+#     bins <- c(min_val, min_val + step)
+#   }
+#   
+#   violet_colors <- c(
+#     "#f9f5ff",
+#     "#e2b3ff",
+#     "#cc80ff",
+#     "#a64dff",
+#     "#8c33ff"
+#   )
+#   
+#   num_bins <- length(bins) - 1
+#   
+#   colors <- violet_colors[
+#     seq_len(min(num_bins, length(violet_colors)))
+#   ]
+#   
+#   pal <- colorBin(
+#     colors,
+#     domain = values,
+#     bins = bins,
+#     na.color = "transparent"
+#   )
+#   
+#   # LABELS
+#   
+#   labels <- paste0(
+#     value_col_region, ": ", regiones,
+#     "<br>",
+#     value_col, ": ", values
+#   ) %>%
+#     lapply(htmltools::HTML)
+#   
+#   # MAPA
+#   
+#   leaflet(data) %>%
+#     setView(
+#       lng = -66.5,
+#       lat = 18.2,
+#       zoom = map_zoom
+#     ) %>%
+#     
+#     addTiles(
+#       urlTemplate = carto_positron_url,
+#       attribution = carto_attribution,
+#       options = tileOptions(
+#         subdomains = "abcd",
+#         maxZoom = 20
+#       )
+#     ) %>%
+#     
+#     addPolygons(
+#       fillColor = pal(values),
+#       weight = 1,
+#       opacity = 1,
+#       color = "#666",
+#       dashArray = "",
+#       fillOpacity = 0.7,
+#       label = labels,
+#       
+#       highlightOptions = highlightOptions(
+#         weight = 2,
+#         color = "#666",
+#         dashArray = "",
+#         fillOpacity = 0.9,
+#         bringToFront = TRUE
+#       )
+#     ) %>%
+#     
+#     addPolylines(
+#       data = municipios_geo,
+#       weight = 1,
+#       color = "#666",
+#       opacity = 1
+#     ) %>%
+#     
+#     addLegend(
+#       pal = pal,
+#       values = values,
+#       opacity = 0.7,
+#       title = value_col,
+#       position = "bottomright",
+#       labFormat = labelFormat(digits = 0)
+#     )
+# }
+
+
 
 # renderMap <- function(data, value_col, value_col_region, map_zoom, provider = providers$CartoDB.Positron, 
 #                       municipios_geo) {
@@ -3026,12 +3334,21 @@ renderMap <- function(data, value_col, value_col_region, map_zoom,
 # }
 
 #### renderMap_npprDS ####
-
 renderMap_npprDS <- function(data, value_col, value_col_region, map_zoom,
                              municipios_geo) {
+  
+  # =====================================================
   # CARTO BASEMAP
+  # =====================================================
   
   carto_api_key <- Sys.getenv("CARTO_API_KEY")
+  
+  if (carto_api_key == "") {
+    warning(
+      "CARTO_API_KEY no está configurada. ",
+      "Verifica el archivo .Renviron."
+    )
+  }
   
   carto_positron_url <- paste0(
     "https://{s}.basemaps.cartocdn.com/rastertiles/",
@@ -3046,62 +3363,142 @@ renderMap_npprDS <- function(data, value_col, value_col_region, map_zoom,
     'target="_blank">CARTO</a>'
   )
   
+  
+  # =====================================================
+  # CONFIGURACIÓN DE MAP HANDLERS
+  # =====================================================
+  
+  map_handlers <- "
+    function(el, x) {
+
+      var map = this;
+
+      if (window.MapHandlers) {
+
+        MapHandlers.init(map, {
+
+          bounds: [
+            [17.85, -67.30],
+            [18.55, -65.20]
+          ],
+
+          totals: {},
+
+          legendTitle: 'Casos',
+
+          infoTitle: 'Regiones'
+
+        });
+
+      }
+
+    }
+  "
+  
+  
+  # =====================================================
+  # MAPA BASE
+  # =====================================================
+  
+  mapa_base <- leaflet() %>%
+    
+    setView(
+      lng = -66.5,
+      lat = 18.2,
+      zoom = map_zoom
+    ) %>%
+    
+    addTiles(
+      urlTemplate = carto_positron_url,
+      attribution = carto_attribution,
+      options = tileOptions(
+        subdomains = "abcd",
+        maxZoom = 20
+      )
+    )
+  
+  
+  # =====================================================
   # VERIFICAR DATOS
+  # =====================================================
+  
   if (
+    is.null(data) ||
     nrow(data) == 0 ||
     !value_col %in% colnames(data) ||
     !value_col_region %in% colnames(data)
   ) {
+    
     return(
-      leaflet() %>%
-        addTiles()
+      mapa_base %>%
+        htmlwidgets::onRender(map_handlers)
     )
+    
   }
   
-  # Obtener valores dinámicos
-  values <- as.numeric(data[[value_col]])
+  
+  # =====================================================
+  # PREPARAR DATOS
+  # =====================================================
+  
+  values <- suppressWarnings(
+    as.numeric(data[[value_col]])
+  )
+  
   regiones <- data[[value_col_region]]
   
+  
+  # =====================================================
   # CALCULAR LÍMITES
+  # =====================================================
+  
   min_val <- 0
   max_val <- max(values, na.rm = TRUE)
   
   if (!is.finite(max_val)) {
+    
     return(
-      leaflet() %>%
-        setView(
-          lng = -66.5,
-          lat = 18.2,
-          zoom = map_zoom
-        ) %>%
-        addTiles(
-          urlTemplate = carto_positron_url,
-          attribution = carto_attribution,
-          options = tileOptions(
-            subdomains = "abcd",
-            maxZoom = 20
-          )
-        )
+      mapa_base %>%
+        htmlwidgets::onRender(map_handlers)
     )
+    
   }
   
-  # Usar pretty() para cortes naturales
+  
+  # =====================================================
+  # ESCALA DE COLORES
+  # =====================================================
+  
   bins <- pretty(
     c(min_val, max_val),
     n = 7
   )
   
   if (length(bins) < 2) {
+    
     bins <- c(min_val, min_val + 1)
+    
   }
   
-  # PALETA
+  
+  # PALETA VIOLETA
   
   violet_colors <- c(
-    "#f9f5ff", "#f4e3ff", "#edd0ff", "#e2b3ff",
-    "#d89aff", "#cc80ff", "#bf66ff", "#a64dff",
-    "#8c33ff", "#701aff", "#5900f2", "#4400cc",
-    "#3000a6", "#1d007d", "#0d004c"
+    "#f9f5ff",
+    "#f4e3ff",
+    "#edd0ff",
+    "#e2b3ff",
+    "#d89aff",
+    "#cc80ff",
+    "#bf66ff",
+    "#a64dff",
+    "#8c33ff",
+    "#701aff",
+    "#5900f2",
+    "#4400cc",
+    "#3000a6",
+    "#1d007d",
+    "#0d004c"
   )
   
   num_bins <- length(bins) - 1
@@ -3117,14 +3514,39 @@ renderMap_npprDS <- function(data, value_col, value_col_region, map_zoom,
     na.color = "transparent"
   )
   
-  # MAPA
-  leaflet(data) %>%
+  
+  # =====================================================
+  # LABELS INTERACTIVOS
+  # =====================================================
+  
+  labels <- paste0(
+    value_col_region, ": ", regiones,
+    "<br>",
+    value_col, ": ",
+    format(
+      values,
+      big.mark = ",",
+      decimal.mark = ".",
+      scientific = FALSE,
+      trim = TRUE
+    )
+  ) %>%
+    lapply(htmltools::HTML)
+  
+  
+  # =====================================================
+  # CREAR MAPA COROPLÉTICO
+  # =====================================================
+  
+  mapa <- leaflet(data) %>%
+    
     setView(
       lng = -66.5,
       lat = 18.2,
       zoom = map_zoom
     ) %>%
     
+    # CARTO POSITRON
     addTiles(
       urlTemplate = carto_positron_url,
       attribution = carto_attribution,
@@ -3134,20 +3556,22 @@ renderMap_npprDS <- function(data, value_col, value_col_region, map_zoom,
       )
     ) %>%
     
+    # POLÍGONOS COROPLÉTICOS
     addPolygons(
+      
       fillColor = pal(values),
+      
       weight = 1,
+      
       opacity = 1,
+      
       color = "#666",
+      
       dashArray = "",
+      
       fillOpacity = 0.7,
       
-      label = paste0(
-        value_col_region, ": ", regiones,
-        "<br>",
-        value_col, ": ", values
-      ) %>%
-        lapply(htmltools::HTML),
+      label = labels,
       
       highlightOptions = highlightOptions(
         weight = 1,
@@ -3158,6 +3582,7 @@ renderMap_npprDS <- function(data, value_col, value_col_region, map_zoom,
       )
     ) %>%
     
+    # LEYENDA COROPLÉTICA
     addLegend(
       pal = pal,
       values = values,
@@ -3166,12 +3591,169 @@ renderMap_npprDS <- function(data, value_col, value_col_region, map_zoom,
       position = "bottomright",
       labFormat = labelFormat(digits = 0)
     )
+  
+  
+  # =====================================================
+  # MAP HANDLERS
+  # =====================================================
+  
+  mapa <- mapa %>%
+    htmlwidgets::onRender(map_handlers)
+  
+  
+  # =====================================================
+  # RETORNAR MAPA
+  # =====================================================
+  
+  return(mapa)
 }
 
+
+# 
 # renderMap_npprDS <- function(data, value_col, value_col_region, map_zoom,
 #                              municipios_geo) {
+#   # CARTO BASEMAP
 #   
+#   carto_api_key <- Sys.getenv("CARTO_API_KEY")
+#   
+#   carto_positron_url <- paste0(
+#     "https://{s}.basemaps.cartocdn.com/rastertiles/",
+#     "light_all/{z}/{x}/{y}.png?key=",
+#     carto_api_key
+#   )
+#   
+#   carto_attribution <- paste0(
+#     '&copy; <a href="https://www.openstreetmap.org/copyright" ',
+#     'target="_blank">OpenStreetMap</a> contributors ',
+#     '&copy; <a href="https://carto.com/attributions" ',
+#     'target="_blank">CARTO</a>'
+#   )
+#   
+#   # VERIFICAR DATOS
+#   if (
+#     nrow(data) == 0 ||
+#     !value_col %in% colnames(data) ||
+#     !value_col_region %in% colnames(data)
+#   ) {
+#     return(
+#       leaflet() %>%
+#         addTiles()
+#     )
+#   }
+#   
+#   # Obtener valores dinámicos
+#   values <- as.numeric(data[[value_col]])
+#   regiones <- data[[value_col_region]]
+#   
+#   # CALCULAR LÍMITES
+#   min_val <- 0
+#   max_val <- max(values, na.rm = TRUE)
+#   
+#   if (!is.finite(max_val)) {
+#     return(
+#       leaflet() %>%
+#         setView(
+#           lng = -66.5,
+#           lat = 18.2,
+#           zoom = map_zoom
+#         ) %>%
+#         addTiles(
+#           urlTemplate = carto_positron_url,
+#           attribution = carto_attribution,
+#           options = tileOptions(
+#             subdomains = "abcd",
+#             maxZoom = 20
+#           )
+#         )
+#     )
+#   }
+#   
+#   # Usar pretty() para cortes naturales
+#   bins <- pretty(
+#     c(min_val, max_val),
+#     n = 7
+#   )
+#   
+#   if (length(bins) < 2) {
+#     bins <- c(min_val, min_val + 1)
+#   }
+#   
+#   # PALETA
+#   
+#   violet_colors <- c(
+#     "#f9f5ff", "#f4e3ff", "#edd0ff", "#e2b3ff",
+#     "#d89aff", "#cc80ff", "#bf66ff", "#a64dff",
+#     "#8c33ff", "#701aff", "#5900f2", "#4400cc",
+#     "#3000a6", "#1d007d", "#0d004c"
+#   )
+#   
+#   num_bins <- length(bins) - 1
+#   
+#   colors <- violet_colors[
+#     seq_len(min(num_bins, length(violet_colors)))
+#   ]
+#   
+#   pal <- colorBin(
+#     colors,
+#     domain = values,
+#     bins = bins,
+#     na.color = "transparent"
+#   )
+#   
+#   # MAPA
+#   leaflet(data) %>%
+#     setView(
+#       lng = -66.5,
+#       lat = 18.2,
+#       zoom = map_zoom
+#     ) %>%
+#     
+#     addTiles(
+#       urlTemplate = carto_positron_url,
+#       attribution = carto_attribution,
+#       options = tileOptions(
+#         subdomains = "abcd",
+#         maxZoom = 20
+#       )
+#     ) %>%
+#     
+#     addPolygons(
+#       fillColor = pal(values),
+#       weight = 1,
+#       opacity = 1,
+#       color = "#666",
+#       dashArray = "",
+#       fillOpacity = 0.7,
+#       
+#       label = paste0(
+#         value_col_region, ": ", regiones,
+#         "<br>",
+#         value_col, ": ", values
+#       ) %>%
+#         lapply(htmltools::HTML),
+#       
+#       highlightOptions = highlightOptions(
+#         weight = 1,
+#         color = "#666",
+#         dashArray = "",
+#         fillOpacity = 0.9,
+#         bringToFront = TRUE
+#       )
+#     ) %>%
+#     
+#     addLegend(
+#       pal = pal,
+#       values = values,
+#       opacity = 0.7,
+#       title = value_col,
+#       position = "bottomright",
+#       labFormat = labelFormat(digits = 0)
+#     )
+# }
+
 #### renderMap_npprDS NO COROPLETICO ####
+# renderMap_npprDS <- function(data, value_col, value_col_region, map_zoom,
+#                              municipios_geo) {
 #   # CARTO BASEMAP
 #   carto_api_key <- Sys.getenv("CARTO_API_KEY")
 #   
@@ -3433,9 +4015,7 @@ renderMap_npprDS <- function(data, value_col, value_col_region, map_zoom,
 #       
 #       <style>
 #       
-#       /* =====================================================
-#          NÚMERO DE CASOS
-#          ===================================================== */
+#          #NÚMERO DE CASOS
 #       
 #       .nppr-casos-marker {
 #         background: transparent !important;
@@ -3761,10 +4341,7 @@ renderMap_vivienda <- function(data, value_col, value_col_region, map_zoom,
 # renderMap_vivienda <- function(data, value_col, value_col_region, map_zoom,
 #                                municipios_geo) {
 #   
-#   # =========================================================
 #   # CARTO BASEMAP
-#   # =========================================================
-#   
 #   carto_api_key <- Sys.getenv("CARTO_API_KEY")
 #   
 #   carto_positron_url <- paste0(
@@ -3779,12 +4356,9 @@ renderMap_vivienda <- function(data, value_col, value_col_region, map_zoom,
 #     '&copy; <a href="https://carto.com/attributions" ',
 #     'target="_blank">CARTO</a>'
 #   )
-#   
-#   
-#   # =========================================================
+
 #   # VERIFICAR DATOS
-#   # =========================================================
-#   
+
 #   if (
 #     nrow(data) == 0 ||
 #     !value_col %in% colnames(data) ||
@@ -3809,11 +4383,9 @@ renderMap_vivienda <- function(data, value_col, value_col_region, map_zoom,
 #     )
 #   }
 #   
-#   
-#   # =========================================================
+
 #   # PREPARAR DATOS
-#   # =========================================================
-#   
+ 
 #   data <- st_as_sf(data)
 #   
 #   data$region_map <- trimws(
@@ -3827,11 +4399,9 @@ renderMap_vivienda <- function(data, value_col, value_col_region, map_zoom,
 #   # Los valores faltantes se consideran 0
 #   data$casos_map[is.na(data$casos_map)] <- 0
 #   
-#   
-#   # =========================================================
+
 #   # COLORES FIJOS POR REGIÓN
-#   # =========================================================
-#   
+
 #   colores_regiones <- c(
 #     "Aguadilla" = "#6A4C93",
 #     "Arecibo"   = "#1982C4",
@@ -3845,11 +4415,9 @@ renderMap_vivienda <- function(data, value_col, value_col_region, map_zoom,
 #     "San Juan"  = "#E76F51"
 #   )
 #   
-#   
-#   # =========================================================
+
 #   # NORMALIZAR NOMBRES PARA HACER MATCH
-#   # =========================================================
-#   
+  
 #   region_key <- toupper(
 #     trimws(
 #       data$region_map
@@ -3860,11 +4428,9 @@ renderMap_vivienda <- function(data, value_col, value_col_region, map_zoom,
 #     names(colores_regiones)
 #   )
 #   
-#   
-#   # =========================================================
+
 #   # ASIGNAR COLOR A CADA POLÍGONO
-#   # =========================================================
-#   
+ 
 #   data$color_region <- unname(
 #     colores_regiones[
 #       match(
@@ -3873,21 +4439,15 @@ renderMap_vivienda <- function(data, value_col, value_col_region, map_zoom,
 #       )
 #     ]
 #   )
-#   
-#   
-#   # =========================================================
+
 #   # COLOR DE RESPALDO
-#   # =========================================================
-#   
 #   data$color_region[
 #     is.na(data$color_region)
 #   ] <- "#BDBDBD"
 #   
-#   
-#   # =========================================================
+
 #   # FORMATEAR CASOS
-#   # =========================================================
-#   
+
 #   data$casos_label <- format(
 #     data$casos_map,
 #     big.mark = ",",
@@ -3896,11 +4456,9 @@ renderMap_vivienda <- function(data, value_col, value_col_region, map_zoom,
 #     trim = TRUE
 #   )
 #   
-#   
-#   # =========================================================
+
 #   # LABEL INTERACTIVO
-#   # =========================================================
-#   
+
 #   labels <- paste0(
 #     
 #     "<div style='
@@ -3937,12 +4495,9 @@ renderMap_vivienda <- function(data, value_col, value_col_region, map_zoom,
 #     
 #     "</div>"
 #   )
-#   
-#   
-#   # =========================================================
+
 #   # CREAR MAPA
-#   # =========================================================
-#   
+
 #   mapa <- leaflet(data) %>%
 #     
 #     setView(
@@ -3950,11 +4505,9 @@ renderMap_vivienda <- function(data, value_col, value_col_region, map_zoom,
 #       lat = 18.2,
 #       zoom = map_zoom
 #     ) %>%
-#     
-#     # =======================================================
+
 #   # CARTO POSITRON
-#   # =======================================================
-#   
+
 #   addTiles(
 #     urlTemplate = carto_positron_url,
 #     attribution = carto_attribution,
@@ -3964,10 +4517,9 @@ renderMap_vivienda <- function(data, value_col, value_col_region, map_zoom,
 #     )
 #   ) %>%
 #     
-#     # =======================================================
+
 #   # POLÍGONOS
-#   # =======================================================
-#   
+
 #   addPolygons(
 #     
 #     fillColor = ~color_region,
@@ -4009,23 +4561,18 @@ renderMap_vivienda <- function(data, value_col, value_col_region, map_zoom,
 #       bringToFront = TRUE
 #     )
 #   )
-#   
-#   
-#   # =========================================================
+
 #   # POSICIÓN DE LOS NÚMEROS
-#   # =========================================================
-#   
+
 #   indices_validos <- which(
 #     is.finite(data$casos_map)
 #   )
 #   
 #   
 #   if (length(indices_validos) > 0) {
-#     
-#     # -------------------------------------------------------
+
 #     # PUNTO QUE SIEMPRE QUEDA DENTRO DEL POLÍGONO
-#     # -------------------------------------------------------
-#     
+
 #     puntos <- st_point_on_surface(
 #       data[indices_validos, ]
 #     )
@@ -4034,11 +4581,9 @@ renderMap_vivienda <- function(data, value_col, value_col_region, map_zoom,
 #       puntos
 #     )
 #     
-#     
-#     # =======================================================
+
 #     # NÚMERO DE CASOS SOBRE CADA REGIÓN
-#     # =======================================================
-#     
+  
 #     value_labels <- paste0(
 #       
 #       "<div class='vivienda-casos-label'>",
@@ -4074,11 +4619,8 @@ renderMap_vivienda <- function(data, value_col, value_col_region, map_zoom,
 #       )
 #   }
 #   
-#   
-#   # =========================================================
+
 #   # ESTILOS CSS
-#   # =========================================================
-#   
 #   mapa <- mapa %>%
 #     
 #     addControl(
@@ -4087,9 +4629,8 @@ renderMap_vivienda <- function(data, value_col, value_col_region, map_zoom,
 #       
 #       <style>
 #       
-#       /* =====================================================
-#          NÚMERO DE CASOS
-#          ===================================================== */
+
+#          #NÚMERO DE CASOS
 #       
 #       .vivienda-casos-marker {
 #         background: transparent !important;
@@ -4130,12 +4671,9 @@ renderMap_vivienda <- function(data, value_col, value_col_region, map_zoom,
 #       
 #       position = "topleft"
 #     )
-#   
-#   
-#   # =========================================================
+
 #   # LEYENDA PERSONALIZADA
-#   # =========================================================
-#   
+
 #   legend_items <- paste0(
 #     
 #     mapply(
@@ -4220,22 +4758,19 @@ renderMap_vivienda <- function(data, value_col, value_col_region, map_zoom,
 #       position = "bottomright"
 #     )
 #   
-#   
-#   # =========================================================
+
 #   # RETORNAR MAPA
-#   # =========================================================
-#   
+
 #   mapa
 # }
 
 # #### renderMap_vivienda_new ####
 # renderMap_vivienda_new <- function(data, value_col, value_col_region, map_zoom) {
 #   
-#   # ============================================================
+
 #   # CARTO API KEY
 #   # Se obtiene desde el archivo .Renviron
-#   # ============================================================
-#   
+   
 #   carto_api_key <- Sys.getenv("CARTO_API_KEY")
 #   
 #   # Verificar que la API Key exista
@@ -4246,22 +4781,18 @@ renderMap_vivienda <- function(data, value_col, value_col_region, map_zoom,
 #     )
 #   }
 #   
-#   
-#   # ============================================================
+
 #   # URL DE CARTO POSITRON
-#   # ============================================================
-#   
+
 #   carto_positron_url <- paste0(
 #     "https://{s}.basemaps.cartocdn.com/rastertiles/",
 #     "light_all/{z}/{x}/{y}.png?key=",
 #     carto_api_key
 #   )
 #   
-#   
-#   # ============================================================
+
 #   # VERIFICAR QUE HAYA DATOS DISPONIBLES
-#   # ============================================================
-#   
+
 #   if (
 #     nrow(data) == 0 ||
 #     !value_col %in% colnames(data) ||
@@ -4278,27 +4809,19 @@ renderMap_vivienda <- function(data, value_col, value_col_region, map_zoom,
 #         addTiles()
 #     )
 #   }
-#   
-#   
-#   # ============================================================
 #   # OBTENER VALORES DE LAS COLUMNAS DINÁMICAS
-#   # ============================================================
-#   
+
 #   values <- data[[value_col]]
 #   regiones <- data[[value_col_region]]
 #   
 #   
-#   # ============================================================
 #   # ASEGURAR QUE LOS VALORES SEAN NUMÉRICOS
-#   # ============================================================
-#   
+
 #   values <- as.numeric(values)
 #   
 #   
-#   # ============================================================
 #   # CALCULAR LÍMITES PARA LA ESCALA DE COLORES
-#   # ============================================================
-#   
+
 #   min_val <- 0
 #   
 #   max_val <- max(
@@ -4337,10 +4860,8 @@ renderMap_vivienda <- function(data, value_col, value_col_region, map_zoom,
 #   rango <- max_val - min_val
 #   
 #   
-#   # ============================================================
 #   # DEFINIR TAMAÑO DE LOS INTERVALOS
-#   # ============================================================
-#   
+   
 #   step <- ifelse(
 #     rango >= 30,
 #     10,
@@ -4348,10 +4869,8 @@ renderMap_vivienda <- function(data, value_col, value_col_region, map_zoom,
 #   )
 #   
 #   
-#   # ============================================================
 #   # CREAR BINS
-#   # ============================================================
-#   
+  
 #   if (max_val == min_val) {
 #     
 #     bins <- c(
@@ -4381,10 +4900,8 @@ renderMap_vivienda <- function(data, value_col, value_col_region, map_zoom,
 #   }
 #   
 #   
-#   # ============================================================
 #   # PALETA DE COLORES VIOLETA
-#   # ============================================================
-#   
+
 #   violet_colors <- c(
 #     "#f9f5ff",
 #     "#f4e3ff",
@@ -4404,17 +4921,13 @@ renderMap_vivienda <- function(data, value_col, value_col_region, map_zoom,
 #   )
 #   
 #   
-#   # ============================================================
 #   # NÚMERO DE INTERVALOS
-#   # ============================================================
-#   
+
 #   num_bins <- length(bins) - 1
 #   
 #   
-#   # ============================================================
 #   # AJUSTAR CANTIDAD DE COLORES
-#   # ============================================================
-#   
+
 #   if (num_bins <= length(violet_colors)) {
 #     
 #     colors <- violet_colors[
@@ -4430,10 +4943,9 @@ renderMap_vivienda <- function(data, value_col, value_col_region, map_zoom,
 #   }
 #   
 #   
-#   # ============================================================
+
 #   # CREAR PALETA
-#   # ============================================================
-#   
+
 #   pal <- colorBin(
 #     palette = colors,
 #     domain = values,
@@ -4442,28 +4954,23 @@ renderMap_vivienda <- function(data, value_col, value_col_region, map_zoom,
 #   )
 #   
 #   
-#   # ============================================================
+
 #   # CREAR MAPA
-#   # ============================================================
-#   
+
 #   leaflet(data) %>%
 #     
 #     
-#     # ----------------------------------------------------------
+
 #   # VISTA INICIAL
-#   # ----------------------------------------------------------
-#   
+ 
 #   setView(
 #     lng = -66.5,
 #     lat = 18.2,
 #     zoom = map_zoom
 #   ) %>%
-#     
-#     
-#     # ----------------------------------------------------------
+
 #   # CARTO POSITRON
-#   # ----------------------------------------------------------
-#   
+
 #   addTiles(
 #     urlTemplate = carto_positron_url,
 #     
@@ -4479,12 +4986,8 @@ renderMap_vivienda <- function(data, value_col, value_col_region, map_zoom,
 #       maxZoom = 20
 #     )
 #   ) %>%
-#     
-#     
-#     # ----------------------------------------------------------
+
 #   # POLÍGONOS
-#   # ----------------------------------------------------------
-#   
 #   addPolygons(
 #     
 #     fillColor = ~pal(values),
@@ -4499,10 +5002,7 @@ renderMap_vivienda <- function(data, value_col, value_col_region, map_zoom,
 #     
 #     fillOpacity = 0.7,
 #     
-#     
-#     # --------------------------------------------------------
 #     # LABEL
-#     # --------------------------------------------------------
 #     
 #     label = ~paste0(
 #       value_col_region,
@@ -4515,10 +5015,7 @@ renderMap_vivienda <- function(data, value_col, value_col_region, map_zoom,
 #     ) %>%
 #       lapply(htmltools::HTML),
 #     
-#     
-#     # --------------------------------------------------------
 #     # HIGHLIGHT
-#     # --------------------------------------------------------
 #     
 #     highlightOptions = highlightOptions(
 #       weight = 1,
@@ -4530,11 +5027,9 @@ renderMap_vivienda <- function(data, value_col, value_col_region, map_zoom,
 #     
 #   ) %>%
 #     
-#     
-#     # ----------------------------------------------------------
+
 #   # LEYENDA
-#   # ----------------------------------------------------------
-#   
+
 #   addLegend(
 #     
 #     pal = pal,

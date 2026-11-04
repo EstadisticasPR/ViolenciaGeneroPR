@@ -328,13 +328,13 @@ npprDS_rol <- dplyr::bind_rows(npprDS_victima, npprDS_ofensores)
 #### npprDS_region ####
 npprDS_region <- cleanSheet_npprDS_region(paste0(poli, "npprDS_region.xlsx"))
 
-# ---- Combinar con shapefile ----
+# Combinar con shapefile
 mapa_npprDS_region <- st_read(paste0(maps_fol, "/regiones_vivienda.shp")) %>%
   merge(npprDS_region, by.x = "GROUP", by.y = "Región") %>%
   rename(Región = GROUP) %>%
   relocate(Año, Región, Categoría, geometry, Casos)
 
-# ---- Filtrar según Categoría ----
+#Filtrar según Categoría
 mapa_npprDS_victimas_mujeres   <- mapa_npprDS_region %>% filter(Categoría == "Víctimas: Mujeres")
 mapa_npprDS_victimas_hombres   <- mapa_npprDS_region %>% filter(Categoría == "Víctimas: Hombres")
 mapa_npprDS_ofensores_mujeres  <- mapa_npprDS_region %>% filter(Categoría == "Ofensores: Mujeres")
@@ -361,6 +361,18 @@ npprDS_tiposdelitos <- cleanSheet_npprDS_tiposdelitos(
   paste0(poli, "npprDS_tiposdelitos.xlsx")
 )
 
+# Delitos seleccionados inicialmente
+delitos_totales <- npprDS_tiposdelitos %>%
+  group_by(Delitos) %>%
+  summarise(
+    Total = sum(Casos, na.rm = TRUE),
+    .groups = "drop"
+  ) %>%
+  arrange(desc(Total))
+
+delitos_iniciales <- delitos_totales %>%
+  slice_head(n = 4) %>%
+  pull(Delitos)
 
 #### inciDF ####
 inciDF <- cleanSheet_inciDF(paste0(poli, "NPPRincidentes"))

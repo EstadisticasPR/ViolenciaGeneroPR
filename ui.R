@@ -1,6 +1,7 @@
 # User Interface 
 cat("Loading User Interface from ui.R...\n")
 source("global.R")
+
 ui <- 
   fluidPage(
     
@@ -172,7 +173,7 @@ ui <-
     
               plotlyOutput(
                 "barPlot_snmv",
-                height = "calc(100vh - 350px)"
+                height = "500px"
               )
             ),
             # FILTROS
@@ -294,7 +295,7 @@ ui <-
               
               plotlyOutput(
                 "barPlot_snmv_inci",
-                height = "calc(100vh - 350px)"
+                height = "500px"
               )
             ),
             
@@ -471,18 +472,18 @@ ui <-
               
               # Contenedor con scroll vertical independiente
               div(
-                id = "scrollable-plot",
-                style = paste(
-                  "height: calc(100vh - 350px);",
-                  "min-height: 350px;",
-                  "overflow-y: auto;",
-                  "overflow-x: hidden;",
-                  "width: 100%;"
-                ),
+                # id = "scrollable-plot",
+                # style = paste(
+                #   "height: calc(100vh - 350px);",
+                #   "min-height: 350px;",
+                #   "overflow-y: auto;",
+                #   "overflow-x: hidden;",
+                #   "width: 100%;"
+                # ),
                 
                 plotlyOutput(
                   "barPlot_fam",
-                  height = "auto",
+                  height = "500px",
                   width = "100%"
                 )
               )
@@ -2034,19 +2035,19 @@ ui <-
         
         tabPanel(
           lowercaseTitle("Violencia doméstica por edad"),
-          
+
           div(
             class = "dashboard-container",
-            
+
             # GRÁFICA
             div(
               class = "dashboard-card plot-card",
-              
+
               div(
                 id = "plot-title",
                 uiOutput("plot_title_vEdad")
               ),
-              
+
               # Contenedor con scroll vertical independiente
               div(
                 # id = "scrollable-plot",
@@ -2057,7 +2058,7 @@ ui <-
                 #   "overflow-x: hidden;",
                 #   "width: 100%;"
                 # ),
-                
+
                 plotlyOutput(
                   "barPlot_poli_vEdad",
                   height = "500px",
@@ -2065,18 +2066,18 @@ ui <-
                 )
               )
             ),
-            
+
             # FILTROS
             div(
               class = "dashboard-card filters-card",
-              
+
               div(
                 class = "filters-row",
-                
+
                 # GRUPO DE EDAD
                 div(
                   class = "filter-box",
-                  
+
                   createPickerFilter(
                     label = HTML("Seleccione<br>Grupo(s) de Edad:"),
                     choices = vEdad$Edad,
@@ -2084,11 +2085,11 @@ ui <-
                     id = "poli_vEdad_edad"
                   )
                 ),
-                
+
                 # SEXO DE LAS VÍCTIMAS
                 div(
                   class = "filter-box",
-                  
+
                   createPickerFilter(
                     label = HTML("Seleccione<br>Sexo de las Víctimas:"),
                     choices = vEdad$Sexo,
@@ -2096,11 +2097,11 @@ ui <-
                     id = "poli_vEdad_sexo"
                   )
                 ),
-                
+
                 # AÑO
                 div(
                   class = "filter-box",
-                  
+
                   createPickerFilter(
                     label = "Seleccione año(s):",
                     choices = vEdad$Año,
@@ -2108,36 +2109,36 @@ ui <-
                     id = "poli_vEdad_año"
                   )
                 ),
-                
+
                 # MOSTRAR DATOS
                 div(
                   class = "filter-switch",
-                  
+
                   showDataToggle("showTable_poli_vEdad")
                 )
               )
             ),
-            
+
             # TABLA + INFORMACIÓN
             div(
               class = "bottom-row",
-              
+
               # TABLA DE DATOS
               uiOutput("dataTableUI_poli_vEdad"),
-              
+
               # INFORMACIÓN
               div(
                 class = "info-column",
-                
+
                 # NOTA IMPORTANTE
                 div(
                   class = "info-card",
-                  
+
                   h4(
                     class = "info-card-title",
                     actualizacion_policia2
                   ),
-                  
+
                   p(
                     paste0(
                       "Los datos representados en esta gráfica corresponden a las ",
@@ -2150,16 +2151,16 @@ ui <-
                     )
                   )
                 ),
-                
+
                 # FUENTE DE LOS DATOS
                 div(
                   class = "source-card",
-                  
+
                   h4(
                     class = "source-card-title",
                     "Fuente de los datos"
                   ),
-                  
+
                   p(
                     tags$a(
                       href = "https://www.dsp.pr.gov/negociados/negociado-de-la-policia-de-puerto-rico",
@@ -3115,349 +3116,898 @@ ui <-
         
         
         #### tab para el barplot de datos de casos de delitos sexuales por tipo de delito y sexo (npprDS_victimas_agrupados y npprDS_ofensores_agrupados) ####
-        tabPanel(
-          lowercaseTitle("Delitos Sexuales por edad y sexo"),
-          br(), br(),
-          
-          sidebarLayout(
-            sidebarPanel(
-              style = "display: flex; flex-direction: column; align-items: center;",
-              
-              # # seleccionar valor de la variable
-              div(
-                style = "width: 100%; display: flex; justify-content: center; margin-bottom: 20px;",  
-                div(
-                  style = "text-align: center; display: inline-block;", 
-                  # botón para seleccionar edad
-                  createDropdownCheckbox(
-                    label = HTML("Seleccione <br> Grupo(s) de Edad:"),
-                    choices = npprDS_victimas_agrupados$Edad,
-                    selected = npprDS_victimas_agrupados$Edad,
-                    id = "npprDS_victimas_agrupados_edad"
-                  ),
-                  # botón para seleccionar el sexo
-                  createDropdownCheckbox(
-                    label = HTML("Seleccione <br>Sexo de las Víctimas:"),
-                    choices = npprDS_victimas_agrupados$Sexo,
-                    selected = npprDS_victimas_agrupados$Sexo,
-                    id = "npprDS_victimas_agrupados_sexo"
-                  )
-                )
-              ),
-              
-              div(
-                style = "width: 100%; display: flex; flex-direction: column; align-items: center; padding-top: 0px;",
-                div(
-                  style = "width: 100%; display: flex; justify-content: center; align-items: center;",
-                  div(
-                    style = "flex: 1; display: flex; justify-content: center; margin-right: 10px",
-                    # botón para seleccionar año
-                    createDropdownCheckbox(
-                      label = "Seleccione Año(s):",
-                      choices = npprDS_victimas_agrupados$Año,
-                      selected = npprDS_victimas_agrupados$Año,
-                      id = "npprDS_victimas_agrupados_año"
-                    )
-                  ),
-                  div(
-                    style = "flex: 1; display: flex; justify-content: center; margin-left: 0px;", 
-                    showDataCheckbox("showTable_npprDS_victimas_agrupados")
-                  )
-                )
-              ),
-              
-              # Output UI para la tabla de datos
-              uiOutput("dataTableUI_npprDS_victimas_agrupados")
-              
-            ),
-            
-            # Sección principal con los gráficos
-            mainPanel(
-              style = "height: calc(100vh - 150px); padding-bottom: 10px;",
-              fluidRow(
-                column(12, 
-                       div(id = "plot-container", 
-                           div(id = "plot-title", uiOutput("plot_title_npprDS_victimas_agrupados")),
-                           plotlyOutput("barPlot_npprDS_victimas_agrupados"),  height = "100%"))
-              ),
-              tags$div(style = "padding-bottom: 60px;"),
-              fluidRow(
-                column(12, 
-                       div(id = "plot-container", 
-                           div(id = "plot-title", uiOutput("plot_title_npprDS_ofensores_agrupados")),
-                           plotlyOutput("barPlot_npprDS_ofensores_agrupados"),  height = "100%"))
-              ),
-              tags$div(style = "padding-bottom: 80px;"),
-              tags$div(
-                style = "padding-bottom: 10px;",
-                div(
-                  class = "card",
-                  style = "padding: 15px;color: white; background-color: #3e3f3a; border-radius: 5px; margin-top: 0; width: 100%;",
-                  h4(
-                    strong(actualizacion_policia5, style="margin: 0px;") 
-                  ),
-                  p(
-                    "Los datos representados en esta gráfica corresponden a los
-                     datos de casos de víctimas de delitos sexuales (por sexo y cat) 
-                     a nivel Isla desde el año natural 2019 al 2026. Los datos 
-                    del 2026 son preliminares.",
-                    
-                    style = "font-size: 16px;padding: 0px;" 
-                  )
-                )
-              )
-            )
-          )
-        ), 
+        # tabPanel(
+        #   lowercaseTitle("Delitos Sexuales por edad y sexo"),
+        #   br(), br(),
+        #   
+        #   sidebarLayout(
+        #     sidebarPanel(
+        #       style = "display: flex; flex-direction: column; align-items: center;",
+        #       
+        #       # # seleccionar valor de la variable
+        #       div(
+        #         style = "width: 100%; display: flex; justify-content: center; margin-bottom: 20px;",  
+        #         div(
+        #           style = "text-align: center; display: inline-block;", 
+        #           # botón para seleccionar edad
+        #           createDropdownCheckbox(
+        #             label = HTML("Seleccione <br> Grupo(s) de Edad:"),
+        #             choices = npprDS_victimas_agrupados$Edad,
+        #             selected = npprDS_victimas_agrupados$Edad,
+        #             id = "npprDS_victimas_agrupados_edad"
+        #           ),
+        #           # botón para seleccionar el sexo
+        #           createDropdownCheckbox(
+        #             label = HTML("Seleccione <br>Sexo de las Víctimas:"),
+        #             choices = npprDS_victimas_agrupados$Sexo,
+        #             selected = npprDS_victimas_agrupados$Sexo,
+        #             id = "npprDS_victimas_agrupados_sexo"
+        #           )
+        #         )
+        #       ),
+        #       
+        #       div(
+        #         style = "width: 100%; display: flex; flex-direction: column; align-items: center; padding-top: 0px;",
+        #         div(
+        #           style = "width: 100%; display: flex; justify-content: center; align-items: center;",
+        #           div(
+        #             style = "flex: 1; display: flex; justify-content: center; margin-right: 10px",
+        #             # botón para seleccionar año
+        #             createDropdownCheckbox(
+        #               label = "Seleccione Año(s):",
+        #               choices = npprDS_victimas_agrupados$Año,
+        #               selected = npprDS_victimas_agrupados$Año,
+        #               id = "npprDS_victimas_agrupados_año"
+        #             )
+        #           ),
+        #           div(
+        #             style = "flex: 1; display: flex; justify-content: center; margin-left: 0px;", 
+        #             showDataCheckbox("showTable_npprDS_victimas_agrupados")
+        #           )
+        #         )
+        #       ),
+        #       
+        #       # Output UI para la tabla de datos
+        #       uiOutput("dataTableUI_npprDS_victimas_agrupados")
+        #       
+        #     ),
+        #     
+        #     # Sección principal con los gráficos
+        #     mainPanel(
+        #       style = "height: calc(100vh - 150px); padding-bottom: 10px;",
+        #       fluidRow(
+        #         column(12, 
+        #                div(id = "plot-container", 
+        #                    div(id = "plot-title", uiOutput("plot_title_npprDS_victimas_agrupados")),
+        #                    plotlyOutput("barPlot_npprDS_victimas_agrupados"),  height = "100%"))
+        #       ),
+        #       tags$div(style = "padding-bottom: 60px;"),
+        #       fluidRow(
+        #         column(12, 
+        #                div(id = "plot-container", 
+        #                    div(id = "plot-title", uiOutput("plot_title_npprDS_ofensores_agrupados")),
+        #                    plotlyOutput("barPlot_npprDS_ofensores_agrupados"),  height = "100%"))
+        #       ),
+        #       tags$div(style = "padding-bottom: 80px;"),
+        #       tags$div(
+        #         style = "padding-bottom: 10px;",
+        #         div(
+        #           class = "card",
+        #           style = "padding: 15px;color: white; background-color: #3e3f3a; border-radius: 5px; margin-top: 0; width: 100%;",
+        #           h4(
+        #             strong(actualizacion_policia5, style="margin: 0px;") 
+        #           ),
+        #           p(
+        #             "Los datos representados en esta gráfica corresponden a los
+        #              datos de casos de víctimas de delitos sexuales (por sexo y cat) 
+        #              a nivel Isla desde el año natural 2019 al 2026. Los datos 
+        #             del 2026 son preliminares.",
+        #             
+        #             style = "font-size: 16px;padding: 0px;" 
+        #           )
+        #         )
+        #       )
+        #     )
+        #   )
+        # ), 
+        # 
+        # tabPanel(
+        #   lowercaseTitle("Delitos Sexuales por edad y sexo"),
+        #   
+        #   div(
+        #     class = "dashboard-container",
+        #     
+        #     # GRÁFICA DE VÍCTIMAS POR GRUPO DE EDAD
+        #     div(
+        #       class = "dashboard-card plot-card",
+        #       
+        #       div(
+        #         id = "plot-title",
+        #         uiOutput("plot_title_npprDS_victimas_agrupados")
+        #       ),
+        #       
+        #       plotlyOutput(
+        #         "barPlot_npprDS_victimas_agrupados",
+        #         height = "500px",
+        #         width = "100%"
+        #       )
+        #     ),
+        #     
+        #     # GRÁFICA DE OFENSORES POR GRUPO DE EDAD
+        #     div(
+        #       class = "dashboard-card plot-card",
+        #       
+        #       div(
+        #         id = "plot-title",
+        #         uiOutput("plot_title_npprDS_ofensores_agrupados")
+        #       ),
+        #       
+        #       plotlyOutput(
+        #         "barPlot_npprDS_ofensores_agrupados",
+        #         height = "500px",
+        #         width = "100%"
+        #       )
+        #     ),
+        #     
+        #     # FILTROS
+        #     div(
+        #       class = "dashboard-card filters-card",
+        #       
+        #       div(
+        #         class = "filters-row",
+        #         
+        #         # GRUPO DE EDAD
+        #         div(
+        #           class = "filter-box",
+        #           
+        #           createPickerFilter(
+        #             label = HTML("Seleccione<br>Grupo(s) de Edad:"),
+        #             choices = npprDS_victimas_agrupados$Edad,
+        #             selected = npprDS_victimas_agrupados$Edad,
+        #             id = "npprDS_victimas_agrupados_edad"
+        #           )
+        #         ),
+        #         
+        #         # SEXO DE LAS VÍCTIMAS
+        #         div(
+        #           class = "filter-box",
+        #           
+        #           createPickerFilter(
+        #             label = HTML("Seleccione<br>Sexo de las Víctimas:"),
+        #             choices = npprDS_victimas_agrupados$Sexo,
+        #             selected = npprDS_victimas_agrupados$Sexo,
+        #             id = "npprDS_victimas_agrupados_sexo"
+        #           )
+        #         ),
+        #         
+        #         # AÑO
+        #         div(
+        #           class = "filter-box",
+        #           
+        #           createPickerFilter(
+        #             label = "Seleccione año(s):",
+        #             choices = npprDS_victimas_agrupados$Año,
+        #             selected = npprDS_victimas_agrupados$Año,
+        #             id = "npprDS_victimas_agrupados_año"
+        #           )
+        #         ),
+        #         
+        #         # MOSTRAR DATOS
+        #         div(
+        #           class = "filter-switch",
+        #           
+        #           showDataToggle("showTable_npprDS_victimas_agrupados")
+        #         )
+        #       )
+        #     ),
+        #     
+        #     # TABLA + INFORMACIÓN
+        #     div(
+        #       class = "bottom-row",
+        #       
+        #       # TABLA DE DATOS
+        #       uiOutput("dataTableUI_npprDS_victimas_agrupados"),
+        #       
+        #       # INFORMACIÓN
+        #       div(
+        #         class = "info-column",
+        #         
+        #         # NOTA IMPORTANTE
+        #         div(
+        #           class = "info-card",
+        #           
+        #           h4(
+        #             class = "info-card-title",
+        #             actualizacion_policia5
+        #           ),
+        #           
+        #           p(
+        #             paste(
+        #               "Los datos representados corresponden a las víctimas",
+        #               "y ofensores de delitos sexuales por sexo y grupo de edad,",
+        #               "desde el año natural 2019 al 2026.",
+        #               "Los datos de 2026 son preliminares."
+        #             )
+        #           )
+        #         ),
+        #         
+        #         # FUENTE DE LOS DATOS
+        #         div(
+        #           class = "source-card",
+        #           
+        #           h4(
+        #             class = "source-card-title",
+        #             "Fuente de los datos"
+        #           ),
+        #           
+        #           p(
+        #             tags$a(
+        #               href = "https://www.dsp.pr.gov/negociados/negociado-de-la-policia-de-puerto-rico",
+        #               target = "_blank",
+        #               rel = "noopener noreferrer",
+        #               "Policía de Puerto Rico",
+        #               class = "source-link"
+        #             )
+        #           )
+        #         )
+        #       )
+        #     )
+        #   )
+        # ),
         
         #### tab para el barplot de datos de casos de delitos sexuales por region (npprDS_region) ####
+        # tabPanel(
+        #   lowercaseTitle("Mapas de casos de delitos sexuales"),
+        #   br(), br(),
+        #   # Menu sidebar con widgets
+        #   sidebarLayout(
+        #     sidebarPanel(
+        #       # botón para seleccionar filtrado
+        #       # selectInput("select_avp_mapaAvp_visualizacion", "Seleccione Visualización:",
+        #       #             choices = c("Región", "Municipios"),
+        #       #             selected = "Región"),
+        #       
+        #       # Botón para seleccionar el año
+        #       selectInput("select_mapa_npprDS_region_año", "Seleccione Año:",
+        #                   choices = levels(mapa_npprDS_region$Año),
+        #                   selected = 1),
+        #       
+        #       # Centrar el checkbox y la tabla
+        #       div(
+        #         style = "flex: 0.7; display: flex; justify-content: center;",
+        #         
+        #         # Checkbox para mostrar/ocultar la tabla de datos
+        #         showDataCheckbox("showTable_npprDS_region"),
+        #       ),
+        #       # Output UI para la tabla de datos
+        #       uiOutput("dataTableUI_npprDS_region")
+        #       
+        #     ),
+        #     
+        #     # Sección principal con los gráficos
+        #     mainPanel(
+        #       fluidRow(
+        #         column(12, 
+        #                div(id = "scrollable-plot", 
+        #                    div(id = "plot-title", uiOutput("plot_title_npprDS_region")),
+        #                    # Mapa 1: Víctimas: Mujeres
+        #                    h5("Víctimas: Mujeres", style = "text-align: center; margin-top: 10px;"),
+        #                    leafletOutput("map_npprDS_victimas_mujeres", height = "300px"),
+        #                    tags$div(style = "margin-top: 10px;"),
+        #                    # Mapa 2: Víctimas: Hombres
+        #                    h5("Víctimas: Hombres", style = "text-align: center; margin-top: 10px;"),
+        #                    leafletOutput("map_npprDS_victimas_hombres", height = "300px"),
+        #                    tags$div(style = "margin-top: 10px;"),
+        #                    # Mapa 3: Ofensores: Mujeres
+        #                    h5("Ofensores: Mujeres", style = "text-align: center; margin-top: 10px;"),
+        #                    leafletOutput("map_npprDS_ofensores_mujeres", height = "300px"),
+        #                    tags$div(style = "margin-top: 10px;"),
+        #                    # Mapa 4: Ofensores: Hombres
+        #                    h5("Ofensores: Hombres", style = "text-align: center; margin-top: 10px;"),
+        #                    leafletOutput("map_npprDS_ofensores_hombres", height = "300px"),
+        #                    height = "100%"))
+        #       ),
+        #       tags$div(style = "padding-bottom: 10px;"),
+        #       tags$div(
+        #         style = "padding-bottom: 10px;",
+        #         div(
+        #           class = "card",
+        #           style = "padding: 15px;color: white; background-color: #3e3f3a; border-radius: 5px; margin-top: 0; width: 100%;",
+        #           h4(
+        #             strong(actualizacion_policia6, style="margin: 0px;") 
+        #           ),
+        #           p(
+        #             "Los datos representados en este mapa corresponden al
+        #             total de casos de deitos sexuales por región del
+        #             Negociado de la Policia desde el año 2019 al 2026. 
+        #             Los datos del 2026 son preliminares.",
+        #             
+        #             style = "font-size: 16px;padding: 0px;" 
+        #           )
+        #         )
+        #       )
+        #     )
+        #   )
+        # ), 
+        
         tabPanel(
           lowercaseTitle("Mapas de casos de delitos sexuales"),
-          br(), br(),
-          # Menu sidebar con widgets
-          sidebarLayout(
-            sidebarPanel(
-              # botón para seleccionar filtrado
-              # selectInput("select_avp_mapaAvp_visualizacion", "Seleccione Visualización:",
-              #             choices = c("Región", "Municipios"),
-              #             selected = "Región"),
+          
+          div(
+            class = "dashboard-container",
+            
+            # MAPAS
+            div(
+              class = "maps-card",
               
-              # Botón para seleccionar el año
-              selectInput("select_mapa_npprDS_region_año", "Seleccione Año:",
-                          choices = levels(mapa_npprDS_region$Año),
-                          selected = 1),
-              
-              # Centrar el checkbox y la tabla
               div(
-                style = "flex: 0.7; display: flex; justify-content: center;",
-                
-                # Checkbox para mostrar/ocultar la tabla de datos
-                showDataCheckbox("showTable_npprDS_region"),
+                class = "plot-title",
+                uiOutput("plot_title_npprDS_region")
               ),
-              # Output UI para la tabla de datos
-              uiOutput("dataTableUI_npprDS_region")
               
+              # MAPA 1: VÍCTIMAS MUJERES
+              div(
+                class = "map-section",
+                
+                h5(
+                  "Víctimas: Mujeres",
+                  style = "text-align: center; margin-top: 10px;"
+                ),
+                
+                leafletOutput(
+                  "map_npprDS_victimas_mujeres",
+                  height = "300px",
+                  width = "100%"
+                )
+              ),
+              
+              # MAPA 2: VÍCTIMAS HOMBRES
+              div(
+                class = "map-section",
+                
+                h5(
+                  "Víctimas: Hombres",
+                  style = "text-align: center; margin-top: 10px;"
+                ),
+                
+                leafletOutput(
+                  "map_npprDS_victimas_hombres",
+                  height = "300px",
+                  width = "100%"
+                )
+              ),
+              
+              # MAPA 3: OFENSORES MUJERES
+              div(
+                class = "map-section",
+                
+                h5(
+                  "Ofensores: Mujeres",
+                  style = "text-align: center; margin-top: 10px;"
+                ),
+                
+                leafletOutput(
+                  "map_npprDS_ofensores_mujeres",
+                  height = "300px",
+                  width = "100%"
+                )
+              ),
+              
+              # MAPA 4: OFENSORES HOMBRES
+              div(
+                class = "map-section",
+                
+                h5(
+                  "Ofensores: Hombres",
+                  style = "text-align: center; margin-top: 10px;"
+                ),
+                
+                leafletOutput(
+                  "map_npprDS_ofensores_hombres",
+                  height = "300px",
+                  width = "100%"
+                )
+              )
             ),
             
-            # Sección principal con los gráficos
-            mainPanel(
-              fluidRow(
-                column(12, 
-                       div(id = "scrollable-plot", 
-                           div(id = "plot-title", uiOutput("plot_title_npprDS_region")),
-                           # Mapa 1: Víctimas: Mujeres
-                           h5("Víctimas: Mujeres", style = "text-align: center; margin-top: 10px;"),
-                           leafletOutput("map_npprDS_victimas_mujeres", height = "300px"),
-                           tags$div(style = "margin-top: 10px;"),
-                           # Mapa 2: Víctimas: Hombres
-                           h5("Víctimas: Hombres", style = "text-align: center; margin-top: 10px;"),
-                           leafletOutput("map_npprDS_victimas_hombres", height = "300px"),
-                           tags$div(style = "margin-top: 10px;"),
-                           # Mapa 3: Ofensores: Mujeres
-                           h5("Ofensores: Mujeres", style = "text-align: center; margin-top: 10px;"),
-                           leafletOutput("map_npprDS_ofensores_mujeres", height = "300px"),
-                           tags$div(style = "margin-top: 10px;"),
-                           # Mapa 4: Ofensores: Hombres
-                           h5("Ofensores: Hombres", style = "text-align: center; margin-top: 10px;"),
-                           leafletOutput("map_npprDS_ofensores_hombres", height = "300px"),
-                           height = "100%"))
-              ),
-              tags$div(style = "padding-bottom: 10px;"),
-              tags$div(
-                style = "padding-bottom: 10px;",
+            # FILTROS
+            div(
+              class = "dashboard-card filters-card",
+              
+              div(
+                class = "filters-row",
+                
+                # AÑO
                 div(
-                  class = "card",
-                  style = "padding: 15px;color: white; background-color: #3e3f3a; border-radius: 5px; margin-top: 0; width: 100%;",
+                  class = "filter-box",
+                  
+                  selectInput(
+                    "select_mapa_npprDS_region_año",
+                    "Seleccione Año:",
+                    choices = levels(mapa_npprDS_region$Año),
+                    selected = 1
+                  )
+                )
+              )
+            ),
+            
+            # INFORMACIÓN
+            div(
+              class = "bottom-row",
+              
+              div(
+                class = "info-column",
+                
+                # NOTA IMPORTANTE
+                div(
+                  class = "info-card",
+                  
                   h4(
-                    strong(actualizacion_policia6, style="margin: 0px;") 
+                    class = "info-card-title",
+                    actualizacion_policia6
                   ),
+                  
                   p(
-                    "Los datos representados en este mapa corresponden al
-                    total de casos de deitos sexuales por región del
-                    Negociado de la Policia desde el año 2019 al 2026. 
-                    Los datos del 2026 son preliminares.",
-                    
-                    style = "font-size: 16px;padding: 0px;" 
+                    "Los datos representados en estos mapas corresponden al
+            total de casos de delitos sexuales por región del
+            Negociado de la Policía desde el año natural 2019 al 2026.
+            Los datos de 2026 son preliminares."
+                  )
+                ),
+                
+                # FUENTE
+                div(
+                  class = "source-card",
+                  
+                  h4(
+                    class = "source-card-title",
+                    "Fuente de los datos"
+                  ),
+                  
+                  p(
+                    tags$a(
+                      href = "https://www.dsp.pr.gov/negociados/negociado-de-la-policia-de-puerto-rico",
+                      target = "_blank",
+                      rel = "noopener noreferrer",
+                      "Policía de Puerto Rico",
+                      class = "source-link"
+                    )
                   )
                 )
               )
             )
           )
-        ), 
+        ),
+        
+        
         
         
         #### tab para el barplot de datos de casos de delitos sexuales por relacion Ofensor/Victima (npprDS_relacion) ####
+        # tabPanel(
+        #   lowercaseTitle("Delitos Sexuales por relación Ofensor/Víctima"),
+        #   br(), br(),
+        # 
+        #   sidebarLayout(
+        #     sidebarPanel(
+        #       style = "display: flex; flex-direction: column; align-items: center;",
+        # 
+        #       # # seleccionar valor de la variable
+        #       div(
+        #         style = "width: 100%; display: flex; justify-content: center; margin-bottom: 20px;",
+        #         div(
+        #           style = "text-align: center; display: inline-block;",
+        #           # botón para seleccionar edad
+        #           createDropdownCheckbox_region(
+        #             label = HTML("Seleccione <br>Región:"),
+        #             choices = npprDS_relacion$Región,
+        #             selected = NULL,
+        #             id = "npprDS_relacion_region"
+        #           ),
+        # 
+        #           # botón para seleccionar el sexo
+        #           createDropdownCheckbox(
+        #             label = HTML("Seleccione <br>Tipo de Relación:"),
+        #             choices = npprDS_relacion$Relación,
+        #             selected = npprDS_relacion$Relación,
+        #             id = "npprDS_relacion_relacion"
+        #           )
+        #         )
+        #       ),
+        # 
+        #       div(
+        #         style = "width: 100%; display: flex; flex-direction: column; align-items: center; padding-top: 0px;",
+        #         div(
+        #           style = "width: 100%; display: flex; justify-content: center; align-items: center;",
+        #           div(
+        #             style = "flex: 1; display: flex; justify-content: center; margin-right: 10px",
+        #             # botón para seleccionar año
+        #             createDropdownCheckbox(
+        #               label = "Seleccione Año(s):",
+        #               choices = npprDS_relacion$Año,
+        #               selected = npprDS_relacion$Año,
+        #               id = "npprDS_relacion_año"
+        #             )
+        #           ),
+        #           div(
+        #             style = "flex: 1; display: flex; justify-content: center; margin-left: 0px;",
+        #             showDataCheckbox("showTable_npprDS_relacion")
+        #           )
+        #         )
+        #       ),
+        # 
+        #       # Output UI para la tabla de datos
+        #       uiOutput("dataTableUI_npprDS_relacion")
+        # 
+        #     ),
+        # 
+        #     # Sección principal con los gráficos
+        #     mainPanel(
+        #       style = "height: calc(100vh - 150px); padding-bottom: 10px;",
+        #       fluidRow(
+        #         column(12,
+        #                div(id = "scrollable-plot",
+        #                    div(id = "plot-title", uiOutput("plot_title_npprDS_relacion")),
+        #                    plotlyOutput("barPlot_npprDS_relacion"),  height = "100%"))
+        #       ),
+        #       tags$div(style = "padding-bottom: 10px;"),
+        #       tags$div(
+        #         style = "padding-bottom: 10px;",
+        #         div(
+        #           class = "card",
+        #           style = "padding: 15px;color: white; background-color: #3e3f3a; border-radius: 5px; margin-top: 0; width: 100%;",
+        #           h4(
+        #             strong(actualizacion_policia6, style="margin: 0px;")
+        #           ),
+        #           uiOutput("texto_npprDS_relacion")
+        #         )
+        #       )
+        #     )
+        #   )
+        # ),
+        
         tabPanel(
           lowercaseTitle("Delitos Sexuales por relación Ofensor/Víctima"),
-          br(), br(),
           
-          sidebarLayout(
-            sidebarPanel(
-              style = "display: flex; flex-direction: column; align-items: center;",
+          div(
+            class = "dashboard-container",
+            
+            # GRÁFICA
+            div(
+              class = "dashboard-card plot-card",
               
-              # # seleccionar valor de la variable
               div(
-                style = "width: 100%; display: flex; justify-content: center; margin-bottom: 20px;",  
+                id = "plot-title",
+                uiOutput("plot_title_npprDS_relacion")
+              ),
+              
+              div(
+                plotlyOutput(
+                  "barPlot_npprDS_relacion",
+                  height = "500px",
+                  width = "100%"
+                )
+              )
+            ),
+            
+            # FILTROS
+            div(
+              class = "dashboard-card filters-card",
+              
+              div(
+                class = "filters-row",
+                
+                # REGIÓN
                 div(
-                  style = "text-align: center; display: inline-block;", 
-                  # botón para seleccionar edad
-                  createDropdownCheckbox_region(
-                    label = HTML("Seleccione <br>Región:"),
+                  class = "filter-box",
+                  
+                  createPickerFilter_region(
+                    label = HTML("Seleccione<br>Región:"),
                     choices = npprDS_relacion$Región,
                     selected = NULL,
                     id = "npprDS_relacion_region"
-                  ),
-    
-                  # botón para seleccionar el sexo
-                  createDropdownCheckbox(
-                    label = HTML("Seleccione <br>Tipo de Relación:"),
+                  )
+                ),
+                
+                # TIPO DE RELACIÓN
+                div(
+                  class = "filter-box",
+                  
+                  createPickerFilter(
+                    label = HTML("Seleccione<br>Tipo de Relación:"),
                     choices = npprDS_relacion$Relación,
                     selected = npprDS_relacion$Relación,
                     id = "npprDS_relacion_relacion"
                   )
-                )
-              ),
-              
-              div(
-                style = "width: 100%; display: flex; flex-direction: column; align-items: center; padding-top: 0px;",
+                ),
+                
+                # AÑO
                 div(
-                  style = "width: 100%; display: flex; justify-content: center; align-items: center;",
-                  div(
-                    style = "flex: 1; display: flex; justify-content: center; margin-right: 10px",
-                    # botón para seleccionar año
-                    createDropdownCheckbox(
-                      label = "Seleccione Año(s):",
-                      choices = npprDS_relacion$Año,
-                      selected = npprDS_relacion$Año,
-                      id = "npprDS_relacion_año"
-                    )
-                  ),
-                  div(
-                    style = "flex: 1; display: flex; justify-content: center; margin-left: 0px;", 
-                    showDataCheckbox("showTable_npprDS_relacion")
+                  class = "filter-box",
+                  
+                  createPickerFilter(
+                    label = "Seleccione año(s):",
+                    choices = npprDS_relacion$Año,
+                    selected = npprDS_relacion$Año,
+                    id = "npprDS_relacion_año"
                   )
+                ),
+                
+                # MOSTRAR DATOS
+                div(
+                  class = "filter-switch",
+                  
+                  showDataToggle("showTable_npprDS_relacion")
                 )
-              ),
-              
-              # Output UI para la tabla de datos
-              uiOutput("dataTableUI_npprDS_relacion")
-              
+              )
             ),
             
-            # Sección principal con los gráficos
-            mainPanel(
-              style = "height: calc(100vh - 150px); padding-bottom: 10px;",
-              fluidRow(
-                column(12, 
-                       div(id = "scrollable-plot", 
-                           div(id = "plot-title", uiOutput("plot_title_npprDS_relacion")),
-                           plotlyOutput("barPlot_npprDS_relacion"),  height = "100%"))
-              ),
-              tags$div(style = "padding-bottom: 10px;"),
-              tags$div(
-                style = "padding-bottom: 10px;",
+            # TABLA + INFORMACIÓN
+            div(
+              class = "bottom-row",
+              
+              # TABLA DE DATOS
+              uiOutput("dataTableUI_npprDS_relacion"),
+              
+              # INFORMACIÓN
+              div(
+                class = "info-column",
+                
+                # NOTA IMPORTANTE
                 div(
-                  class = "card",
-                  style = "padding: 15px;color: white; background-color: #3e3f3a; border-radius: 5px; margin-top: 0; width: 100%;",
+                  class = "info-card",
+                  
                   h4(
-                    strong(actualizacion_policia6, style="margin: 0px;") 
+                    class = "info-card-title",
+                    actualizacion_policia6
                   ),
+                  
                   uiOutput("texto_npprDS_relacion")
+                ),
+                
+                # FUENTE DE LOS DATOS
+                div(
+                  class = "source-card",
+                  
+                  h4(
+                    class = "source-card-title",
+                    "Fuente de los datos"
+                  ),
+                  
+                  p(
+                    tags$a(
+                      href = "https://www.dsp.pr.gov/negociados/negociado-de-la-policia-de-puerto-rico",
+                      target = "_blank",
+                      rel = "noopener noreferrer",
+                      "Policía de Puerto Rico",
+                      class = "source-link"
+                    )
+                  )
                 )
               )
             )
           )
-        ), 
-        
+        ),
         
         #### tab para el barplot de datos de casos de delitos sexuales por tipo de delito y sexo (npprDS_tiposdelitos) ####
+        # tabPanel(
+        #   lowercaseTitle("Delitos Sexuales por tipo de delito y sexo"),
+        #   br(), br(),
+        #   
+        #   sidebarLayout(
+        #     sidebarPanel(
+        #       style = "display: flex; flex-direction: column; align-items: center;",
+        #       
+        #       # # seleccionar valor de la variable
+        #       div(
+        #         style = "width: 100%; display: flex; justify-content: center; margin-bottom: 20px;",  
+        #         div(
+        #           style = "text-align: center; display: inline-block;", 
+        #           # botón para seleccionar edad
+        #           createDropdownCheckbox(
+        #             label = HTML("Seleccione <br>Delito:"),
+        #             choices = npprDS_tiposdelitos$Delitos,
+        #             selected = npprDS_tiposdelitos$Delitos,
+        #             id = "npprDS_tiposdelitos_delito"
+        #           ),
+        #           # botón para seleccionar el sexo
+        #           createDropdownCheckbox(
+        #             label = HTML("Seleccione <br>Sexo de las Víctimas:"),
+        #             choices = npprDS_tiposdelitos$Sexo,
+        #             selected = npprDS_tiposdelitos$Sexo,
+        #             id = "npprDS_tiposdelitos_sexo"
+        #           )
+        #         )
+        #       ),
+        #       
+        #       div(
+        #         style = "width: 100%; display: flex; flex-direction: column; align-items: center; padding-top: 0px;",
+        #         div(
+        #           style = "width: 100%; display: flex; justify-content: center; align-items: center;",
+        #           div(
+        #             style = "flex: 1; display: flex; justify-content: center; margin-right: 10px",
+        #             # botón para seleccionar año
+        #             createDropdownCheckbox(
+        #               label = "Seleccione Año(s):",
+        #               choices = npprDS_tiposdelitos$Año,
+        #               selected = npprDS_tiposdelitos$Año,
+        #               id = "npprDS_tiposdelitos_año"
+        #             )
+        #           ),
+        #           div(
+        #             style = "flex: 1; display: flex; justify-content: center; margin-left: 0px;", 
+        #             showDataCheckbox("showTable_npprDS_tiposdelitos")
+        #           )
+        #         )
+        #       ),
+        #       
+        #       # Output UI para la tabla de datos
+        #       uiOutput("dataTableUI_npprDS_tiposdelitos")
+        #       
+        #     ),
+        #     
+        #     # Sección principal con los gráficos
+        #     mainPanel(
+        #       style = "height: calc(100vh - 150px); padding-bottom: 10px;",
+        #       fluidRow(
+        #         column(12, 
+        #                div(id = "scrollable-plot", 
+        #                    div(id = "plot-title", uiOutput("plot_title_npprDS_tiposdelitos")),
+        #                    plotlyOutput("barPlot_npprDS_tiposdelitos"),  height = "100%"))
+        #       ),
+        #       tags$div(style = "padding-bottom: 10px;"),
+        #       tags$div(
+        #         style = "padding-bottom: 10px;",
+        #         div(
+        #           class = "card",
+        #           style = "padding: 15px;color: white; background-color: #3e3f3a; border-radius: 5px; margin-top: 0; width: 100%;",
+        #           h4(
+        #             strong(actualizacion_policia7, style="margin: 0px;") 
+        #           ),
+        #           p(
+        #             "Los datos representados en esta gráfica corresponden a los
+        #              datos de casos de víctimas de delitos sexuales (por sexo y tipo de delito) 
+        #              a nivel Isla desde el año natural 2019 al 2026. Los datos 
+        #             del 2026 son preliminares.",
+        #             
+        #             style = "font-size: 16px;padding: 0px;" 
+        #           )
+        #         )
+        #       )
+        #     )
+        #   )
+        # ), 
+        
+        
+        
         tabPanel(
           lowercaseTitle("Delitos Sexuales por tipo de delito y sexo"),
-          br(), br(),
           
-          sidebarLayout(
-            sidebarPanel(
-              style = "display: flex; flex-direction: column; align-items: center;",
+          div(
+            class = "dashboard-container",
+            
+            # GRÁFICA
+            div(
+              class = "dashboard-card plot-card",
               
-              # # seleccionar valor de la variable
               div(
-                style = "width: 100%; display: flex; justify-content: center; margin-bottom: 20px;",  
+                id = "plot-title",
+                uiOutput("plot_title_npprDS_tiposdelitos")
+              ),
+              
+              div(
+                plotlyOutput(
+                  "barPlot_npprDS_tiposdelitos",
+                  height = "500px",
+                  width = "100%"
+                )
+              )
+            ),
+            
+            # FILTROS
+            div(
+              class = "dashboard-card filters-card",
+              
+              div(
+                class = "filters-row",
+                
+                # TIPO DE DELITO
                 div(
-                  style = "text-align: center; display: inline-block;", 
-                  # botón para seleccionar edad
-                  createDropdownCheckbox(
-                    label = HTML("Seleccione <br>Delito:"),
+                  class = "filter-box",
+                  
+                  createPickerFilter(
+                    label = HTML("Seleccione<br>Delito:"),
                     choices = npprDS_tiposdelitos$Delitos,
-                    selected = npprDS_tiposdelitos$Delitos,
+                    selected = delitos_iniciales,
                     id = "npprDS_tiposdelitos_delito"
-                  ),
-                  # botón para seleccionar el sexo
-                  createDropdownCheckbox(
-                    label = HTML("Seleccione <br>Sexo de las Víctimas:"),
+                  )
+                ),
+                
+                # SEXO DE LAS VÍCTIMAS
+                div(
+                  class = "filter-box",
+                  
+                  createPickerFilter(
+                    label = HTML("Seleccione<br>Sexo de las Víctimas:"),
                     choices = npprDS_tiposdelitos$Sexo,
                     selected = npprDS_tiposdelitos$Sexo,
                     id = "npprDS_tiposdelitos_sexo"
                   )
-                )
-              ),
-              
-              div(
-                style = "width: 100%; display: flex; flex-direction: column; align-items: center; padding-top: 0px;",
+                ),
+                
+                # AÑO
                 div(
-                  style = "width: 100%; display: flex; justify-content: center; align-items: center;",
-                  div(
-                    style = "flex: 1; display: flex; justify-content: center; margin-right: 10px",
-                    # botón para seleccionar año
-                    createDropdownCheckbox(
-                      label = "Seleccione Año(s):",
-                      choices = npprDS_tiposdelitos$Año,
-                      selected = npprDS_tiposdelitos$Año,
-                      id = "npprDS_tiposdelitos_año"
-                    )
-                  ),
-                  div(
-                    style = "flex: 1; display: flex; justify-content: center; margin-left: 0px;", 
-                    showDataCheckbox("showTable_npprDS_tiposdelitos")
+                  class = "filter-box",
+                  
+                  createPickerFilter(
+                    label = "Seleccione año(s):",
+                    choices = npprDS_tiposdelitos$Año,
+                    selected = npprDS_tiposdelitos$Año,
+                    id = "npprDS_tiposdelitos_año"
                   )
+                ),
+                
+                # MOSTRAR DATOS
+                div(
+                  class = "filter-switch",
+                  
+                  showDataToggle("showTable_npprDS_tiposdelitos")
                 )
-              ),
-              
-              # Output UI para la tabla de datos
-              uiOutput("dataTableUI_npprDS_tiposdelitos")
-              
+              )
             ),
             
-            # Sección principal con los gráficos
-            mainPanel(
-              style = "height: calc(100vh - 150px); padding-bottom: 10px;",
-              fluidRow(
-                column(12, 
-                       div(id = "scrollable-plot", 
-                           div(id = "plot-title", uiOutput("plot_title_npprDS_tiposdelitos")),
-                           plotlyOutput("barPlot_npprDS_tiposdelitos"),  height = "100%"))
-              ),
-              tags$div(style = "padding-bottom: 10px;"),
-              tags$div(
-                style = "padding-bottom: 10px;",
+            # TABLA + INFORMACIÓN
+            div(
+              class = "bottom-row",
+              
+              # TABLA DE DATOS
+              uiOutput("dataTableUI_npprDS_tiposdelitos"),
+              
+              # INFORMACIÓN
+              div(
+                class = "info-column",
+                
+                # NOTA IMPORTANTE
                 div(
-                  class = "card",
-                  style = "padding: 15px;color: white; background-color: #3e3f3a; border-radius: 5px; margin-top: 0; width: 100%;",
+                  class = "info-card",
+                  
                   h4(
-                    strong(actualizacion_policia7, style="margin: 0px;") 
+                    class = "info-card-title",
+                    actualizacion_policia7
                   ),
+                  
                   p(
-                    "Los datos representados en esta gráfica corresponden a los
-                     datos de casos de víctimas de delitos sexuales (por sexo y tipo de delito) 
-                     a nivel Isla desde el año natural 2019 al 2026. Los datos 
-                    del 2026 son preliminares.",
-                    
-                    style = "font-size: 16px;padding: 0px;" 
+                    paste0(
+                      "Los datos representados en esta gráfica corresponden a los ",
+                      "casos de víctimas de delitos sexuales por sexo y tipo de delito ",
+                      "a nivel Isla, desde el año natural 2019 al 2026. ",
+                      "Los datos del 2026 son preliminares."
+                    )
+                  )
+                ),
+                
+                # FUENTE DE LOS DATOS
+                div(
+                  class = "source-card",
+                  
+                  h4(
+                    class = "source-card-title",
+                    "Fuente de los datos"
+                  ),
+                  
+                  p(
+                    tags$a(
+                      href = "https://www.dsp.pr.gov/negociados/negociado-de-la-policia-de-puerto-rico",
+                      target = "_blank",
+                      rel = "noopener noreferrer",
+                      "Policía de Puerto Rico",
+                      class = "source-link"
+                    )
                   )
                 )
               )
             )
           )
-        ), 
+        ),
         
         #### tab para el mapa de incidentes de violencia doméstica por área policiaca (inciMapa) ####
         # tabPanel(
