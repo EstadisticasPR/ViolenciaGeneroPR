@@ -3746,7 +3746,7 @@ ui <-
               class = "bottom-row",
               
               # TABLA DE DATOS
-              uiOutput("dataTableUI_npprDS_relacion"),
+              uiOutput("dataTableUI_opm_opmFemiVD"),
               
               # INFORMACIÓN
               div(
@@ -3758,10 +3758,15 @@ ui <-
                   
                   h4(
                     class = "info-card-title",
-                    actualizacion_policia6
+                    actualizacion_opm1
                   ),
                   
-                  uiOutput("texto_npprDS_relacion")
+                  p(
+                    "Los datos representados en esta gráfica corresponden a
+                      la tasa de asesinatos de mujeres por violencia doméstica,
+                      desde el año natural 1990 al 2025
+                      (tasa por cada 100,000 mujeres)."
+                  )
                 ),
                 
                 # FUENTE DE LOS DATOS
@@ -3775,10 +3780,10 @@ ui <-
                   
                   p(
                     tags$a(
-                      href = "https://www.dsp.pr.gov/negociados/negociado-de-la-policia-de-puerto-rico",
+                      href = "https://www.mujer.pr.gov/",
                       target = "_blank",
                       rel = "noopener noreferrer",
-                      "Policía de Puerto Rico",
+                      "Oficina de la Procuradora de las Mujeres",
                       class = "source-link"
                     )
                   )
@@ -4116,467 +4121,1145 @@ ui <-
       tabsetPanel(
         
         #### tab con datos de violencia domestica (opmFemiVD) ####
+        # tabPanel(
+        #   lowercaseTitle("Feminicidios por violencia doméstica"), 
+        #   br(), br(),
+        #     sidebarLayout(
+        #       sidebarPanel(
+        #         style = "display: flex; flex-direction: column; align-items: center;",
+        #         
+        #         div(
+        #           style = "width: 100%; display: flex; flex-direction: column; align-items: center; padding-top: 0px; margin-bottom: 20px;",
+        #           div(
+        #             style = "width: 100%; display: flex; justify-content: center; align-items: center;",
+        #             div(
+        #               style = "flex: 1; display: flex; justify-content: center; margin-right: 10px",
+        #               # botón para seleccionar el año
+        #               createDropdownCheckbox(
+        #                 label = "Seleccione Año(s):",
+        #                 choices = opmFemiVD$Año,
+        #                 selected = opmFemiVD$Año,
+        #                 id = "opm_opmFemiVD_año"
+        #               )
+        #             ),
+        #             div(
+        #               style = "flex: 1; display: flex; justify-content: center; margin-left: 0px;", 
+        #               showDataCheckbox("showTable_opm_opmFemiVD")
+        #             )
+        #           )
+        #         ),
+        #         
+        #         # Output UI para la tabla de datos
+        #         uiOutput("dataTableUI_opm_opmFemiVD")
+        #         
+        #       ),
+        #     
+        #     
+        #     # Sección principal con los gráficos
+        #     mainPanel(
+        #       style = "height: calc(100vh - 150px); padding-bottom: 10px;",
+        #       fluidRow(
+        #         column(12,
+        #                div(id = "scrollable-plot",
+        #                    div(id = "plot-title", uiOutput("plot_title_opmFemiVD")),
+        #                    plotlyOutput("linePlot_opm_opmFemiVD"),  height = "100%"))
+        #       ),
+        #       tags$div(style = "padding-bottom: 10px;"),
+        #       tags$div(
+        #         style = "padding-bottom: 10px;",
+        #         div(
+        #           class = "card",
+        #           style = "padding: 15px;color: white; background-color: #3e3f3a; border-radius: 5px; margin-top: 0; width: 100%;",
+        #           h4(
+        #             strong(actualizacion_opm1, style="margin: 0px;") 
+        #           ),
+        #           p(
+        #             "Los datos representados en esta gráfica corresponden a
+        #             la tasa de asesinatos de mujeres por violencia doméstica, 
+        #             desde el año natural 1990 al 2025 (Tasa x100,000 mujeres).",
+        #             
+        #             style = "font-size: 16px;padding: 0px;" 
+        #           )
+        #         )
+        #       )
+        #     )
+        #     
+        #   ),
+        # ),
+        
         tabPanel(
-          lowercaseTitle("Feminicidios por violencia doméstica"), 
-          br(), br(),
-            sidebarLayout(
-              sidebarPanel(
-                style = "display: flex; flex-direction: column; align-items: center;",
+          lowercaseTitle("Feminicidios por violencia doméstica"),
+          
+          div(
+            class = "dashboard-container",
+            
+            # GRÁFICA
+            div(
+              class = "dashboard-card plot-card",
+              
+              div(
+                id = "plot-title",
+                uiOutput("plot_title_opmFemiVD")
+              ),
+              
+              div(
+                plotlyOutput("linePlot_opm_opmFemiVD",
+                             height = "500px",
+                             width = "100%")
+              )
+            ),
+            
+            # FILTROS
+            div(
+              class = "dashboard-card filters-card",
+              
+              div(
+                class = "filters-row",
                 
+                # AÑO
                 div(
-                  style = "width: 100%; display: flex; flex-direction: column; align-items: center; padding-top: 0px; margin-bottom: 20px;",
-                  div(
-                    style = "width: 100%; display: flex; justify-content: center; align-items: center;",
-                    div(
-                      style = "flex: 1; display: flex; justify-content: center; margin-right: 10px",
-                      # botón para seleccionar el año
-                      createDropdownCheckbox(
-                        label = "Seleccione Año(s):",
-                        choices = opmFemiVD$Año,
-                        selected = opmFemiVD$Año,
-                        id = "opm_opmFemiVD_año"
-                      )
-                    ),
-                    div(
-                      style = "flex: 1; display: flex; justify-content: center; margin-left: 0px;", 
-                      showDataCheckbox("showTable_opm_opmFemiVD")
-                    )
+                  class = "filter-box",
+                  
+                  createPickerFilter(
+                    label = "Seleccione Año(s):",
+                    choices = opmFemiVD$Año,
+                    selected = opmFemiVD$Año,
+                    id = "opm_opmFemiVD_año"
                   )
                 ),
                 
-                # Output UI para la tabla de datos
-                uiOutput("dataTableUI_opm_opmFemiVD")
-                
-              ),
-            
-            
-            # Sección principal con los gráficos
-            mainPanel(
-              style = "height: calc(100vh - 150px); padding-bottom: 10px;",
-              fluidRow(
-                column(12,
-                       div(id = "scrollable-plot",
-                           div(id = "plot-title", uiOutput("plot_title_opmFemiVD")),
-                           plotlyOutput("linePlot_opm_opmFemiVD"),  height = "100%"))
-              ),
-              tags$div(style = "padding-bottom: 10px;"),
-              tags$div(
-                style = "padding-bottom: 10px;",
+                # TOGGLE PARA MOSTRAR TABLA
                 div(
-                  class = "card",
-                  style = "padding: 15px;color: white; background-color: #3e3f3a; border-radius: 5px; margin-top: 0; width: 100%;",
+                  class = "filter-switch",
+                  
+                  showDataToggle(
+                    inputId = "showTable_opm_opmFemiVD"
+                  )
+                )
+              )
+            ),
+            
+            # TABLA, INFORMACIÓN Y FUENTE
+            div(
+              class = "bottom-row",
+              
+              # COLUMNA DE LA TABLA
+              div(
+                class = "data-column",
+                
+                uiOutput("dataTableUI_opm_opmFemiVD")
+              ),
+              
+              # COLUMNA DE INFORMACIÓN
+              div(
+                class = "info-column",
+                
+                # NOTA IMPORTANTE
+                div(
+                  class = "info-card",
+                  
                   h4(
-                    strong(actualizacion_opm1, style="margin: 0px;") 
+                    class = "info-card-title",
+                    actualizacion_opm1
                   ),
+                  
                   p(
                     "Los datos representados en esta gráfica corresponden a
-                    la tasa de asesinatos de mujeres por violencia doméstica, 
-                    desde el año natural 1990 al 2025 (Tasa x100,000 mujeres).",
-                    
-                    style = "font-size: 16px;padding: 0px;" 
+            la tasa de asesinatos de mujeres por violencia doméstica,
+            desde el año natural 1990 al 2025
+            (tasa por cada 100,000 mujeres)."
+                  )
+                ),
+                
+                # FUENTE DE LOS DATOS
+                div(
+                  class = "source-card",
+                  
+                  h4(
+                    class = "source-card-title",
+                    "Fuente de los datos"
+                  ),
+                  
+                  p(
+                    tags$a(
+                      href = "https://www.mujer.pr.gov/",
+                      target = "_blank",
+                      rel = "noopener noreferrer",
+                      "Oficina de la Procuradora de las Mujeres",
+                      class = "source-link"
+                    )
                   )
                 )
               )
             )
-            
-          ),
+          )
         ),
         
         #### tab con datos de agresores por tipo de situacion (opmAgresores) ####
+        # tabPanel(
+        #   lowercaseTitle("Agresores según el tipo de situación"), 
+        #   br(), br(),
+        #   sidebarLayout(
+        #     sidebarPanel(
+        #       style = "display: flex; flex-direction: column; align-items: center;",
+        #       
+        #       # # seleccionar valor de la variable
+        #       div(
+        #         style = "width: 100%; display: flex; justify-content: center; margin-bottom: 20px;",  
+        #         div(
+        #           style = "text-align: center; display: inline-block;", 
+        #           # botón para seleccionar el tipo de violencia
+        #           createDropdownCheckbox(
+        #             label = HTML("Seleccione<br> Tipo de Situación:"),
+        #             choices = opmAgresores$Razón,
+        #             selected = opmAgresores$Razón,
+        #             id = "opm_opmAgresores_tipo"
+        #           )
+        #         )
+        #       ),
+        #       
+        #       div(
+        #         style = "width: 100%; display: flex; flex-direction: column; align-items: center; padding-top: 0px;",
+        #         div(
+        #           style = "width: 100%; display: flex; justify-content: center; align-items: center;",
+        #           div(
+        #             style = "flex: 1; display: flex; justify-content: center; margin-right: 10px",
+        #             createDropdownCheckbox(
+        #               label = "Seleccione Año(s):",
+        #               choices = opmAgresores$Año,
+        #               selected = opmAgresores$Año,
+        #               id = "opm_opmAgresores_año"
+        #             )
+        #           ),
+        #           div(
+        #             style = "flex: 1; display: flex; justify-content: center; margin-left: 0px;", 
+        #             showDataCheckbox("showTable_opm_opmAgresores")
+        #           )
+        #         )
+        #       ),
+        #       
+        #       # Output UI para la tabla de datos
+        #       uiOutput("dataTableUI_opm_opmAgresores")
+        #       
+        #     ),
+        #     
+        #     # Sección principal con los gráficos
+        #     mainPanel(
+        #       style = "height: calc(100vh - 150px); padding-bottom: 10px;",
+        #       fluidRow(
+        #         column(12, 
+        #                div(id = "scrollable-plot", 
+        #                    div(id = "plot-title", uiOutput("plot_title_opmAgresores")),
+        #                    plotlyOutput("barPlot_opm_opmAgresores"),  height = "100%"))
+        #       ),
+        #       tags$div(style = "padding-bottom: 10px;"),
+        #       tags$div(
+        #         style = "padding-bottom: 10px;",
+        #         div(
+        #           class = "card",
+        #           style = "padding: 15px;color: white; background-color: #3e3f3a; border-radius: 5px; margin-top: 0; width: 100%;",
+        #           h4(
+        #             strong(actualizacion_opm2, style="margin: 0px;") 
+        #           ),
+        #           p(
+        #             "Los datos representados en esta gráfica corresponden a
+        #             los agresores según el tipo de situación en el que estuvieron
+        #             involucrados.",
+        #             
+        #             style = "font-size: 16px;padding: 0px;" 
+        #           )
+        #         )
+        #       )
+        #     )
+        #   ),
+        # ),
+        # 
+        
         tabPanel(
-          lowercaseTitle("Agresores según el tipo de situación"), 
-          br(), br(),
-          sidebarLayout(
-            sidebarPanel(
-              style = "display: flex; flex-direction: column; align-items: center;",
+          lowercaseTitle("Agresores según el tipo de situación"),
+          
+          div(
+            class = "dashboard-container",
+            
+            # GRÁFICA
+            div(
+              class = "dashboard-card plot-card",
               
-              # # seleccionar valor de la variable
               div(
-                style = "width: 100%; display: flex; justify-content: center; margin-bottom: 20px;",  
+                id = "plot-title",
+                uiOutput("plot_title_opmAgresores")
+              ),
+              
+              div(
+                plotlyOutput(
+                  "barPlot_opm_opmAgresores",
+                  width = "100%"
+                )
+              )
+            ),
+            
+            # FILTROS
+            div(
+              class = "dashboard-card filters-card",
+              
+              div(
+                class = "filters-row",
+                
+                # TIPO DE SITUACIÓN
                 div(
-                  style = "text-align: center; display: inline-block;", 
-                  # botón para seleccionar el tipo de violencia
-                  createDropdownCheckbox(
-                    label = HTML("Seleccione<br> Tipo de Situación:"),
+                  class = "filter-box",
+                  
+                  createPickerFilter(
+                    label = HTML("Seleccione<br>Tipo de Situación:"),
                     choices = opmAgresores$Razón,
                     selected = opmAgresores$Razón,
                     id = "opm_opmAgresores_tipo"
                   )
+                ),
+                
+                # AÑO
+                div(
+                  class = "filter-box",
+                  
+                  createPickerFilter(
+                    label = "Seleccione Año(s):",
+                    choices = opmAgresores$Año,
+                    selected = opmAgresores$Año,
+                    id = "opm_opmAgresores_año"
+                  )
+                ),
+                
+                # MOSTRAR DATOS
+                div(
+                  class = "filter-switch",
+                  
+                  showDataToggle("showTable_opm_opmAgresores")
                 )
+              )
+            ),
+            
+            # TABLA + INFORMACIÓN
+            div(
+              class = "bottom-row",
+              
+              # TABLA DE DATOS
+              uiOutput("dataTableUI_opm_opmAgresores"),
+              
+              # INFORMACIÓN
+              div(
+                class = "info-column",
+                
+                # NOTA IMPORTANTE
+                div(
+                  class = "info-card",
+                  
+                  h4(
+                    class = "info-card-title",
+                    actualizacion_opm2
+                  ),
+                  
+                  p(
+                    "Los datos representados en esta gráfica corresponden a
+            los agresores según el tipo de situación en el que
+            estuvieron involucrados."
+                  )
+                ),
+                
+                # FUENTE DE LOS DATOS
+                div(
+                  class = "source-card",
+                  
+                  h4(
+                    class = "source-card-title",
+                    "Fuente de los datos"
+                  ),
+                  
+                  p(
+                    tags$a(
+                      href = "https://www.mujer.pr.gov/",
+                      target = "_blank",
+                      rel = "noopener noreferrer",
+                      "Oficina de la Procuradora de las Mujeres",
+                      class = "source-link"
+                    )
+                  )
+                )
+              )
+            )
+          )
+        ),
+        
+        #### tab con datos de violencia domestica (opmCasos) ####
+        # tabPanel(
+        #   lowercaseTitle("Casos según razón para consulta"), 
+        #   br(), br(),
+        #     sidebarLayout(
+        #       sidebarPanel(
+        #         style = "display: flex; flex-direction: column; align-items: center;",
+        #         
+        #         # # seleccionar valor de la variable
+        #         div(
+        #           style = "width: 100%; display: flex; justify-content: center; margin-bottom: 20px;",  
+        #           div(
+        #             style = "text-align: center; display: inline-block;", 
+        #             # botón para seleccionar el tipo de violencia
+        #             createDropdownCheckbox(
+        #               label = HTML("Seleccione<br>Razón para Consulta:"),
+        #               choices = opmCasos$Razón,
+        #               selected = opmCasos$Razón,
+        #               id = "opm_opmCasos_tipo"
+        #             )
+        #           )
+        #         ),
+        #         
+        #         div(
+        #           style = "width: 100%; display: flex; flex-direction: column; align-items: center; padding-top: 0px;",
+        #           div(
+        #             style = "width: 100%; display: flex; justify-content: center; align-items: center;",
+        #             div(
+        #               style = "flex: 1; display: flex; justify-content: center; margin-right: 10px",
+        #               createDropdownCheckbox(
+        #               label = "Seleccione Año(s):",
+        #               choices = opmCasos$Año,
+        #               selected = opmCasos$Año,
+        #               id = "opm_opmCasos_año"
+        #              )
+        #             ),
+        #             div(
+        #               style = "flex: 1; display: flex; justify-content: center; margin-left: 0px;", 
+        #               showDataCheckbox("showTable_opm_opmCasos")
+        #             )
+        #           )
+        #         ),
+        #         
+        #         # Output UI para la tabla de datos
+        #         uiOutput("dataTableUI_opm_opmCasos")
+        #         
+        #       ),
+        #       
+        #     # Sección principal con los gráficos
+        #     mainPanel(
+        #       style = "height: calc(100vh - 150px); padding-bottom: 10px;",
+        #       fluidRow(
+        #         column(12, 
+        #                div(id = "scrollable-plot", 
+        #                    div(id = "plot-title", uiOutput("plot_title_opmCasos")),
+        #                    plotlyOutput("barPlot_opm_opmCasos"),  height = "100%"))
+        #       ),
+        #       tags$div(style = "padding-bottom: 10px;"),
+        #       tags$div(
+        #         style = "padding-bottom: 10px;",
+        #         div(
+        #           class = "card",
+        #           style = "padding: 15px;color: white; background-color: #3e3f3a; border-radius: 5px; margin-top: 0; width: 100%;",
+        #           h4(
+        #             strong(actualizacion_opm3, style="margin: 0px;") 
+        #           ),
+        #           p(
+        #             "Los datos representados en esta gráfica corresponden a
+        #             la población atendida mediante el programa CRIAS según 
+        #             razón para consulta.",
+        #             
+        #             style = "font-size: 16px;padding: 0px;" 
+        #           )
+        #         )
+        #       )
+        #     )
+        #   ),
+        # ),
+        
+        tabPanel(
+          lowercaseTitle("Casos según razón para consulta"),
+          
+          div(
+            class = "dashboard-container",
+            
+            # GRÁFICA
+            div(
+              class = "dashboard-card plot-card",
+              
+              div(
+                id = "plot-title",
+                uiOutput("plot_title_opmCasos")
               ),
               
               div(
-                style = "width: 100%; display: flex; flex-direction: column; align-items: center; padding-top: 0px;",
-                div(
-                  style = "width: 100%; display: flex; justify-content: center; align-items: center;",
-                  div(
-                    style = "flex: 1; display: flex; justify-content: center; margin-right: 10px",
-                    createDropdownCheckbox(
-                      label = "Seleccione Año(s):",
-                      choices = opmAgresores$Año,
-                      selected = opmAgresores$Año,
-                      id = "opm_opmAgresores_año"
-                    )
-                  ),
-                  div(
-                    style = "flex: 1; display: flex; justify-content: center; margin-left: 0px;", 
-                    showDataCheckbox("showTable_opm_opmAgresores")
-                  )
+                plotlyOutput(
+                  "barPlot_opm_opmCasos",
+                  width = "100%"
                 )
-              ),
-              
-              # Output UI para la tabla de datos
-              uiOutput("dataTableUI_opm_opmAgresores")
-              
+              )
             ),
             
-            # Sección principal con los gráficos
-            mainPanel(
-              style = "height: calc(100vh - 150px); padding-bottom: 10px;",
-              fluidRow(
-                column(12, 
-                       div(id = "scrollable-plot", 
-                           div(id = "plot-title", uiOutput("plot_title_opmAgresores")),
-                           plotlyOutput("barPlot_opm_opmAgresores"),  height = "100%"))
-              ),
-              tags$div(style = "padding-bottom: 10px;"),
-              tags$div(
-                style = "padding-bottom: 10px;",
-                div(
-                  class = "card",
-                  style = "padding: 15px;color: white; background-color: #3e3f3a; border-radius: 5px; margin-top: 0; width: 100%;",
-                  h4(
-                    strong(actualizacion_opm2, style="margin: 0px;") 
-                  ),
-                  p(
-                    "Los datos representados en esta gráfica corresponden a
-                    los agresores según el tipo de situación en el que estuvieron
-                    involucrados.",
-                    
-                    style = "font-size: 16px;padding: 0px;" 
-                  )
-                )
-              )
-            )
-          ),
-        ),
-        
-        
-        #### tab con datos de violencia domestica (opmCasos) ####
-        tabPanel(
-          lowercaseTitle("Casos según razón para consulta"), 
-          br(), br(),
-            sidebarLayout(
-              sidebarPanel(
-                style = "display: flex; flex-direction: column; align-items: center;",
-                
-                # # seleccionar valor de la variable
-                div(
-                  style = "width: 100%; display: flex; justify-content: center; margin-bottom: 20px;",  
-                  div(
-                    style = "text-align: center; display: inline-block;", 
-                    # botón para seleccionar el tipo de violencia
-                    createDropdownCheckbox(
-                      label = HTML("Seleccione<br>Razón para Consulta:"),
-                      choices = opmCasos$Razón,
-                      selected = opmCasos$Razón,
-                      id = "opm_opmCasos_tipo"
-                    )
-                  )
-                ),
-                
-                div(
-                  style = "width: 100%; display: flex; flex-direction: column; align-items: center; padding-top: 0px;",
-                  div(
-                    style = "width: 100%; display: flex; justify-content: center; align-items: center;",
-                    div(
-                      style = "flex: 1; display: flex; justify-content: center; margin-right: 10px",
-                      createDropdownCheckbox(
-                      label = "Seleccione Año(s):",
-                      choices = opmCasos$Año,
-                      selected = opmCasos$Año,
-                      id = "opm_opmCasos_año"
-                     )
-                    ),
-                    div(
-                      style = "flex: 1; display: flex; justify-content: center; margin-left: 0px;", 
-                      showDataCheckbox("showTable_opm_opmCasos")
-                    )
-                  )
-                ),
-                
-                # Output UI para la tabla de datos
-                uiOutput("dataTableUI_opm_opmCasos")
-                
-              ),
+            # FILTROS
+            div(
+              class = "dashboard-card filters-card",
               
-            # Sección principal con los gráficos
-            mainPanel(
-              style = "height: calc(100vh - 150px); padding-bottom: 10px;",
-              fluidRow(
-                column(12, 
-                       div(id = "scrollable-plot", 
-                           div(id = "plot-title", uiOutput("plot_title_opmCasos")),
-                           plotlyOutput("barPlot_opm_opmCasos"),  height = "100%"))
-              ),
-              tags$div(style = "padding-bottom: 10px;"),
-              tags$div(
-                style = "padding-bottom: 10px;",
+              div(
+                class = "filters-row",
+                
+                # RAZÓN PARA CONSULTA
                 div(
-                  class = "card",
-                  style = "padding: 15px;color: white; background-color: #3e3f3a; border-radius: 5px; margin-top: 0; width: 100%;",
+                  class = "filter-box",
+                  
+                  createPickerFilter(
+                    label = HTML("Seleccione<br>Razón para Consulta:"),
+                    choices = opmCasos$Razón,
+                    selected = opmCasos$Razón,
+                    id = "opm_opmCasos_tipo"
+                  )
+                ),
+                
+                # AÑO
+                div(
+                  class = "filter-box",
+                  
+                  createPickerFilter(
+                    label = "Seleccione Año(s):",
+                    choices = opmCasos$Año,
+                    selected = opmCasos$Año,
+                    id = "opm_opmCasos_año"
+                  )
+                ),
+                
+                # MOSTRAR DATOS
+                div(
+                  class = "filter-switch",
+                  
+                  showDataToggle("showTable_opm_opmCasos")
+                )
+              )
+            ),
+            
+            # TABLA + INFORMACIÓN
+            div(
+              class = "bottom-row",
+              
+              # TABLA DE DATOS
+              uiOutput("dataTableUI_opm_opmCasos"),
+              
+              # INFORMACIÓN
+              div(
+                class = "info-column",
+                
+                # NOTA IMPORTANTE
+                div(
+                  class = "info-card",
+                  
                   h4(
-                    strong(actualizacion_opm3, style="margin: 0px;") 
+                    class = "info-card-title",
+                    actualizacion_opm3
                   ),
+                  
                   p(
                     "Los datos representados en esta gráfica corresponden a
-                    la población atendida mediante el programa CRIAS según 
-                    razón para consulta.",
-                    
-                    style = "font-size: 16px;padding: 0px;" 
+            la población atendida mediante el programa CRIAS según
+            razón para consulta."
+                  )
+                ),
+                
+                # FUENTE DE LOS DATOS
+                div(
+                  class = "source-card",
+                  
+                  h4(
+                    class = "source-card-title",
+                    "Fuente de los datos"
+                  ),
+                  
+                  p(
+                    tags$a(
+                      href = "https://www.mujer.pr.gov/",
+                      target = "_blank",
+                      rel = "noopener noreferrer",
+                      "Oficina de la Procuradora de las Mujeres",
+                      class = "source-link"
+                    )
                   )
                 )
               )
             )
-          ),
+          )
         ),
         
         #### tab con datos del género de las víctimas (opmVic) ####
+        # tabPanel(
+        #   lowercaseTitle("Género de las víctimas atendidas"),
+        #   br(), br(),
+        #     sidebarLayout(
+        #       sidebarPanel(
+        #         style = "display: flex; flex-direction: column; align-items: center;",
+        #         
+        #         # # seleccionar valor de la variable
+        #         div(
+        #           style = "width: 100%; display: flex; justify-content: center; margin-bottom: 20px;", 
+        #           div(
+        #             style = "text-align: center; display: inline-block;",  
+        #             # botón para seleccionar el género de las victimas
+        #             createDropdownCheckbox(
+        #               label = "Seleccione Género(s):",
+        #               choices = opmVic$Género,
+        #               selected = opmVic$Género,
+        #               id = "opm_opmVic_género"
+        #             )
+        #           )
+        #         ),
+        #         
+        #         div(
+        #           style = "width: 100%; display: flex; flex-direction: column; align-items: center; padding-top: 0px;",
+        #           div(
+        #             style = "width: 100%; display: flex; justify-content: center; align-items: center;",
+        #             div(
+        #               style = "flex: 1; display: flex; justify-content: center; margin-right: 10px",
+        #               createDropdownCheckbox(
+        #                 label = "Seleccione Año(s):",
+        #                 choices = opmVic$Año,
+        #                 selected = opmVic$Año,
+        #                 id = "opm_opmVic_año"
+        #               )
+        #             ),
+        #             div(
+        #               style = "flex: 1; display: flex; justify-content: center; margin-left: 0px;", 
+        #               showDataCheckbox("showTable_opm_opmVic")
+        #             )
+        #           )
+        #         ),
+        #         
+        #         # Output UI para la tabla de datos
+        #         uiOutput("dataTableUI_opm_opmVic")
+        #         
+        #       ),
+        #     
+        #     # Sección principal con los gráficos
+        #     mainPanel(
+        #       style = "height: calc(100vh - 150px); padding-bottom: 10px;",
+        #       fluidRow(
+        #         column(12, 
+        #                div(id = "scrollable-plot", 
+        #                    div(id = "plot-title", uiOutput("plot_title_opmVic")),
+        #                    plotlyOutput("barPlot_opm_opmVic"),  height = "100%"))
+        #       ),
+        #       tags$div(style = "padding-bottom: 10px;"),
+        #       tags$div(
+        #         style = "padding-bottom: 10px;",
+        #         div(
+        #           class = "card",
+        #           style = "padding: 15px;color: white; background-color: #3e3f3a; border-radius: 5px; margin-top: 0; width: 100%;",
+        #           h4(
+        #             strong(actualizacion_opm4, style="margin: 0px;") 
+        #           ),
+        #           p(
+        #             "Los datos representados en esta gráfica corresponden a
+        #             la identidad de género de víctimas asistidas por el programa CRIAS.",
+        #             
+        #             style = "font-size: 16px;padding: 0px;" 
+        #           )
+        #         )
+        #       )
+        #     )
+        #   ),
+        # ),
+        
         tabPanel(
           lowercaseTitle("Género de las víctimas atendidas"),
-          br(), br(),
-            sidebarLayout(
-              sidebarPanel(
-                style = "display: flex; flex-direction: column; align-items: center;",
-                
-                # # seleccionar valor de la variable
-                div(
-                  style = "width: 100%; display: flex; justify-content: center; margin-bottom: 20px;", 
-                  div(
-                    style = "text-align: center; display: inline-block;",  
-                    # botón para seleccionar el género de las victimas
-                    createDropdownCheckbox(
-                      label = "Seleccione Género(s):",
-                      choices = opmVic$Género,
-                      selected = opmVic$Género,
-                      id = "opm_opmVic_género"
-                    )
-                  )
-                ),
-                
-                div(
-                  style = "width: 100%; display: flex; flex-direction: column; align-items: center; padding-top: 0px;",
-                  div(
-                    style = "width: 100%; display: flex; justify-content: center; align-items: center;",
-                    div(
-                      style = "flex: 1; display: flex; justify-content: center; margin-right: 10px",
-                      createDropdownCheckbox(
-                        label = "Seleccione Año(s):",
-                        choices = opmVic$Año,
-                        selected = opmVic$Año,
-                        id = "opm_opmVic_año"
-                      )
-                    ),
-                    div(
-                      style = "flex: 1; display: flex; justify-content: center; margin-left: 0px;", 
-                      showDataCheckbox("showTable_opm_opmVic")
-                    )
-                  )
-                ),
-                
-                # Output UI para la tabla de datos
-                uiOutput("dataTableUI_opm_opmVic")
-                
-              ),
+          
+          div(
+            class = "dashboard-container",
             
-            # Sección principal con los gráficos
-            mainPanel(
-              style = "height: calc(100vh - 150px); padding-bottom: 10px;",
-              fluidRow(
-                column(12, 
-                       div(id = "scrollable-plot", 
-                           div(id = "plot-title", uiOutput("plot_title_opmVic")),
-                           plotlyOutput("barPlot_opm_opmVic"),  height = "100%"))
+            # GRÁFICA
+            div(
+              class = "dashboard-card plot-card",
+              
+              div(
+                id = "plot-title",
+                uiOutput("plot_title_opmVic")
               ),
-              tags$div(style = "padding-bottom: 10px;"),
-              tags$div(
-                style = "padding-bottom: 10px;",
+              
+              div(
+                plotlyOutput(
+                  "barPlot_opm_opmVic",
+                  width = "100%"
+                )
+              )
+            ),
+            
+            # FILTROS
+            div(
+              class = "dashboard-card filters-card",
+              
+              div(
+                class = "filters-row",
+                
+                # GÉNERO
                 div(
-                  class = "card",
-                  style = "padding: 15px;color: white; background-color: #3e3f3a; border-radius: 5px; margin-top: 0; width: 100%;",
+                  class = "filter-box",
+                  
+                  createPickerFilter(
+                    label = "Seleccione Género(s):",
+                    choices = opmVic$Género,
+                    selected = opmVic$Género,
+                    id = "opm_opmVic_género"
+                  )
+                ),
+                
+                # AÑO
+                div(
+                  class = "filter-box",
+                  
+                  createPickerFilter(
+                    label = "Seleccione Año(s):",
+                    choices = opmVic$Año,
+                    selected = opmVic$Año,
+                    id = "opm_opmVic_año"
+                  )
+                ),
+                
+                # MOSTRAR DATOS
+                div(
+                  class = "filter-switch",
+                  
+                  showDataToggle("showTable_opm_opmVic")
+                )
+              )
+            ),
+            
+            # TABLA + INFORMACIÓN
+            div(
+              class = "bottom-row",
+              
+              # TABLA DE DATOS
+              uiOutput("dataTableUI_opm_opmVic"),
+              
+              # INFORMACIÓN
+              div(
+                class = "info-column",
+                
+                # NOTA IMPORTANTE
+                div(
+                  class = "info-card",
+                  
                   h4(
-                    strong(actualizacion_opm4, style="margin: 0px;") 
+                    class = "info-card-title",
+                    actualizacion_opm4
                   ),
+                  
                   p(
                     "Los datos representados en esta gráfica corresponden a
-                    la identidad de género de víctimas asistidas por el programa CRIAS.",
-                    
-                    style = "font-size: 16px;padding: 0px;" 
+            la identidad de género de víctimas asistidas por el
+            programa CRIAS."
+                  )
+                ),
+                
+                # FUENTE DE LOS DATOS
+                div(
+                  class = "source-card",
+                  
+                  h4(
+                    class = "source-card-title",
+                    "Fuente de los datos"
+                  ),
+                  
+                  p(
+                    tags$a(
+                      href = "https://www.mujer.pr.gov/",
+                      target = "_blank",
+                      rel = "noopener noreferrer",
+                      "Oficina de la Procuradora de las Mujeres",
+                      class = "source-link"
+                    )
                   )
                 )
               )
             )
-          ),
+          )
         ),
         
         #### tab con datos de orientaciones medio de comunicación (opmMedio) ####
+        # tabPanel(
+        #   lowercaseTitle("Medio de orientación a las víctimas"),
+        #   br(), br(),
+        #     sidebarLayout(
+        #       sidebarPanel(
+        #         style = "display: flex; flex-direction: column; align-items: center;",
+        #         
+        #         # # seleccionar valor de la variable
+        #         div(
+        #           style = "width: 100%; display: flex; justify-content: center; margin-bottom: 20px;",  
+        #           div(
+        #             style = "text-align: center; display: inline-block;", 
+        #             # botón para seleccionar el medio de orientación
+        #             createDropdownCheckbox(
+        #               label = HTML("Seleccione<br>el Medio de Orientación:"),
+        #               choices = opmMedio$Orientación,
+        #               selected = opmMedio$Orientación,
+        #               id = "opm_opmMedio_medio"
+        #             )
+        #           )
+        #         ),
+        #         
+        #         div(
+        #           style = "width: 100%; display: flex; flex-direction: column; align-items: center; padding-top: 0px;",
+        #           div(
+        #             style = "width: 100%; display: flex; justify-content: center; align-items: center;",
+        #             div(
+        #               style = "flex: 1; display: flex; justify-content: center; margin-right: 10px",
+        #               # botón para seleccionar el año
+        #               createDropdownCheckbox(
+        #                 label = "Seleccione Año(s):",
+        #                 choices = opmMedio$Año,
+        #                 selected = opmMedio$Año,
+        #                 id = "opm_opmMedio_año"
+        #               )
+        #             ),
+        #             div(
+        #               style = "flex: 1; display: flex; justify-content: center; margin-left: 0px;", 
+        #               showDataCheckbox("showTable_opm_opmMedio")
+        #             )
+        #           )
+        #         ),
+        #         
+        #         # Output UI para la tabla de datos
+        #         uiOutput("dataTableUI_opm_opmMedio")
+        #         
+        #       ),
+        #     
+        #     # Sección principal con los gráficos
+        #     mainPanel(
+        #       style = "height: calc(100vh - 150px); padding-bottom: 10px;",
+        #       fluidRow(
+        #         column(12, 
+        #                div(id = "scrollable-plot", 
+        #                    div(id = "plot-title", uiOutput("plot_title_opmMedio")),
+        #                    plotlyOutput("barPlot_opm_opmMedio"),  height = "100%"))
+        #       ),
+        #       tags$div(style = "padding-bottom: 10px;"),
+        #       tags$div(
+        #         style = "padding-bottom: 10px;",
+        #         div(
+        #           class = "card",
+        #           style = "padding: 15px;color: white; background-color: #3e3f3a; border-radius: 5px; margin-top: 0; width: 100%;",
+        #           h4(
+        #             strong(actualizacion_opm5, style="margin: 0px;") 
+        #           ),
+        #           p(
+        #             "Los datos representados en esta gráfica corresponden a
+        #             las orientaciones ofrecidas mediante el programa CRIAS.",
+        #             
+        #             style = "font-size: 16px;padding: 0px;" 
+        #           )
+        #         )
+        #       )
+        #     )
+        #   ),
+        # ),
+        
         tabPanel(
           lowercaseTitle("Medio de orientación a las víctimas"),
-          br(), br(),
-            sidebarLayout(
-              sidebarPanel(
-                style = "display: flex; flex-direction: column; align-items: center;",
-                
-                # # seleccionar valor de la variable
-                div(
-                  style = "width: 100%; display: flex; justify-content: center; margin-bottom: 20px;",  
-                  div(
-                    style = "text-align: center; display: inline-block;", 
-                    # botón para seleccionar el medio de orientación
-                    createDropdownCheckbox(
-                      label = HTML("Seleccione<br>el Medio de Orientación:"),
-                      choices = opmMedio$Orientación,
-                      selected = opmMedio$Orientación,
-                      id = "opm_opmMedio_medio"
-                    )
-                  )
-                ),
-                
-                div(
-                  style = "width: 100%; display: flex; flex-direction: column; align-items: center; padding-top: 0px;",
-                  div(
-                    style = "width: 100%; display: flex; justify-content: center; align-items: center;",
-                    div(
-                      style = "flex: 1; display: flex; justify-content: center; margin-right: 10px",
-                      # botón para seleccionar el año
-                      createDropdownCheckbox(
-                        label = "Seleccione Año(s):",
-                        choices = opmMedio$Año,
-                        selected = opmMedio$Año,
-                        id = "opm_opmMedio_año"
-                      )
-                    ),
-                    div(
-                      style = "flex: 1; display: flex; justify-content: center; margin-left: 0px;", 
-                      showDataCheckbox("showTable_opm_opmMedio")
-                    )
-                  )
-                ),
-                
-                # Output UI para la tabla de datos
-                uiOutput("dataTableUI_opm_opmMedio")
-                
-              ),
+          
+          div(
+            class = "dashboard-container",
             
-            # Sección principal con los gráficos
-            mainPanel(
-              style = "height: calc(100vh - 150px); padding-bottom: 10px;",
-              fluidRow(
-                column(12, 
-                       div(id = "scrollable-plot", 
-                           div(id = "plot-title", uiOutput("plot_title_opmMedio")),
-                           plotlyOutput("barPlot_opm_opmMedio"),  height = "100%"))
+            # GRÁFICA
+            div(
+              class = "dashboard-card plot-card",
+              
+              div(
+                id = "plot-title",
+                uiOutput("plot_title_opmMedio")
               ),
-              tags$div(style = "padding-bottom: 10px;"),
-              tags$div(
-                style = "padding-bottom: 10px;",
+              
+              div(
+                plotlyOutput(
+                  "barPlot_opm_opmMedio",
+                  width = "100%"
+                )
+              )
+            ),
+            
+            # FILTROS
+            div(
+              class = "dashboard-card filters-card",
+              
+              div(
+                class = "filters-row",
+                
+                # MEDIO DE ORIENTACIÓN
                 div(
-                  class = "card",
-                  style = "padding: 15px;color: white; background-color: #3e3f3a; border-radius: 5px; margin-top: 0; width: 100%;",
+                  class = "filter-box",
+                  
+                  createPickerFilter(
+                    label = HTML("Seleccione<br>el Medio de Orientación:"),
+                    choices = opmMedio$Orientación,
+                    selected = opmMedio$Orientación,
+                    id = "opm_opmMedio_medio"
+                  )
+                ),
+                
+                # AÑO
+                div(
+                  class = "filter-box",
+                  
+                  createPickerFilter(
+                    label = "Seleccione Año(s):",
+                    choices = opmMedio$Año,
+                    selected = opmMedio$Año,
+                    id = "opm_opmMedio_año"
+                  )
+                ),
+                
+                # MOSTRAR DATOS
+                div(
+                  class = "filter-switch",
+                  
+                  showDataToggle("showTable_opm_opmMedio")
+                )
+              )
+            ),
+            
+            # TABLA + INFORMACIÓN
+            div(
+              class = "bottom-row",
+              
+              # TABLA DE DATOS
+              uiOutput("dataTableUI_opm_opmMedio"),
+              
+              # INFORMACIÓN
+              div(
+                class = "info-column",
+                
+                # NOTA IMPORTANTE
+                div(
+                  class = "info-card",
+                  
                   h4(
-                    strong(actualizacion_opm5, style="margin: 0px;") 
+                    class = "info-card-title",
+                    actualizacion_opm5
                   ),
+                  
                   p(
                     "Los datos representados en esta gráfica corresponden a
-                    las orientaciones ofrecidas mediante el programa CRIAS.",
-                    
-                    style = "font-size: 16px;padding: 0px;" 
+            las orientaciones ofrecidas mediante el programa CRIAS."
+                  )
+                ),
+                
+                # FUENTE DE LOS DATOS
+                div(
+                  class = "source-card",
+                  
+                  h4(
+                    class = "source-card-title",
+                    "Fuente de los datos"
+                  ),
+                  
+                  p(
+                    tags$a(
+                      href = "https://www.mujer.pr.gov/",
+                      target = "_blank",
+                      rel = "noopener noreferrer",
+                      "Oficina de la Procuradora de las Mujeres",
+                      class = "source-link"
+                    )
                   )
                 )
               )
             )
-          ),
+          )
         ),
         
         #### tab con datos de los servicios ofrecidos por mes (opmServiciosMes) ####
+        # tabPanel(
+        #   lowercaseTitle("Servicios y alcance de la OPM"), 
+        #   br(), br(),
+        #     sidebarLayout(
+        #       sidebarPanel(
+        #         style = "display: flex; flex-direction: column; align-items: center;",
+        #         
+        #         # # seleccionar valor de la variable
+        #         div(
+        #           style = "width: 100%; display: flex; justify-content: center; margin-bottom: 20px;",  
+        #           div(
+        #             style = "text-align: center; display: inline-block;", 
+        #             # botón para seleccionar el género de las victimas
+        #             createDropdownCheckbox(
+        #               label = HTML("Seleccione <br>el Tipo de Servicio:"),
+        #               choices = opmServiciosMes$Servicio,
+        #               selected = opmServiciosMes$Servicio,
+        #               id = "opm_opmServiciosMes_tipo"
+        #             )
+        #           )
+        #         ),
+        #         
+        #         div(
+        #           style = "width: 100%; display: flex; flex-direction: column; align-items: center; padding-top: 0px;",
+        #           div(
+        #             style = "width: 100%; display: flex; justify-content: center; align-items: center;",
+        #             div(
+        #               style = "flex: 1; display: flex; justify-content: center; margin-right: 10px",
+        #               # botón para seleccionar el año
+        #               createDropdownCheckbox(
+        #                 label = "Seleccione Año(s):",
+        #                 choices = opmServiciosMes$Año,
+        #                 selected = opmServiciosMes$Año,
+        #                 id = "opm_opmServiciosMes_año"
+        #               )
+        #             ),
+        #             div(
+        #               style = "flex: 1; display: flex; justify-content: center; margin-left: 0px;", 
+        #               showDataCheckbox("showTable_opm_opmServiciosMes")
+        #             )
+        #           )
+        #         ),
+        #         
+        #         # Output UI para la tabla de datos
+        #         uiOutput("dataTableUI_opm_opmServiciosMes")
+        #         
+        #       ),
+        #     
+        #     # Sección principal con los gráficos
+        #     mainPanel(
+        #       style = "height: calc(100vh - 150px); padding-bottom: 10px;",
+        #       fluidRow(
+        #         column(12, 
+        #                div(id = "scrollable-plot", 
+        #                    div(id = "plot-title", uiOutput("plot_title_opmServiciosMes")),
+        #                    plotlyOutput("barPlot_opm_opmServiciosMes"),  height = "100%"))
+        #       ),
+        #       tags$div(style = "padding-bottom: 10px;"),
+        #       tags$div(
+        #         style = "padding-bottom: 10px;",
+        #         div(
+        #           class = "card",
+        #           style = "padding: 15px;color: white; background-color: #3e3f3a; border-radius: 5px; margin-top: 0; width: 100%;",
+        #           h4(
+        #             strong(actualizacion_opm6, style="margin: 0px;") 
+        #           ),
+        #           p(
+        #             "Los datos representados en esta gráfica corresponden a
+        #             la población atendida, servicios ofrecidos y seguimientos
+        #             de casos mediante el programa CRIAS. Una misma persona pudo 
+        #             haber recibido más de un servicio alrededor de los años.",
+        #             
+        #             style = "font-size: 16px;padding: 0px;" 
+        #           )
+        #         )
+        #       )
+        #     )
+        #   ),
+        # ),
+        
         tabPanel(
-          lowercaseTitle("Servicios y alcance de la OPM"), 
-          br(), br(),
-            sidebarLayout(
-              sidebarPanel(
-                style = "display: flex; flex-direction: column; align-items: center;",
-                
-                # # seleccionar valor de la variable
-                div(
-                  style = "width: 100%; display: flex; justify-content: center; margin-bottom: 20px;",  
-                  div(
-                    style = "text-align: center; display: inline-block;", 
-                    # botón para seleccionar el género de las victimas
-                    createDropdownCheckbox(
-                      label = HTML("Seleccione <br>el Tipo de Servicio:"),
-                      choices = opmServiciosMes$Servicio,
-                      selected = opmServiciosMes$Servicio,
-                      id = "opm_opmServiciosMes_tipo"
-                    )
-                  )
-                ),
-                
-                div(
-                  style = "width: 100%; display: flex; flex-direction: column; align-items: center; padding-top: 0px;",
-                  div(
-                    style = "width: 100%; display: flex; justify-content: center; align-items: center;",
-                    div(
-                      style = "flex: 1; display: flex; justify-content: center; margin-right: 10px",
-                      # botón para seleccionar el año
-                      createDropdownCheckbox(
-                        label = "Seleccione Año(s):",
-                        choices = opmServiciosMes$Año,
-                        selected = opmServiciosMes$Año,
-                        id = "opm_opmServiciosMes_año"
-                      )
-                    ),
-                    div(
-                      style = "flex: 1; display: flex; justify-content: center; margin-left: 0px;", 
-                      showDataCheckbox("showTable_opm_opmServiciosMes")
-                    )
-                  )
-                ),
-                
-                # Output UI para la tabla de datos
-                uiOutput("dataTableUI_opm_opmServiciosMes")
-                
-              ),
+          lowercaseTitle("Servicios y alcance de la OPM"),
+          
+          div(
+            class = "dashboard-container",
             
-            # Sección principal con los gráficos
-            mainPanel(
-              style = "height: calc(100vh - 150px); padding-bottom: 10px;",
-              fluidRow(
-                column(12, 
-                       div(id = "scrollable-plot", 
-                           div(id = "plot-title", uiOutput("plot_title_opmServiciosMes")),
-                           plotlyOutput("barPlot_opm_opmServiciosMes"),  height = "100%"))
+            # GRÁFICA
+            div(
+              class = "dashboard-card plot-card",
+              
+              div(
+                id = "plot-title",
+                uiOutput("plot_title_opmServiciosMes")
               ),
-              tags$div(style = "padding-bottom: 10px;"),
-              tags$div(
-                style = "padding-bottom: 10px;",
+              
+              div(
+                plotlyOutput(
+                  "barPlot_opm_opmServiciosMes",
+                  width = "100%"
+                )
+              )
+            ),
+            
+            # FILTROS
+            div(
+              class = "dashboard-card filters-card",
+              
+              div(
+                class = "filters-row",
+                
+                # TIPO DE SERVICIO
                 div(
-                  class = "card",
-                  style = "padding: 15px;color: white; background-color: #3e3f3a; border-radius: 5px; margin-top: 0; width: 100%;",
+                  class = "filter-box",
+                  
+                  createPickerFilter(
+                    label = HTML("Seleccione<br>el Tipo de Servicio:"),
+                    choices = opmServiciosMes$Servicio,
+                    selected = opmServiciosMes$Servicio,
+                    id = "opm_opmServiciosMes_tipo"
+                  )
+                ),
+                
+                # AÑO
+                div(
+                  class = "filter-box",
+                  
+                  createPickerFilter(
+                    label = "Seleccione Año(s):",
+                    choices = opmServiciosMes$Año,
+                    selected = opmServiciosMes$Año,
+                    id = "opm_opmServiciosMes_año"
+                  )
+                ),
+                
+                # MOSTRAR DATOS
+                div(
+                  class = "filter-switch",
+                  
+                  showDataToggle("showTable_opm_opmServiciosMes")
+                )
+              )
+            ),
+            
+            # TABLA + INFORMACIÓN
+            div(
+              class = "bottom-row",
+              
+              # TABLA DE DATOS
+              uiOutput("dataTableUI_opm_opmServiciosMes"),
+              
+              # INFORMACIÓN
+              div(
+                class = "info-column",
+                
+                # NOTA IMPORTANTE
+                div(
+                  class = "info-card",
+                  
                   h4(
-                    strong(actualizacion_opm6, style="margin: 0px;") 
+                    class = "info-card-title",
+                    actualizacion_opm6
                   ),
+                  
                   p(
                     "Los datos representados en esta gráfica corresponden a
-                    la población atendida, servicios ofrecidos y seguimientos
-                    de casos mediante el programa CRIAS. Una misma persona pudo 
-                    haber recibido más de un servicio alrededor de los años.",
-                    
-                    style = "font-size: 16px;padding: 0px;" 
+            la población atendida, servicios ofrecidos y seguimientos
+            de casos mediante el programa CRIAS. Una misma persona
+            pudo haber recibido más de un servicio a lo largo de los años."
+                  )
+                ),
+                
+                # FUENTE DE LOS DATOS
+                div(
+                  class = "source-card",
+                  
+                  h4(
+                    class = "source-card-title",
+                    "Fuente de los datos"
+                  ),
+                  
+                  p(
+                    tags$a(
+                      href = "https://www.mujer.pr.gov/",
+                      target = "_blank",
+                      rel = "noopener noreferrer",
+                      "Oficina de la Procuradora de las Mujeres",
+                      class = "source-link"
+                    )
                   )
                 )
               )
             )
-          ),
+          )
         ),
         
         #### tab de Publicaciones de la OPM ####
@@ -6047,164 +6730,399 @@ ui <-
     lowercaseTitle("Instituto de Ciencias Forenses"),
     icon = icon("building-circle-exclamation"),
     tabsetPanel(
+
+      # tabPanel(
+      #   lowercaseTitle("Tendencia de SAKs Kits por estatus"),
+      #   br(), br(),
+      #     sidebarLayout(
+      #       sidebarPanel(
+      #         style = "display: flex; flex-direction: column; align-items: center;",
+      # 
+      #         # # seleccionar valor de la variable
+      #         div(
+      #           style = "width: 100%; display: flex; justify-content: center; margin-bottom: 20px;",
+      #           div(
+      #             style = "text-align: center; display: inline-block;",
+      #             # botón para seleccionar el estado de querella
+      #             createDropdownCheckbox(
+      #               label = "Seleccione Estado de Querella:",
+      #               choices = safekitsDF$Kits,
+      #               selected = safekitsDF$Kits,
+      #               id = "cavv_safekitsDF_Kits"
+      #             )
+      #           )
+      #         ),
+      # 
+      #         div(
+      #           style = "width: 100%; display: flex; flex-direction: column; align-items: center; padding-top: 0px;",
+      #           div(
+      #             style = "width: 100%; display: flex; justify-content: center; align-items: center;",
+      #             div(
+      #               style = "flex: 1; display: flex; justify-content: center; margin-right: 10px",
+      #               # botón para seleccionar el año
+      #               createDropdownCheckbox(
+      #                 label = "Seleccione Año(s):",
+      #                 choices = safekitsDF$Año,
+      #                 selected = safekitsDF$Año,
+      #                 id = "cavv_safekitsDF_Año"
+      #               )
+      #             ),
+      #             div(
+      #               style = "flex: 1; display: flex; justify-content: center; margin-left: 0px;",
+      #               showDataCheckbox("showTable_safekitsDF")
+      #             )
+      #           )
+      #         ),
+      # 
+      #         # Output UI para la tabla de datos
+      #         uiOutput("dataTableUI_safekitsDF")
+      # 
+      #       ),
+      # 
+      #     # Sección principal con los gráficos
+      #     mainPanel(
+      #       style = "height: calc(100vh - 150px); padding-bottom: 10px;",
+      #       fluidRow(
+      #         column(12,
+      #                div(id = "scrollable-plot",
+      #                    div(id = "plot-title", uiOutput("plot_title_safekitsDF")),
+      #                    plotlyOutput("barPlot_safekitsDF"),  height = "100%"))
+      #       ),
+      #       tags$div(style = "padding-bottom: 10px;"),
+      #       tags$div(
+      #         style = "padding-bottom: 10px;",
+      #         div(
+      #           class = "card",
+      #           style = "padding: 15px;color: white; background-color: #3e3f3a; border-radius: 5px; margin-top: 0; width: 100%;",
+      #           h4(
+      #             strong(actualizacion_cavv1, style="margin: 0px;")
+      #           ),
+      #           p(
+      #             "Los datos representados en esta gráfica corresponden a la
+      #             tendencia del equipo de recolecta de evidencia de los
+      #             SAKs Kits en casos de violencia sexual, según el estado de querella,
+      #             desde el año 2019 al 2026.Los datos para el año 2026
+      #             son preliminares.",
+      # 
+      #             style = "font-size: 16px;padding: 0px;"
+      #           )
+      #         )
+      #       )
+      #     )
+      #   )
+      # ),
       
       tabPanel(
-        lowercaseTitle("Tendencia de SAKs Kits por estatus"), 
-        br(), br(),
-          sidebarLayout(
-            sidebarPanel(
-              style = "display: flex; flex-direction: column; align-items: center;",
-              
-              # # seleccionar valor de la variable
-              div(
-                style = "width: 100%; display: flex; justify-content: center; margin-bottom: 20px;",  
-                div(
-                  style = "text-align: center; display: inline-block;",  
-                  # botón para seleccionar el estado de querella
-                  createDropdownCheckbox(
-                    label = "Seleccione Estado de Querella:",
-                    choices = safekitsDF$Kits,
-                    selected = safekitsDF$Kits,
-                    id = "cavv_safekitsDF_Kits"
-                  )
-                )
-              ),
-              
-              div(
-                style = "width: 100%; display: flex; flex-direction: column; align-items: center; padding-top: 0px;",
-                div(
-                  style = "width: 100%; display: flex; justify-content: center; align-items: center;",
-                  div(
-                    style = "flex: 1; display: flex; justify-content: center; margin-right: 10px",
-                    # botón para seleccionar el año
-                    createDropdownCheckbox(
-                      label = "Seleccione Año(s):",
-                      choices = safekitsDF$Año,
-                      selected = safekitsDF$Año,
-                      id = "cavv_safekitsDF_Año"
-                    )
-                  ),
-                  div(
-                    style = "flex: 1; display: flex; justify-content: center; margin-left: 0px;", 
-                    showDataCheckbox("showTable_safekitsDF")
-                  )
-                )
-              ),
-              
-              # Output UI para la tabla de datos
-              uiOutput("dataTableUI_safekitsDF")
-              
-            ),
+        lowercaseTitle("Tendencia de SAKs Kits por estatus"),
+        
+        div(
+          class = "dashboard-container",
           
-          # Sección principal con los gráficos
-          mainPanel(
-            style = "height: calc(100vh - 150px); padding-bottom: 10px;",
-            fluidRow(
-              column(12, 
-                     div(id = "scrollable-plot", 
-                         div(id = "plot-title", uiOutput("plot_title_safekitsDF")),
-                         plotlyOutput("barPlot_safekitsDF"),  height = "100%"))
+          # GRÁFICA
+          div(
+            class = "dashboard-card plot-card",
+            
+            div(
+              id = "plot-title",
+              uiOutput("plot_title_safekitsDF")
             ),
-            tags$div(style = "padding-bottom: 10px;"),
-            tags$div(
-              style = "padding-bottom: 10px;",
+            
+            div(
+              plotlyOutput(
+                "barPlot_safekitsDF",
+                width = "100%"
+              )
+            )
+          ),
+          
+          # FILTROS
+          div(
+            class = "dashboard-card filters-card",
+            
+            div(
+              class = "filters-row",
+              
+              # ESTADO DE QUERELLA
               div(
-                class = "card",
-                style = "padding: 15px;color: white; background-color: #3e3f3a; border-radius: 5px; margin-top: 0; width: 100%;",
+                class = "filter-box",
+                
+                createPickerFilter(
+                  label = HTML("Seleccione<br>Estado de Querella:"),
+                  choices = safekitsDF$Kits,
+                  selected = safekitsDF$Kits,
+                  id = "cavv_safekitsDF_Kits"
+                )
+              ),
+              
+              # AÑO
+              div(
+                class = "filter-box",
+                
+                createPickerFilter(
+                  label = "Seleccione Año(s):",
+                  choices = safekitsDF$Año,
+                  selected = safekitsDF$Año,
+                  id = "cavv_safekitsDF_Año"
+                )
+              ),
+              
+              # MOSTRAR DATOS
+              div(
+                class = "filter-switch",
+                
+                showDataToggle("showTable_safekitsDF")
+              )
+            )
+          ),
+          
+          # TABLA + INFORMACIÓN
+          div(
+            class = "bottom-row",
+            
+            # TABLA DE DATOS
+            uiOutput("dataTableUI_safekitsDF"),
+            
+            # INFORMACIÓN
+            div(
+              class = "info-column",
+              
+              # NOTA IMPORTANTE
+              div(
+                class = "info-card",
+                
                 h4(
-                  strong(actualizacion_cavv1, style="margin: 0px;") 
+                  class = "info-card-title",
+                  actualizacion_cavv1
                 ),
+                
                 p(
                   "Los datos representados en esta gráfica corresponden a la
-                  tendencia del equipo de recolecta de evidencia de los
-                  SAKs Kits en casos de violencia sexual, según el estado de querella,
-                  desde el año 2019 al 2026.Los datos para el año 2026 
-                  son preliminares.",
-                  
-                  style = "font-size: 16px;padding: 0px;" 
+                tendencia del equipo de recolecta de evidencia de los
+                SAKs Kits en casos de violencia sexual, según el estado de
+                querella, desde el año 2019 al 2026. Los datos para el año
+                2026 son preliminares."
+                )
+              ),
+              
+              # FUENTE DE LOS DATOS
+              div(
+                class = "source-card",
+                
+                h4(
+                  class = "source-card-title",
+                  "Fuente de los datos"
+                ),
+                
+                p(
+                  tags$a(
+                    href = "https://www.icf.pr.gov/",
+                    target = "_blank",
+                    rel = "noopener noreferrer",
+                    "Instituto de Ciencias Forenses de Puerto Rico",
+                    class = "source-link"
+                  )
                 )
               )
             )
           )
         )
       ),
+
+  
       
       #### tab con datos de Tendencia Anual de SAFE Kits por Estado de Querella (Edades) ####
+      # tabPanel(
+      #   lowercaseTitle("Tendencia de SAKs Kits por categoría de edad"), 
+      #   br(), br(),
+      #   sidebarLayout(
+      #     sidebarPanel(
+      #       style = "display: flex; flex-direction: column; align-items: center;",
+      #       
+      #       # seleccionar valor de la variable
+      #       div(
+      #         style = "width: 100%; display: flex; justify-content: center; margin-bottom: 20px;",
+      #         div(
+      #           style = "text-align: center; display: inline-block;",
+      #           # botón para seleccionar el estado de querella
+      #           createDropdownCheckbox(
+      #             label = "Seleccione Categoría:",
+      #             choices = safekitsDF_edades$Categoria,
+      #             selected = safekitsDF_edades$Categoria,
+      #             id = "cavv_safekitsDF_edades_Categoria"
+      #           )
+      #         )
+      #       ),
+      #       
+      #       div(
+      #         style = "width: 100%; display: flex; flex-direction: column; align-items: center; padding-top: 0px;",
+      #         div(
+      #           style = "width: 100%; display: flex; justify-content: center; align-items: center;",
+      #           div(
+      #             style = "flex: 1; display: flex; justify-content: center; margin-right: 10px",
+      #             # botón para seleccionar el año
+      #             createDropdownCheckbox(
+      #               label = "Seleccione Año(s):",
+      #               choices = safekitsDF_edades$Año,
+      #               selected = safekitsDF_edades$Año,
+      #               id = "cavv_safekitsDF_edades_Año"
+      #             )
+      #           ),
+      #           div(
+      #             style = "flex: 1; display: flex; justify-content: center; margin-left: 0px;", 
+      #             showDataCheckbox("showTable_safekitsDF_edades")
+      #           )
+      #         )
+      #       ),
+      #       
+      #       # Output UI para la tabla de datos
+      #       uiOutput("dataTableUI_safekitsDF_edades")
+      #       
+      #     ),
+      #     
+      #     # Sección principal con los gráficos
+      #     mainPanel(
+      #       style = "height: calc(100vh - 150px); padding-bottom: 10px;",
+      #       fluidRow(
+      #         column(12, 
+      #                div(id = "scrollable-plot", 
+      #                    div(id = "plot-title", uiOutput("plot_title_safekitsDF_edades")),
+      #                    plotlyOutput("barPlot_safekitsDF_edades"),  height = "100%"))
+      #       ),
+      #       tags$div(style = "padding-bottom: 10px;"),
+      #       tags$div(
+      #         style = "padding-bottom: 10px;",
+      #         div(
+      #           class = "card",
+      #           style = "padding: 15px;color: white; background-color: #3e3f3a; border-radius: 5px; margin-top: 0; width: 100%;",
+      #           h4(
+      #             strong(actualizacion_cavv2, style="margin: 0px;") 
+      #           ),
+      #           p(
+      #             "Los datos representados en esta gráfica corresponden a la
+      #             tendencia del equipo de recolecta de evidencia de los
+      #             SAKs Kits en casos de violencia sexual para aquellos casos con querellas
+      #             segun la clasificacion del individuo (menor de edad o mayor de edad)
+      #             desde el año 2019 al 2026. Los datos para el año 2026 
+      #             son preliminares.",
+      #             
+      #             style = "font-size: 16px;padding: 0px;" 
+      #           )
+      #         )
+      #       )
+      #     )
+      #   )
+      # ),
+      
       tabPanel(
-        lowercaseTitle("Tendencia de SAKs Kits por categoría de edad"), 
-        br(), br(),
-        sidebarLayout(
-          sidebarPanel(
-            style = "display: flex; flex-direction: column; align-items: center;",
+        lowercaseTitle("Tendencia de SAKs Kits por categoría de edad"),
+        
+        div(
+          class = "dashboard-container",
+          
+          # GRÁFICA
+          div(
+            class = "dashboard-card plot-card",
             
-            # seleccionar valor de la variable
             div(
-              style = "width: 100%; display: flex; justify-content: center; margin-bottom: 20px;",
+              id = "plot-title",
+              uiOutput("plot_title_safekitsDF_edades")
+            ),
+            
+            div(
+              plotlyOutput(
+                "barPlot_safekitsDF_edades",
+                width = "100%"
+              )
+            )
+          ),
+          
+          # FILTROS
+          div(
+            class = "dashboard-card filters-card",
+            
+            div(
+              class = "filters-row",
+              
+              # CATEGORÍA
               div(
-                style = "text-align: center; display: inline-block;",
-                # botón para seleccionar el estado de querella
-                createDropdownCheckbox(
-                  label = "Seleccione Categoría:",
+                class = "filter-box",
+                
+                createPickerFilter(
+                  label = HTML("Seleccione<br>Categoría:"),
                   choices = safekitsDF_edades$Categoria,
                   selected = safekitsDF_edades$Categoria,
                   id = "cavv_safekitsDF_edades_Categoria"
                 )
-              )
-            ),
-            
-            div(
-              style = "width: 100%; display: flex; flex-direction: column; align-items: center; padding-top: 0px;",
+              ),
+              
+              # AÑO
               div(
-                style = "width: 100%; display: flex; justify-content: center; align-items: center;",
-                div(
-                  style = "flex: 1; display: flex; justify-content: center; margin-right: 10px",
-                  # botón para seleccionar el año
-                  createDropdownCheckbox(
-                    label = "Seleccione Año(s):",
-                    choices = safekitsDF_edades$Año,
-                    selected = safekitsDF_edades$Año,
-                    id = "cavv_safekitsDF_edades_Año"
-                  )
-                ),
-                div(
-                  style = "flex: 1; display: flex; justify-content: center; margin-left: 0px;", 
-                  showDataCheckbox("showTable_safekitsDF_edades")
+                class = "filter-box",
+                
+                createPickerFilter(
+                  label = "Seleccione Año(s):",
+                  choices = safekitsDF_edades$Año,
+                  selected = safekitsDF_edades$Año,
+                  id = "cavv_safekitsDF_edades_Año"
                 )
+              ),
+              
+              # MOSTRAR DATOS
+              div(
+                class = "filter-switch",
+                
+                showDataToggle("showTable_safekitsDF_edades")
               )
-            ),
-            
-            # Output UI para la tabla de datos
-            uiOutput("dataTableUI_safekitsDF_edades")
-            
+            )
           ),
           
-          # Sección principal con los gráficos
-          mainPanel(
-            style = "height: calc(100vh - 150px); padding-bottom: 10px;",
-            fluidRow(
-              column(12, 
-                     div(id = "scrollable-plot", 
-                         div(id = "plot-title", uiOutput("plot_title_safekitsDF_edades")),
-                         plotlyOutput("barPlot_safekitsDF_edades"),  height = "100%"))
-            ),
-            tags$div(style = "padding-bottom: 10px;"),
-            tags$div(
-              style = "padding-bottom: 10px;",
+          # TABLA + INFORMACIÓN
+          div(
+            class = "bottom-row",
+            
+            # TABLA DE DATOS
+            uiOutput("dataTableUI_safekitsDF_edades"),
+            
+            # INFORMACIÓN
+            div(
+              class = "info-column",
+              
+              # NOTA IMPORTANTE
               div(
-                class = "card",
-                style = "padding: 15px;color: white; background-color: #3e3f3a; border-radius: 5px; margin-top: 0; width: 100%;",
+                class = "info-card",
+                
                 h4(
-                  strong(actualizacion_cavv2, style="margin: 0px;") 
+                  class = "info-card-title",
+                  actualizacion_cavv2
                 ),
+                
                 p(
                   "Los datos representados en esta gráfica corresponden a la
-                  tendencia del equipo de recolecta de evidencia de los
-                  SAKs Kits en casos de violencia sexual para aquellos casos con querellas
-                  segun la clasificacion del individuo (menor de edad o mayor de edad)
-                  desde el año 2019 al 2026. Los datos para el año 2026 
-                  son preliminares.",
-                  
-                  style = "font-size: 16px;padding: 0px;" 
+            tendencia del equipo de recolecta de evidencia de los
+            SAKs Kits en casos de violencia sexual para aquellos casos
+            con querellas, según la clasificación del individuo
+            (menor de edad o mayor de edad), desde el año 2019 al 2026.
+            Los datos para el año 2026 son preliminares."
+                )
+              ),
+              
+              # FUENTE DE LOS DATOS
+              div(
+                class = "source-card",
+                
+                h4(
+                  class = "source-card-title",
+                  "Fuente de los datos"
+                ),
+                
+                p(
+                  tags$a(
+                    href = "https://www.icf.pr.gov/",
+                    target = "_blank",
+                    rel = "noopener noreferrer",
+                    "Instituto de Ciencias Forenses de Puerto Rico",
+                    class = "source-link"
+                  )
                 )
               )
             )
@@ -6213,140 +7131,363 @@ ui <-
       ),
       
       #### tab con datos de Total de kits de agresión sexual analizados ####
+      # tabPanel(
+      #   lowercaseTitle("Kits de agresión sexual analizados"), 
+      #   br(), br(),
+      #   sidebarLayout(
+      #     sidebarPanel(
+      #       style = "display: flex; flex-direction: column; align-items: center;",
+      #       
+      #       # # seleccionar valor de la variable
+      #       div(
+      #         style = "width: 100%; display: flex; justify-content: center; margin-bottom: 20px;",  
+      #         div(
+      #           style = "text-align: center; display: inline-block;",  
+      #           # botón para seleccionar el estado de querella
+      #           createDropdownCheckbox(
+      #             label = "Seleccione Laboratorio(s):",
+      #             choices = safekitsDF_analizados$Laboratorio,
+      #             selected = safekitsDF_analizados$Laboratorio,
+      #             id = "cavv_safekitsDF_analizados_Laboratorio"
+      #           )
+      #         )
+      #       ),
+      #       
+      #       div(
+      #         style = "width: 100%; display: flex; flex-direction: column; align-items: center; padding-top: 0px;",
+      #         div(
+      #           style = "width: 100%; display: flex; justify-content: center; align-items: center;",
+      #           div(
+      #             style = "flex: 1; display: flex; justify-content: center; margin-right: 10px",
+      #             # botón para seleccionar el año
+      #             createDropdownCheckbox(
+      #               label = "Seleccione Año(s):",
+      #               choices = safekitsDF_analizados$Año,
+      #               selected = safekitsDF_analizados$Año,
+      #               id = "cavv_safekitsDF_analizados_Año"
+      #             )
+      #           ),
+      #           div(
+      #             style = "flex: 1; display: flex; justify-content: center; margin-left: 0px;", 
+      #             showDataCheckbox("showTable_safekitsDF_analizados")
+      #           )
+      #         )
+      #       ),
+      #       
+      #       # Output UI para la tabla de datos
+      #       uiOutput("dataTableUI_safekitsDF_analizados")
+      #       
+      #     ),
+      #     
+      #     # Sección principal con los gráficos
+      #     mainPanel(
+      #       style = "height: calc(100vh - 150px); padding-bottom: 10px;",
+      #       fluidRow(
+      #         column(12, 
+      #                div(id = "scrollable-plot", 
+      #                    div(id = "plot-title", uiOutput("plot_title_safekitsDF_analizados")),
+      #                    plotlyOutput("barPlot_safekitsDF_analizados"),  height = "100%"))
+      #       ),
+      #       tags$div(style = "padding-bottom: 10px;"),
+      #       tags$div(
+      #         style = "padding-bottom: 10px;",
+      #         div(
+      #           class = "card",
+      #           style = "padding: 15px;color: white; background-color: #3e3f3a; border-radius: 5px; margin-top: 0; width: 100%;",
+      #           h4(
+      #             strong(actualizacion_cavv3, style="margin: 0px;") 
+      #           ),
+      #           p(
+      #             "Los datos representados en esta gráfica corresponden a la
+      #         cantidad de kits de agresión sexual que han sido analizados
+      #         desde el año 2021 al 2026.Los datos para el año 2026 son preliminares.",
+      #             
+      #             style = "font-size: 16px;padding: 0px;" 
+      #           )
+      #         )
+      #       )
+      #     )
+      #   )
+      # ),
+      
       tabPanel(
-        lowercaseTitle("Kits de agresión sexual analizados"), 
-        br(), br(),
-        sidebarLayout(
-          sidebarPanel(
-            style = "display: flex; flex-direction: column; align-items: center;",
+        lowercaseTitle("Kits de agresión sexual analizados"),
+        
+        div(
+          class = "dashboard-container",
+          
+          # GRÁFICA
+          div(
+            class = "dashboard-card plot-card",
             
-            # # seleccionar valor de la variable
             div(
-              style = "width: 100%; display: flex; justify-content: center; margin-bottom: 20px;",  
+              id = "plot-title",
+              uiOutput("plot_title_safekitsDF_analizados")
+            ),
+            
+            div(
+              plotlyOutput(
+                "barPlot_safekitsDF_analizados",
+                width = "100%"
+              )
+            )
+          ),
+          
+          # FILTROS
+          div(
+            class = "dashboard-card filters-card",
+            
+            div(
+              class = "filters-row",
+              
+              # LABORATORIO
               div(
-                style = "text-align: center; display: inline-block;",  
-                # botón para seleccionar el estado de querella
-                createDropdownCheckbox(
-                  label = "Seleccione Laboratorio(s):",
+                class = "filter-box",
+                
+                createPickerFilter(
+                  label = HTML("Seleccione<br>Laboratorio(s):"),
                   choices = safekitsDF_analizados$Laboratorio,
                   selected = safekitsDF_analizados$Laboratorio,
                   id = "cavv_safekitsDF_analizados_Laboratorio"
                 )
-              )
-            ),
-            
-            div(
-              style = "width: 100%; display: flex; flex-direction: column; align-items: center; padding-top: 0px;",
+              ),
+              
+              # AÑO
               div(
-                style = "width: 100%; display: flex; justify-content: center; align-items: center;",
-                div(
-                  style = "flex: 1; display: flex; justify-content: center; margin-right: 10px",
-                  # botón para seleccionar el año
-                  createDropdownCheckbox(
-                    label = "Seleccione Año(s):",
-                    choices = safekitsDF_analizados$Año,
-                    selected = safekitsDF_analizados$Año,
-                    id = "cavv_safekitsDF_analizados_Año"
-                  )
-                ),
-                div(
-                  style = "flex: 1; display: flex; justify-content: center; margin-left: 0px;", 
-                  showDataCheckbox("showTable_safekitsDF_analizados")
+                class = "filter-box",
+                
+                createPickerFilter(
+                  label = "Seleccione Año(s):",
+                  choices = safekitsDF_analizados$Año,
+                  selected = safekitsDF_analizados$Año,
+                  id = "cavv_safekitsDF_analizados_Año"
                 )
+              ),
+              
+              # MOSTRAR DATOS
+              div(
+                class = "filter-switch",
+                
+                showDataToggle("showTable_safekitsDF_analizados")
               )
-            ),
-            
-            # Output UI para la tabla de datos
-            uiOutput("dataTableUI_safekitsDF_analizados")
-            
+            )
           ),
           
-          # Sección principal con los gráficos
-          mainPanel(
-            style = "height: calc(100vh - 150px); padding-bottom: 10px;",
-            fluidRow(
-              column(12, 
-                     div(id = "scrollable-plot", 
-                         div(id = "plot-title", uiOutput("plot_title_safekitsDF_analizados")),
-                         plotlyOutput("barPlot_safekitsDF_analizados"),  height = "100%"))
-            ),
-            tags$div(style = "padding-bottom: 10px;"),
-            tags$div(
-              style = "padding-bottom: 10px;",
+          # TABLA + INFORMACIÓN
+          div(
+            class = "bottom-row",
+            
+            # TABLA DE DATOS
+            uiOutput("dataTableUI_safekitsDF_analizados"),
+            
+            # INFORMACIÓN
+            div(
+              class = "info-column",
+              
+              # NOTA IMPORTANTE
               div(
-                class = "card",
-                style = "padding: 15px;color: white; background-color: #3e3f3a; border-radius: 5px; margin-top: 0; width: 100%;",
+                class = "info-card",
+                
                 h4(
-                  strong(actualizacion_cavv3, style="margin: 0px;") 
+                  class = "info-card-title",
+                  actualizacion_cavv3
                 ),
+                
                 p(
                   "Los datos representados en esta gráfica corresponden a la
-              cantidad de kits de agresión sexual que han sido analizados
-              desde el año 2021 al 2026.Los datos para el año 2026 son preliminares.",
-                  
-                  style = "font-size: 16px;padding: 0px;" 
+            cantidad de kits de agresión sexual que han sido analizados
+            desde el año 2021 al 2026. Los datos para el año 2026
+            son preliminares."
+                )
+              ),
+              
+              # FUENTE DE LOS DATOS
+              div(
+                class = "source-card",
+                
+                h4(
+                  class = "source-card-title",
+                  "Fuente de los datos"
+                ),
+                
+                p(
+                  tags$a(
+                    href = "https://www.icf.pr.gov/",
+                    target = "_blank",
+                    rel = "noopener noreferrer",
+                    "Instituto de Ciencias Forenses de Puerto Rico",
+                    class = "source-link"
+                  )
                 )
               )
             )
           )
         )
       ),
+      
       #### tab con datos del mapa SAFE Kits recibidos por region (mapa_cavv) ####
+      # tabPanel(
+      #   lowercaseTitle("Mapas de SAKs Kits recibidos por región policiaca"),
+      #   br(), br(),
+      #   
+      #   # Menu sidebar con widgets
+      #   sidebarLayout(
+      #     sidebarPanel(
+      #       # botón para seleccionar año
+      #       selectInput("select_mapaCAVV_año", "Seleccione Año:",
+      #                   choices = levels(mapa_cavv$Año),
+      #                   selected = 1),
+      #       
+      #       # Centrar el checkbox y la tabla
+      #       div(
+      #         style = "flex: 0.7; display: flex; justify-content: center;",
+      #         
+      #         # Checkbox para mostrar/ocultar la tabla de datos
+      #         showDataCheckbox("showTable_mapaCAVV"),
+      #       ),
+      # 
+      #       # Output UI para la tabla de datos
+      #       uiOutput("dataTableUI_mapaCAVV")
+      #     ),
+      #     
+      #     # Sección principal con los gráficos
+      #     mainPanel(
+      #       fluidRow(
+      #         column(12, 
+      #                div(id = "scrollable-plot", 
+      #                    div(id = "plot-title", uiOutput("plot_title_mapaCAVV")),
+      #                    leafletOutput("map_mapaCAVV", height = "450px"),  height = "100%"))
+      #       ),
+      #       #plotlyOutput("map_just_mapaDeli"),
+      #       tags$div(style = "padding-bottom: 10px;"),
+      #       tags$div(
+      #         style = "padding-bottom: 10px;",
+      #         div(
+      #           class = "card",
+      #           style = "padding: 15px;color: white; background-color: #3e3f3a; border-radius: 5px; margin-top: 0; width: 100%;",
+      #           h4(
+      #             strong(actualizacion_cavv4, style="margin: 0px;") 
+      #           ),
+      #           p(
+      #             "Los datos representados en este mapa corresponden a
+      #             la cantidad de kits recibidos por región policiaca
+      #             desde el 2021 al 2026. Los datos para el año 2026 
+      #             son preliminares.",
+      #             
+      #             style = "font-size: 16px;padding: 0px;" 
+      #           )
+      #         )
+      #       )
+      #     )
+      #   )
+      # ), 
+      
       tabPanel(
         lowercaseTitle("Mapas de SAKs Kits recibidos por región policiaca"),
-        br(), br(),
         
-        # Menu sidebar con widgets
-        sidebarLayout(
-          sidebarPanel(
-            # botón para seleccionar año
-            selectInput("select_mapaCAVV_año", "Seleccione Año:",
-                        choices = levels(mapa_cavv$Año),
-                        selected = 1),
+        div(
+          class = "dashboard-container",
+          
+          # MAPA
+          div(
+            class = "maps-card",
             
-            # Centrar el checkbox y la tabla
             div(
-              style = "flex: 0.7; display: flex; justify-content: center;",
-              
-              # Checkbox para mostrar/ocultar la tabla de datos
-              showDataCheckbox("showTable_mapaCAVV"),
+              class = "plot-title",
+              uiOutput("plot_title_mapaCAVV")
             ),
- 
-            # Output UI para la tabla de datos
-            uiOutput("dataTableUI_mapaCAVV")
+            
+            div(
+              class = "map-section",
+              
+              leafletOutput(
+                "map_mapaCAVV",
+                height = "450px",
+                width = "100%"
+              )
+            )
           ),
           
-          # Sección principal con los gráficos
-          mainPanel(
-            fluidRow(
-              column(12, 
-                     div(id = "scrollable-plot", 
-                         div(id = "plot-title", uiOutput("plot_title_mapaCAVV")),
-                         leafletOutput("map_mapaCAVV", height = "450px"),  height = "100%"))
-            ),
-            #plotlyOutput("map_just_mapaDeli"),
-            tags$div(style = "padding-bottom: 10px;"),
-            tags$div(
-              style = "padding-bottom: 10px;",
+          # FILTROS
+          div(
+            class = "dashboard-card filters-card",
+            
+            div(
+              class = "filters-row",
+              
+              # AÑO
               div(
-                class = "card",
-                style = "padding: 15px;color: white; background-color: #3e3f3a; border-radius: 5px; margin-top: 0; width: 100%;",
+                class = "filter-box",
+                
+                selectInput(
+                  "select_mapaCAVV_año",
+                  "Seleccione Año:",
+                  choices = levels(mapa_cavv$Año),
+                  selected = 1
+                )
+              ),
+              
+              # MOSTRAR DATOS
+              div(
+                class = "filter-switch",
+                
+                showDataToggle("showTable_mapaCAVV")
+              )
+            )
+          ),
+          
+          # TABLA + INFORMACIÓN
+          div(
+            class = "bottom-row",
+            
+            # TABLA DE DATOS
+            uiOutput("dataTableUI_mapaCAVV"),
+            
+            # INFORMACIÓN
+            div(
+              class = "info-column",
+              
+              # NOTA IMPORTANTE
+              div(
+                class = "info-card",
+                
                 h4(
-                  strong(actualizacion_cavv4, style="margin: 0px;") 
+                  class = "info-card-title",
+                  actualizacion_cavv4
                 ),
+                
                 p(
                   "Los datos representados en este mapa corresponden a
-                  la cantidad de kits recibidos por región policiaca
-                  desde el 2021 al 2026. Los datos para el año 2026 
-                  son preliminares.",
-                  
-                  style = "font-size: 16px;padding: 0px;" 
+            la cantidad de kits recibidos por región policiaca
+            desde el 2021 al 2026. Los datos para el año 2026
+            son preliminares."
+                )
+              ),
+              
+              # FUENTE DE LOS DATOS
+              div(
+                class = "source-card",
+                
+                h4(
+                  class = "source-card-title",
+                  "Fuente de los datos"
+                ),
+                
+                p(
+                  tags$a(
+                    href = "https://www.icf.pr.gov/",
+                    target = "_blank",
+                    rel = "noopener noreferrer",
+                    "Instituto de Ciencias Forenses de Puerto Rico",
+                    class = "source-link"
+                  )
                 )
               )
             )
           )
         )
-      ), 
+      ),
+      
       #### tab de Publicaciones del CAVV ####
       # tabPanel(
       #   lowercaseTitle("Publicaciones"),

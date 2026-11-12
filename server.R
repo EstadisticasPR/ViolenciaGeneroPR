@@ -3449,9 +3449,6 @@ server <- function(input, output, session) {
   # Crear Card con Fuentes
   output$dataTableUI_npprDS_region <- renderUI({
     if (input$showTable_npprDS_region) {
-      hyperlinks <- c("https://www.dsp.pr.gov/negociados/negociado-de-la-policia-de-puerto-rico")
-      texts <- c("Policía de Puerto Rico")
-      
       tags$div(
         class = "card",
         style = "padding: 10px; width: 98%; margin: 10px auto; border: 1px solid #ddd; border-radius: 5px; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);",  # Usar margin: 10px auto para centrar el card
@@ -3463,9 +3460,7 @@ server <- function(input, output, session) {
             style = "width: 98%; max-width: 800px; overflow-x: auto;",  
             DTOutput("dataTable_npprDS_region")
           )
-        ),
-        
-        createFuenteDiv(hyperlinks, texts)
+        )
       )
     }
   })
@@ -3914,9 +3909,6 @@ server <- function(input, output, session) {
   # Crear Card con Fuentes
   output$dataTableUI_npprDS_relacion  <- renderUI({
     if (input$showTable_npprDS_relacion) {
-      hyperlinks <- c("https://www.dsp.pr.gov/negociados/negociado-de-la-policia-de-puerto-rico")
-      texts <- c("Policía de Puerto Rico")
-      
       tags$div(
         class = "card",
         style = "padding: 10px; width: 98%; margin: 10px auto; border: 1px solid #ddd; border-radius: 5px; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);",  # Usar margin: 10px auto para centrar el card
@@ -3928,9 +3920,7 @@ server <- function(input, output, session) {
             style = "width: 98%; max-width: 800px; overflow-x: auto;",  
             DTOutput("dataTable_npprDS_relacion")
           )
-        ),
-        
-        createFuenteDiv(hyperlinks, texts)
+        )
       )
     }
   })
@@ -4059,9 +4049,6 @@ server <- function(input, output, session) {
   # Crear Card con Fuentes
   output$dataTableUI_npprDS_tiposdelitos  <- renderUI({
     if (input$showTable_npprDS_tiposdelitos) {
-      hyperlinks <- c("https://www.dsp.pr.gov/negociados/negociado-de-la-policia-de-puerto-rico")
-      texts <- c("Policía de Puerto Rico")
-      
       tags$div(
         class = "card",
         style = "padding: 10px; width: 98%; margin: 10px auto; border: 1px solid #ddd; border-radius: 5px; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);",  # Usar margin: 10px auto para centrar el card
@@ -4073,9 +4060,7 @@ server <- function(input, output, session) {
             style = "width: 98%; max-width: 800px; overflow-x: auto;",  
             DTOutput("dataTable_npprDS_tiposdelitos")
           )
-        ),
-        
-        createFuenteDiv(hyperlinks, texts)
+        )
       )
     }
   })
@@ -4268,25 +4253,40 @@ server <- function(input, output, session) {
   })
   
   # Crear Card con Fuentes
+  # output$dataTableUI_opm_opmFemiVD  <- renderUI({
+  #   if (input$showTable_opm_opmFemiVD) {
+  #     
+  #     tags$div(
+  #       class = "card",
+  #       style = "padding: 10px; width: 98%; margin: 10px auto; border: 1px solid #ddd; border-radius: 5px; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);",  # Usar margin: 10px auto para centrar el card
+  #       
+  #       # Contenedor centrado para la tabla
+  #       div(
+  #         style = "padding: 5px; width: 98%; display: flex; justify-content: center;",  
+  #         div(
+  #           style = "width: 98%; max-width: 800px; overflow-x: auto;",  
+  #           DTOutput("dataTable_opm_opmFemiVD")
+  #         )
+  #       )
+  #     )
+  #   }
+  # })
+  
+  # Crear Card con Fuentes
   output$dataTableUI_opm_opmFemiVD  <- renderUI({
     if (input$showTable_opm_opmFemiVD) {
-      hyperlinks <- c("https://www.mujer.pr.gov/")
-      texts <- c("Oficina de la Procuradora de las Mujeres")
-      
       tags$div(
         class = "card",
         style = "padding: 10px; width: 98%; margin: 10px auto; border: 1px solid #ddd; border-radius: 5px; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);",  # Usar margin: 10px auto para centrar el card
         
         # Contenedor centrado para la tabla
         div(
-          style = "padding: 5px; width: 98%; display: flex; justify-content: center;",  
+          style = "padding: 5px; width: 98%; display: flex; justify-content: center;", 
           div(
             style = "width: 98%; max-width: 800px; overflow-x: auto;",  
             DTOutput("dataTable_opm_opmFemiVD")
           )
-        ),
-        
-        createFuenteDiv(hyperlinks, texts)
+        )
       )
     }
   })
@@ -4393,9 +4393,7 @@ server <- function(input, output, session) {
   # Crear Card con Fuentes
   output$dataTableUI_opm_opmAgresores  <- renderUI({
     if (input$showTable_opm_opmAgresores) {
-      hyperlinks <- c("https://www.mujer.pr.gov/")
-      texts <- c("Oficina de la Procuradora de las Mujeres")
-      
+
       tags$div(
         class = "card",
         style = "padding: 10px; width: 98%; margin: 10px auto; border: 1px solid #ddd; border-radius: 5px; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);",  # Usar margin: 10px auto para centrar el card
@@ -4407,9 +4405,7 @@ server <- function(input, output, session) {
             style = "width: 98%; max-width: 800px; overflow-x: auto;",  
             DTOutput("dataTable_opm_opmAgresores")
           )
-        ),
-        
-        createFuenteDiv(hyperlinks, texts)
+        )
       )
     }
   })
@@ -4516,9 +4512,6 @@ server <- function(input, output, session) {
   # Crear Card con Fuentes
   output$dataTableUI_opm_opmCasos  <- renderUI({
     if (input$showTable_opm_opmCasos) {
-      hyperlinks <- c("https://www.mujer.pr.gov/")
-      texts <- c("Oficina de la Procuradora de las Mujeres")
-      
       tags$div(
         class = "card",
         style = "padding: 10px; width: 98%; margin: 10px auto; border: 1px solid #ddd; border-radius: 5px; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);",  # Usar margin: 10px auto para centrar el card
@@ -4530,9 +4523,7 @@ server <- function(input, output, session) {
             style = "width: 98%; max-width: 800px; overflow-x: auto;",  
             DTOutput("dataTable_opm_opmCasos")
           )
-        ),
-        
-        createFuenteDiv(hyperlinks, texts)
+        )
       )
     }
   })
@@ -4632,9 +4623,7 @@ server <- function(input, output, session) {
   # Crear Card con Fuentes
   output$dataTableUI_opm_opmVic  <- renderUI({
     if (input$showTable_opm_opmVic) {
-      hyperlinks <- c("https://www.mujer.pr.gov/")
-      texts <- c("Oficina de la Procuradora de las Mujeres")
-      
+
       tags$div(
         class = "card",
         style = "padding: 10px; width: 98%; margin: 10px auto; border: 1px solid #ddd; border-radius: 5px; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);",  # Usar margin: 10px auto para centrar el card
@@ -4647,8 +4636,6 @@ server <- function(input, output, session) {
             DTOutput("dataTable_opm_opmVic")
           )
         ),
-        
-        createFuenteDiv(hyperlinks, texts)
       )
     }
   })
@@ -4751,9 +4738,6 @@ server <- function(input, output, session) {
   # Crear Card con Fuentes
   output$dataTableUI_opm_opmMedio  <- renderUI({
     if (input$showTable_opm_opmMedio) {
-      hyperlinks <- c("https://www.mujer.pr.gov/")
-      texts <- c("Oficina de la Procuradora de las Mujeres")
-      
       tags$div(
         class = "card",
         style = "padding: 10px; width: 98%; margin: 10px auto; border: 1px solid #ddd; border-radius: 5px; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);",  # Usar margin: 10px auto para centrar el card
@@ -4765,9 +4749,7 @@ server <- function(input, output, session) {
             style = "width: 98%; max-width: 800px; overflow-x: auto;",  
             DTOutput("dataTable_opm_opmMedio")
           )
-        ),
-        
-        createFuenteDiv(hyperlinks, texts)
+        )
       )
     }
   })
@@ -4871,9 +4853,6 @@ server <- function(input, output, session) {
   # Crear Card con Fuentes
   output$dataTableUI_opm_opmServiciosMes  <- renderUI({
     if (input$showTable_opm_opmServiciosMes) {
-      hyperlinks <- c("https://www.mujer.pr.gov/")
-      texts <- c("Oficina de la Procuradora de las Mujeres")
-      
       tags$div(
         class = "card",
         style = "padding: 10px; width: 98%; margin: 10px auto; border: 1px solid #ddd; border-radius: 5px; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);",  # Usar margin: 10px auto para centrar el card
@@ -4885,9 +4864,7 @@ server <- function(input, output, session) {
             style = "width: 98%; max-width: 800px; overflow-x: auto;", 
             DTOutput("dataTable_opm_opmServiciosMes")
           )
-        ),
-        
-        createFuenteDiv(hyperlinks, texts)
+        )
       )
     }
   })
@@ -8585,9 +8562,6 @@ server <- function(input, output, session) {
   # Crear Card con Fuentes
   output$dataTableUI_safekitsDF <- renderUI({
     if (input$showTable_safekitsDF) {
-      hyperlinks <- c("https://www.icf.pr.gov/")
-      texts <- c("Instituto de Ciencias Forenses")
-      
       tags$div(
         class = "card",
         style = "padding: 10px; width: 98%; margin: 10px auto; border: 1px solid #ddd; border-radius: 5px; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);",  # Usar margin: 10px auto para centrar el card
@@ -8599,9 +8573,7 @@ server <- function(input, output, session) {
             style = "width: 98%; max-width: 800px; overflow-x: auto;", 
             DTOutput("dataTable_safekitsDF")
           )
-        ),
-        
-        createFuenteDiv(hyperlinks, texts)
+        )
       )
     }
   })
@@ -8715,8 +8687,6 @@ server <- function(input, output, session) {
   # Crear Card con Fuentes
   output$dataTableUI_safekitsDF_edades  <- renderUI({
     if (input$showTable_safekitsDF_edades) {
-      hyperlinks <- c("https://www.icf.pr.gov/")
-      texts <- c("Instituto de Ciencias Forenses")
       
       tags$div(
         class = "card",
@@ -8729,9 +8699,7 @@ server <- function(input, output, session) {
             style = "width: 98%; max-width: 800px; overflow-x: auto;", 
             DTOutput("dataTable_safekitsDF_edades")
           )
-        ),
-        
-        createFuenteDiv(hyperlinks, texts)
+        )
       )
     }
   })
@@ -8838,9 +8806,6 @@ server <- function(input, output, session) {
   # Crear Card con Fuentes
   output$dataTableUI_safekitsDF_analizados  <- renderUI({
     if (input$showTable_safekitsDF_analizados) {
-      hyperlinks <- c("https://www.icf.pr.gov/")
-      texts <- c("Instituto de Ciencias Forenses")
-      
       tags$div(
         class = "card",
         style = "padding: 10px; width: 98%; margin: 10px auto; border: 1px solid #ddd; border-radius: 5px; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);",  # Usar margin: 10px auto para centrar el card
@@ -8852,9 +8817,7 @@ server <- function(input, output, session) {
             style = "width: 98%; max-width: 800px; overflow-x: auto;", 
             DTOutput("dataTable_safekitsDF_analizados")
           )
-        ),
-        
-        createFuenteDiv(hyperlinks, texts)
+        )
       )
     }
   })
@@ -8902,9 +8865,6 @@ server <- function(input, output, session) {
   # Crear Card con Fuentes
   output$dataTableUI_mapaCAVV  <- renderUI({
     if (input$showTable_mapaCAVV) {
-      hyperlinks <- c("https://www.icf.pr.gov/")
-      texts <- c("Instituto de Ciencias Forenses")
-      
       tags$div(
         class = "card",
         style = "padding: 10px; width: 98%; margin: 10px auto; border: 1px solid #ddd; border-radius: 5px; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);",  # Usar margin: 10px auto para centrar el card
@@ -8916,9 +8876,7 @@ server <- function(input, output, session) {
             style = "width: 98%; max-width: 800px; overflow-x: auto;", 
             DTOutput("dataTable_mapaCAVV")
           )
-        ),
-        
-        createFuenteDiv(hyperlinks, texts)
+        )
       )
     }
   })
