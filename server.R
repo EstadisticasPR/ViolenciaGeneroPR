@@ -8839,11 +8839,9 @@ server <- function(input, output, session) {
   # Renderizar el mapa con Leaflet
   output$map_mapaCAVV <- renderLeaflet({
     data <- mapaCAVV_filt()
-    renderMap(data, value_col = "Cantidad",
+    renderMap_ICF(data, value_col = "Cantidad",
               value_col_region = "Región",
-              map_zoom = 8.5,
-              # provider = providers$CartoDB.Positron,
-              municipios_geo = municipios_geo)
+              map_zoom = 7)
   })
   
   #Titulo de la Grafica

@@ -3077,27 +3077,28 @@ renderMap <- function(data, value_col, value_col_region, map_zoom,
   return(mapa)
 }
 
-# renderMap <- function(data, value_col, value_col_region, map_zoom, 
+
+# renderMap <- function(data, value_col, value_col_region, map_zoom,
 #                       municipios_geo) {
-#   
+# 
 #   # CARTO BASEMAP
 #   carto_api_key <- Sys.getenv("CARTO_API_KEY")
-#   
+# 
 #   carto_positron_url <- paste0(
 #     "https://{s}.basemaps.cartocdn.com/rastertiles/",
 #     "light_all/{z}/{x}/{y}.png?key=",
 #     carto_api_key
 #   )
-#   
+# 
 #   carto_attribution <- paste0(
 #     '&copy; <a href="https://www.openstreetmap.org/copyright" ',
 #     'target="_blank">OpenStreetMap</a> contributors ',
 #     '&copy; <a href="https://carto.com/attributions" ',
 #     'target="_blank">CARTO</a>'
 #   )
-#   
+# 
 #   # VERIFICAR DATOS
-#   
+# 
 #   if (
 #     nrow(data) == 0 ||
 #     !value_col %in% colnames(data) ||
@@ -3108,19 +3109,19 @@ renderMap <- function(data, value_col, value_col_region, map_zoom,
 #         addTiles()
 #     )
 #   }
-#   
+# 
 #   # Valores dinámicos
 #   values <- data[[value_col]]
 #   regiones <- data[[value_col_region]]
-#   
+# 
 #   # Convertir a numérico si fuera necesario
 #   values <- as.numeric(values)
-#   
+# 
 #   # ESCALA DE COLORES
-#   
+# 
 #   min_val <- min(values, na.rm = TRUE)
 #   max_val <- max(values, na.rm = TRUE)
-#   
+# 
 #   if (!is.finite(min_val) || !is.finite(max_val)) {
 #     return(
 #       leaflet() %>%
@@ -3139,28 +3140,28 @@ renderMap <- function(data, value_col, value_col_region, map_zoom,
 #         )
 #     )
 #   }
-#   
+# 
 #   rango <- max_val - min_val
-#   
+# 
 #   num_bins <- 3
-#   
+# 
 #   if (rango < num_bins) {
 #     step <- 1
 #     max_val <- min_val + (num_bins - 1) * step
 #   } else {
 #     step <- ceiling(rango / num_bins)
 #   }
-#   
+# 
 #   bins <- seq(
 #     floor(min_val / step) * step,
 #     ceiling(max_val / step) * step,
 #     by = step
 #   )
-#   
+# 
 #   if (length(bins) < 2) {
 #     bins <- c(min_val, min_val + step)
 #   }
-#   
+# 
 #   violet_colors <- c(
 #     "#f9f5ff",
 #     "#e2b3ff",
@@ -3168,38 +3169,38 @@ renderMap <- function(data, value_col, value_col_region, map_zoom,
 #     "#a64dff",
 #     "#8c33ff"
 #   )
-#   
+# 
 #   num_bins <- length(bins) - 1
-#   
+# 
 #   colors <- violet_colors[
 #     seq_len(min(num_bins, length(violet_colors)))
 #   ]
-#   
+# 
 #   pal <- colorBin(
 #     colors,
 #     domain = values,
 #     bins = bins,
 #     na.color = "transparent"
 #   )
-#   
+# 
 #   # LABELS
-#   
+# 
 #   labels <- paste0(
 #     value_col_region, ": ", regiones,
 #     "<br>",
 #     value_col, ": ", values
 #   ) %>%
 #     lapply(htmltools::HTML)
-#   
+# 
 #   # MAPA
-#   
+# 
 #   leaflet(data) %>%
 #     setView(
 #       lng = -66.5,
 #       lat = 18.2,
 #       zoom = map_zoom
 #     ) %>%
-#     
+# 
 #     addTiles(
 #       urlTemplate = carto_positron_url,
 #       attribution = carto_attribution,
@@ -3208,7 +3209,7 @@ renderMap <- function(data, value_col, value_col_region, map_zoom,
 #         maxZoom = 20
 #       )
 #     ) %>%
-#     
+# 
 #     addPolygons(
 #       fillColor = pal(values),
 #       weight = 1,
@@ -3217,7 +3218,7 @@ renderMap <- function(data, value_col, value_col_region, map_zoom,
 #       dashArray = "",
 #       fillOpacity = 0.7,
 #       label = labels,
-#       
+# 
 #       highlightOptions = highlightOptions(
 #         weight = 2,
 #         color = "#666",
@@ -3226,14 +3227,14 @@ renderMap <- function(data, value_col, value_col_region, map_zoom,
 #         bringToFront = TRUE
 #       )
 #     ) %>%
-#     
+# 
 #     addPolylines(
 #       data = municipios_geo,
 #       weight = 1,
 #       color = "#666",
 #       opacity = 1
 #     ) %>%
-#     
+# 
 #     addLegend(
 #       pal = pal,
 #       values = values,
@@ -4764,7 +4765,7 @@ renderMap_vivienda <- function(data, value_col, value_col_region, map_zoom,
 #   mapa
 # }
 
-# #### renderMap_vivienda_new ####
+#### renderMap_vivienda_new ####
 # renderMap_vivienda_new <- function(data, value_col, value_col_region, map_zoom) {
 #   
 
@@ -5529,6 +5530,455 @@ renderMap_vivienda_municipio <- function(municipios_geo, value_col,
       position = "bottomright",
       labFormat = labelFormat(digits = 0)
     )
+}
+
+#### renderMap_ICF NO COROPLETICO ####
+
+#### renderMap_ICF NO COROPLETICO ####
+renderMap_ICF <- function(data, value_col, value_col_region, map_zoom,
+                          municipios_geo) {
+  
+  # CARTO BASEMAP
+  carto_api_key <- Sys.getenv("CARTO_API_KEY")
+  
+  if (carto_api_key == "") {
+    warning(
+      "CARTO_API_KEY no está configurada. ",
+      "Verifica el archivo .Renviron."
+    )
+  }
+  
+  carto_positron_url <- paste0(
+    "https://{s}.basemaps.cartocdn.com/rastertiles/",
+    "light_all/{z}/{x}/{y}.png?key=",
+    carto_api_key
+  )
+  
+  carto_attribution <- paste0(
+    '&copy; <a href="https://www.openstreetmap.org/copyright" ',
+    'target="_blank">OpenStreetMap</a> contributors ',
+    '&copy; <a href="https://carto.com/attributions" ',
+    'target="_blank">CARTO</a>'
+  )
+  
+  # VERIFICAR DATOS
+  if (
+    nrow(data) == 0 ||
+    !value_col %in% colnames(data) ||
+    !value_col_region %in% colnames(data)
+  ) {
+    
+    mapa <- leaflet() %>%
+      
+      setView(
+        lng = -66.5,
+        lat = 18.2,
+        zoom = map_zoom
+      ) %>%
+      
+      addTiles(
+        urlTemplate = carto_positron_url,
+        attribution = carto_attribution,
+        options = tileOptions(
+          subdomains = "abcd",
+          maxZoom = 20
+        )
+      )
+    
+    mapa <- mapa %>%
+      htmlwidgets::onRender("
+      function(el, x) {
+
+        var map = this;
+
+        if (window.MapHandlers) {
+
+          MapHandlers.init(map, {
+
+            bounds: [
+              [17.85, -67.30],
+              [18.55, -65.20]
+            ],
+
+            totals: {},
+
+            legendTitle: 'Casos',
+
+            infoTitle: 'Regiones'
+
+          });
+
+        }
+
+      }
+    ")
+    
+    return(mapa)
+  }
+  
+  # PREPARAR DATOS
+  data <- st_as_sf(data)
+  
+  data$region_map <- trimws(
+    as.character(data[[value_col_region]])
+  )
+  
+  data$casos_map <- suppressWarnings(
+    as.numeric(data[[value_col]])
+  )
+  
+  data$casos_map[is.na(data$casos_map)] <- 0
+  
+  # COLORES FIJOS POR REGIÓN
+  colores_regiones <- c(
+    "Aguadilla" = "#6A4C93",
+    "Arecibo"   = "#1982C4",
+    "Bayamón"   = "#3A86A8",
+    "Caguas"    = "#008C95",
+    "Carolina"  = "#52A675",
+    "Guayama"   = "#80C41C",
+    "Humacao"   = "#FFBE2E",
+    "Mayagüez"  = "#8338EC",
+    "Ponce"     = "#F4A261",
+    "San Juan"  = "#E76F51"
+  )
+  
+  # NORMALIZAR NOMBRES
+  region_key <- toupper(
+    trimws(data$region_map)
+  )
+  
+  colores_key <- toupper(
+    names(colores_regiones)
+  )
+  
+  # ASIGNAR COLOR A CADA POLÍGONO
+  data$color_region <- unname(
+    colores_regiones[
+      match(region_key, colores_key)
+    ]
+  )
+  
+  # COLOR DE RESPALDO
+  data$color_region[
+    is.na(data$color_region)
+  ] <- "#BDBDBD"
+  
+  # FORMATEAR CASOS
+  data$casos_label <- format(
+    data$casos_map,
+    big.mark = ",",
+    decimal.mark = ".",
+    scientific = FALSE,
+    trim = TRUE
+  )
+  
+  # LABEL INTERACTIVO
+  labels <- paste0(
+    
+    "<div style='
+      font-family: Arial, Helvetica, sans-serif;
+      padding: 3px 5px;
+      min-width: 130px;
+    '>",
+    
+    "<div style='
+      font-size: 14px;
+      font-weight: 700;
+      color: #333333;
+      margin-bottom: 4px;
+    '>",
+    
+    data$region_map,
+    
+    "</div>",
+    
+    "<div style='
+      font-size: 12px;
+      color: #666666;
+    '>",
+    
+    value_col,
+    
+    ": <strong style='color:#333333;'>",
+    
+    data$casos_label,
+    
+    "</strong>",
+    
+    "</div>",
+    
+    "</div>"
+  )
+  
+  # CREAR MAPA
+  mapa <- leaflet(data) %>%
+    
+    setView(
+      lng = -66.5,
+      lat = 18.2,
+      zoom = map_zoom
+    ) %>%
+    
+    # CARTO POSITRON
+    addTiles(
+      urlTemplate = carto_positron_url,
+      attribution = carto_attribution,
+      options = tileOptions(
+        subdomains = "abcd",
+        maxZoom = 20
+      )
+    ) %>%
+    
+    # POLÍGONOS
+    addPolygons(
+      
+      fillColor = ~color_region,
+      
+      fillOpacity = 0.78,
+      
+      color = "#FFFFFF",
+      
+      opacity = 1,
+      
+      weight = 2,
+      
+      smoothFactor = 0.4,
+      
+      label = lapply(
+        labels,
+        htmltools::HTML
+      ),
+      
+      labelOptions = labelOptions(
+        
+        direction = "auto",
+        
+        textsize = "12px",
+        
+        style = list(
+          "background" = "rgba(255,255,255,0.97)",
+          "border" = "none",
+          "border-radius" = "7px",
+          "box-shadow" = "0 2px 7px rgba(0,0,0,0.18)",
+          "padding" = "7px 9px"
+        )
+      ),
+      
+      highlightOptions = highlightOptions(
+        weight = 3,
+        color = "#333333",
+        fillOpacity = 0.90,
+        bringToFront = TRUE
+      )
+    )
+  
+  # POSICIÓN DE LOS NÚMEROS
+  indices_validos <- which(
+    is.finite(data$casos_map)
+  )
+  
+  if (length(indices_validos) > 0) {
+    
+    puntos <- st_point_on_surface(
+      data[indices_validos, ]
+    )
+    
+    coords <- st_coordinates(puntos)
+    
+    value_labels <- paste0(
+      "<div class='nppr-casos-label'>",
+      data$casos_label[indices_validos],
+      "</div>"
+    )
+    
+    mapa <- mapa %>%
+      
+      addLabelOnlyMarkers(
+        
+        lng = coords[, 1],
+        lat = coords[, 2],
+        
+        label = lapply(
+          value_labels,
+          htmltools::HTML
+        ),
+        
+        labelOptions = labelOptions(
+          
+          noHide = TRUE,
+          
+          direction = "center",
+          
+          textOnly = TRUE,
+          
+          className = "nppr-casos-marker"
+        )
+      )
+  }
+  
+  # ESTILOS CSS
+  mapa <- mapa %>%
+    
+    addControl(
+      
+      html = "
+
+      <style>
+
+      .nppr-casos-marker {
+        background: transparent !important;
+        border: none !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+      }
+
+      .nppr-casos-label {
+
+        font-family:
+          Arial,
+          Helvetica,
+          sans-serif;
+
+        font-size: 13px;
+
+        font-weight: 700;
+
+        color: #FFFFFF;
+
+        text-align: center;
+
+        white-space: nowrap;
+
+        pointer-events: none;
+
+        text-shadow:
+          -1px -1px 2px rgba(0,0,0,0.75),
+           1px -1px 2px rgba(0,0,0,0.75),
+          -1px  1px 2px rgba(0,0,0,0.75),
+           1px  1px 2px rgba(0,0,0,0.75);
+      }
+
+      </style>
+
+      ",
+      
+      position = "topleft"
+    )
+  
+  # LEYENDA
+  legend_items <- paste0(
+    
+    mapply(
+      
+      function(region, color) {
+        
+        paste0(
+          
+          "<div style='
+            display:flex;
+            align-items:center;
+            margin:4px 0;
+            font-size:12px;
+            color:#555;
+          '>",
+          
+          "<span style='
+            display:inline-block;
+            width:14px;
+            height:14px;
+            background:",
+          color,
+          ";
+            border-radius:4px;
+            margin-right:8px;
+            flex-shrink:0;
+          '></span>",
+          
+          "<span>",
+          region,
+          "</span>",
+          
+          "</div>"
+        )
+      },
+      
+      names(colores_regiones),
+      colores_regiones,
+      
+      SIMPLIFY = TRUE
+    ),
+    
+    collapse = ""
+  )
+  
+  legend_html <- paste0(
+    
+    "<div style='
+      background:rgba(255,255,255,0.96);
+      padding:12px 14px;
+      border-radius:9px;
+      box-shadow:0 2px 10px rgba(0,0,0,0.18);
+      font-family:Arial, Helvetica, sans-serif;
+    '>",
+    
+    "<div style='
+      font-size:14px;
+      font-weight:700;
+      color:#333;
+      margin-bottom:7px;
+    '>",
+    
+    "Regiones",
+    
+    "</div>",
+    
+    legend_items,
+    
+    "</div>"
+  )
+  
+  mapa <- mapa %>%
+    
+    addControl(
+      html = legend_html,
+      position = "bottomright"
+    )
+  
+  # =====================================================
+  # MAP HANDLERS
+  # =====================================================
+  
+  mapa <- mapa %>%
+    htmlwidgets::onRender("
+    function(el, x) {
+
+      var map = this;
+
+      if (window.MapHandlers) {
+
+        MapHandlers.init(map, {
+
+          bounds: [
+            [17.85, -67.30],
+            [18.55, -65.20]
+          ],
+
+          totals: {},
+
+          legendTitle: 'Casos',
+
+          infoTitle: 'Regiones'
+
+        });
+
+      }
+
+    }
+  ")
+  
+  # RETORNAR MAPA
+  mapa
 }
 
 #### definitionCards ####
