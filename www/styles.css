@@ -432,7 +432,7 @@
 
 .info-column {
   width: 100%;
-  flex: 1 1 100%;
+  flex: 0 0 100%;
   min-width: 0;
   margin-left: 0 !important;
   padding-left: 0 !important;
@@ -444,28 +444,29 @@
    ========================================================= */
 
 .bottom-row.show-table {
-  display: flex;
-  flex-wrap: nowrap;
   gap: 20px;
-  width: 100%;
-  align-items: flex-start;
 }
 
-/* TABLA: aproximadamente 70% */
+
+/*
+   La tabla ocupa aproximadamente 2/3
+*/
 
 .bottom-row.show-table > [id^="dataTableUI_"] {
-  width: calc(69.7% - 10px);
-  flex: 0 0 calc(69.7% - 10px);
+  width: calc(66.666% - 10px);
+  flex: 0 0 calc(66.666% - 10px);
   min-width: 0;
   overflow: visible;
 }
 
-/* INFORMACIÓN: aproximadamente 30% */
 
-.bottom-row.show-table > .info-column {
-  width: calc(30.3% - 10px);
-  flex: 0 0 calc(30.3% - 10px);
-  min-width: 0;
+/*
+   Información ocupa aproximadamente 1/3
+*/
+
+.bottom-row.show-table .info-column {
+  width: calc(33.333% - 10px);
+  flex: 0 0 calc(33.333% - 10px);
 }
 
 
@@ -502,7 +503,6 @@
   overflow-x: auto;
   margin-bottom: 15px;
 }
-
 
 
 /* =========================================================
@@ -608,18 +608,12 @@
    RESPONSIVE
    ========================================================= */
 
-
 @media (max-width: 900px) {
-  .bottom-row.show-table {
-    flex-direction: column;
-  }
 
-  .bottom-row.show-table > [id^="dataTableUI_"],
-  .bottom-row.show-table > .info-column {
-    width: 100%;
-    flex: 0 0 100%;
+  .dashboard-container,
+  .map-dashboard {
+    padding: 10px;
   }
-}
 
 
   /* -------------------------

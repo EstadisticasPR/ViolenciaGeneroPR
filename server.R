@@ -5422,9 +5422,6 @@ server <- function(input, output, session) {
   # Crear Card con Fuentes
   output$dataTableUI_dcr_dcrAlternos  <- renderUI({
     if (input$showTable_dcr_dcrAlternos) {
-      hyperlinks <- c("https://dcr.pr.gov/")
-      texts <- c("Departamento de Corrección y Rehabilitación")
-      
       tags$div(
         class = "card",
         style = "padding: 10px; width: 98%; margin: 10px auto; border: 1px solid #ddd; border-radius: 5px; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);",  # Usar margin: 10px auto para centrar el card
@@ -5436,9 +5433,7 @@ server <- function(input, output, session) {
             style = "width: 98%; max-width: 800px; overflow-x: auto;", 
             DTOutput("dataTable_dcr_dcrAlternos")
           )
-        ),
-        
-        createFuenteDiv(hyperlinks, texts)
+        )
       )
     }
   })
@@ -5575,9 +5570,6 @@ server <- function(input, output, session) {
   # Crear Card con Fuentes
   output$dataTableUI_dcr_dcrPSAJ  <- renderUI({
     if (input$showTable_dcr_dcrPSAJ) {
-      hyperlinks <- c("https://dcr.pr.gov/")
-      texts <- c("Departamento de Corrección y Rehabilitación")
-      
       tags$div(
         class = "card",
         style = "padding: 10px; width: 98%; margin: 10px auto; border: 1px solid #ddd; border-radius: 5px; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);",  # Usar margin: 10px auto para centrar el card
@@ -5589,9 +5581,7 @@ server <- function(input, output, session) {
             style = "width: 98%; max-width: 800px; overflow-x: auto;", 
             DTOutput("dataTable_dcr_dcrPSAJ")
           )
-        ),
-        
-        createFuenteDiv(hyperlinks, texts)
+        )
       )
     }
   })
@@ -5867,9 +5857,6 @@ server <- function(input, output, session) {
   # Crear Card con Fuentes
   output$dataTableUI_dcr_dcrAAVSV  <- renderUI({
     if (input$showTable_dcr_dcrAAVSV) {
-      hyperlinks <- c("https://dcr.pr.gov/")
-      texts <- c("Departamento de Corrección y Rehabilitación")
-      
       tags$div(
         class = "card",
         style = "padding: 10px; width: 90%; margin: 10px auto; border: 1px solid #ddd; border-radius: 5px; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);",  # Usar margin: 10px auto para centrar el card
@@ -5881,9 +5868,7 @@ server <- function(input, output, session) {
             style = "width: 90%; max-width: 750px; overflow-x: auto;",  
             DTOutput("dataTable_dcr_dcrAAVSV")
           )
-        ),
-        
-        createFuenteDiv(hyperlinks, texts)
+        )
       )
     }
   })
@@ -6038,8 +6023,6 @@ server <- function(input, output, session) {
   # Crear Card con Fuentes
   output$dataTableUI_dcr_dcrCSVC  <- renderUI({
     if (input$showTable_dcr_dcrCSVC) {
-      hyperlinks <- c("https://dcr.pr.gov/")
-      texts <- c("Departamento de Corrección y Rehabilitación")
       
       tags$div(
         class = "card",
@@ -6052,9 +6035,7 @@ server <- function(input, output, session) {
             style = "width: 90%; max-width: 750px; overflow-x: auto;",  
             DTOutput("dataTable_dcr_dcrCSVC")
           )
-        ),
-        
-        createFuenteDiv(hyperlinks, texts)
+        )
       )
     }
   })
@@ -6560,9 +6541,6 @@ server <- function(input, output, session) {
   # Crear Card con Fuentes
   output$dataTableUI_OP_Ley148_ex_parteEmitidas <- renderUI({
     if (input$showTable_OP_Ley148_ex_parteEmitidas) {
-      hyperlinks <- c("https://poderjudicial.pr/mision-y-vision-de-la-rama-judicial/")
-      texts <- c("Oficina de Administración de los Tribunales, Directoría de Operaciones, Oficina de Estadísticas")
-      
       tags$div(
         class = "card",
         style = "padding: 10px; width: 90%; margin: 10px auto; border: 1px solid #ddd; border-radius: 5px; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);",  # Usar margin: 10px auto para centrar el card
@@ -6574,9 +6552,7 @@ server <- function(input, output, session) {
             style = "width: 98%; max-width: 800px; overflow-x: auto;", 
             DTOutput("dataTable_OP_Ley148_ex_parteEmitidas")
           )
-        ),
-        
-        createFuenteDiv(hyperlinks, texts)
+        )
       )
     }
   })
@@ -6787,9 +6763,7 @@ server <- function(input, output, session) {
   # Crear Card con Fuentes
   output$dataTableUI_OP_LEY148Archivadas  <- renderUI({
     if (input$showTable_OP_LEY148Archivadas) {
-      hyperlinks <- c("https://poderjudicial.pr/mision-y-vision-de-la-rama-judicial/")
-      texts <- c("Oficina de Administración de los Tribunales, Directoría de Operaciones, Oficina de Estadísticas")
-      
+
       tags$div(
         class = "card",
         style = "padding: 10px; width: 75%; margin: 10px auto; border: 1px solid #ddd; border-radius: 5px; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);",  # Usar margin: 10px auto para centrar el card
@@ -6801,9 +6775,7 @@ server <- function(input, output, session) {
             style = "width: 98%; max-width: 800px; overflow-x: auto;",  
             DTOutput("dataTable_OP_LEY148Archivadas")
           )
-        ),
-        
-        createFuenteDiv(hyperlinks, texts)
+        )
       )
     }
   })
@@ -7021,9 +6993,7 @@ server <- function(input, output, session) {
   # Crear Card con Fuentes
   output$dataTableUI_OP_LEY148Denegadas  <- renderUI({
     if (input$showTable_OP_LEY148Denegadas) {
-      hyperlinks <- c("https://poderjudicial.pr/mision-y-vision-de-la-rama-judicial/")
-      texts <- c("Oficina de Administración de los Tribunales, Directoría de Operaciones, Oficina de Estadísticas")
-      
+ 
       tags$div(
         class = "card",
         style = "padding: 10px; width: 85%; margin: 10px auto; border: 1px solid #ddd; border-radius: 5px; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);",  # Usar margin: 10px auto para centrar el card
@@ -7035,9 +7005,7 @@ server <- function(input, output, session) {
             style = "width: 98%; max-width: 800px; overflow-x: auto;",  
             DTOutput("dataTable_OP_LEY148Denegadas")
           )
-        ),
-        
-        createFuenteDiv(hyperlinks, texts)
+        )
       )
     }
   })
@@ -7254,9 +7222,6 @@ server <- function(input, output, session) {
   # Crear Card con Fuentes
   output$dataTableUI_OP_LEY148FinalEmitidas  <- renderUI({
     if (input$showTable_OP_LEY148FinalEmitidas) {
-      hyperlinks <- c("https://poderjudicial.pr/mision-y-vision-de-la-rama-judicial/")
-      texts <- c("Oficina de Administración de los Tribunales, Directoría de Operaciones, Oficina de Estadísticas")
-
       tags$div(
         class = "card",
         style = "padding: 10px; width: 87%; margin: 10px auto; border: 1px solid #ddd; border-radius: 5px; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);",  # Usar margin: 10px auto para centrar el card
@@ -7268,9 +7233,7 @@ server <- function(input, output, session) {
             style = "width: 98%; max-width: 800px; overflow-x: auto;",
             DTOutput("dataTable_OP_LEY148FinalEmitidas")
           )
-        ),
-
-        createFuenteDiv(hyperlinks, texts)
+        )
       )
     }
   })
@@ -7408,9 +7371,6 @@ server <- function(input, output, session) {
   # Crear Card con Fuentes
   output$dataTableUI_OP_LEY148Genero  <- renderUI({
     if (input$showTable_OP_LEY148Genero) {
-      hyperlinks <- c("https://poderjudicial.pr/mision-y-vision-de-la-rama-judicial/")
-      texts <- c("Oficina de Administración de los Tribunales, Directoría de Operaciones, Oficina de Estadísticas")
-      
       tags$div(
         class = "card",
         style = "padding: 10px; width: 90%; margin: 10px auto; border: 1px solid #ddd; border-radius: 5px; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);",  # Usar margin: 10px auto para centrar el card
@@ -7422,9 +7382,7 @@ server <- function(input, output, session) {
             style = "width: 98%; max-width: 800px; overflow-x: auto;", 
             DTOutput("dataTable_OP_LEY148Genero")
           )
-        ),
-        
-        createFuenteDiv(hyperlinks, texts)
+        )
       )
     }
   })
@@ -7561,9 +7519,7 @@ server <- function(input, output, session) {
   # Crear Card con Fuentes
   output$dataTableUI_tribCasosCrim <- renderUI({
     if (input$showTable_tribCasosCrim) {
-      hyperlinks <- c("https://poderjudicial.pr/mision-y-vision-de-la-rama-judicial/")
-      texts <- c("Oficina de Administración de los Tribunales, Directoría de Operaciones, Oficina de Estadísticas")
-      
+
       tags$div(
         class = "card",
         style = "padding: 10px; width: 90%; margin: 10px auto; border: 1px solid #ddd; border-radius: 5px; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);",  # Usar margin: 10px auto para centrar el card
@@ -7575,9 +7531,7 @@ server <- function(input, output, session) {
             style = "width: 98%; max-width: 800px; overflow-x: auto;",
             DTOutput("dataTable_tribCasosCrim")
           )
-        ),
-        
-        createFuenteDiv(hyperlinks, texts)
+        )
       )
     }
   })
@@ -7663,6 +7617,8 @@ server <- function(input, output, session) {
   })
   
     
+  
+  
   
   
   #### Codigo Muerto en Administracion de Tribunales ####

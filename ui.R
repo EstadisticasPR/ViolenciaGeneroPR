@@ -5312,7 +5312,7 @@ ui <-
       lowercaseTitle("Departamento de Corrección y Rehabilitación"),
       icon = icon("door-open"),
       tabsetPanel(
-    #     #### tab con datos del género de las víctimas (dcrCasosInv) ####
+        #### tab con datos del género de las víctimas (dcrCasosInv) ####
     #     tabPanel(
     #     lowercaseTitle("Supervisión Ley 54: programas comunitarios"), 
     #     br(), br(),
@@ -5483,256 +5483,639 @@ ui <-
     
     
     #### tab con datos de Programas Alternos al Confinamiento (Comunidad) (dcrAlternos) ####
+    # tabPanel(
+    #   lowercaseTitle("Programas Alternos al Confinamiento (Comunidad)"), 
+    #   br(), br(),
+    #   sidebarLayout(
+    #     sidebarPanel(
+    #       style = "display: flex; flex-direction: column; align-items: center;",
+    #       
+    #       # # seleccionar valor de la variable
+    #       div(
+    #         style = "width: 100%; display: flex; justify-content: center; margin-bottom: 20px;", 
+    #         div(
+    #           style = "text-align: center; display: inline-block;", 
+    #           # botón para seleccionar el sexo
+    #           createDropdownCheckbox(
+    #             label = "Seleccione el Sexo:",
+    #             choices = dcrAlternos$Sexo,
+    #             selected = 1,
+    #             id = "dcr_dcrAlternos_sexo"
+    #           ),
+    #           # botón para seleccionar el tipo de investigación 
+    #           createDropdownCheckbox(
+    #             label = HTML("Seleccione  el<br> Tipo de Supervisión:"),
+    #             choices = dcrAlternos$Tipo,
+    #             selected = dcrAlternos$Tipo,
+    #             id = "dcr_dcrAlternos_tipo"
+    #           )
+    #         )
+    #       ),
+    #       
+    #       div(
+    #         style = "width: 100%; display: flex; flex-direction: column; align-items: center; padding-top: 0px;",
+    #         div(
+    #           style = "width: 100%; display: flex; justify-content: center; align-items: center;",
+    #           div(
+    #             style = "flex: 1; display: flex; justify-content: center; margin-right: 10px",
+    #             # botón para seleccionar el año
+    #             createDropdownCheckbox(
+    #               label = "Seleccione Año(s):",
+    #               choices = dcrAlternos$Año,
+    #               selected = dcrAlternos$Año,
+    #               id = "dcr_dcrAlternos_year"
+    #             )
+    #           ),
+    #           div(
+    #             style = "flex: 1; display: flex; justify-content: center; margin-left: 0px;", 
+    #             showDataCheckbox("showTable_dcr_dcrAlternos")
+    #           )
+    #         )
+    #       ),
+    #       
+    #       # Output UI para la tabla de datos
+    #       uiOutput("dataTableUI_dcr_dcrAlternos")
+    #       
+    #     ),
+    #     
+    #     # Sección principal con los gráficos
+    #     mainPanel(
+    #       style = "height: calc(100vh - 150px); padding-bottom: 10px;",
+    #       fluidRow(
+    #         column(12, 
+    #                div(id = "scrollable-plot", 
+    #                    div(id = "plot-title", uiOutput("plot_title_dcrAlternos")),
+    #                    plotlyOutput("barPlot_dcr_dcrAlternos"),  height = "100%"))
+    #       ),
+    #       tags$div(style = "padding-bottom: 10px;"),
+    #       tags$div(
+    #         style = "padding-bottom: 10px;",
+    #         div(
+    #           class = "card",
+    #           style = "padding: 15px;color: white; background-color: #3e3f3a; border-radius: 5px; margin-top: 0; width: 100%;",
+    #           h4(
+    #             strong(actualizacion_dcr1, style="margin: 0px;") 
+    #           ),
+    #           p(
+    #             "Los datos representados en esta gráfica corresponden al
+    #              promedio anual de confinados por delito de violencia doméstica
+    #              y tipo de supervisión bajo Programas Alternos al Confinamiento
+    #              (Comunidad) desde el año natural 2024 al 2026.",
+    #             
+    #             style = "font-size: 16px;padding: 0px;" 
+    #           )
+    #         )
+    #       )
+    #     )
+    #   ),
+    # ),
+    
+    
     tabPanel(
-      lowercaseTitle("Programas Alternos al Confinamiento (Comunidad)"), 
-      br(), br(),
-      sidebarLayout(
-        sidebarPanel(
-          style = "display: flex; flex-direction: column; align-items: center;",
+      lowercaseTitle("Programas Alternos al Confinamiento (Comunidad)"),
+      
+      div(
+        class = "dashboard-container",
+        
+        # GRÁFICA
+        div(
+          class = "dashboard-card plot-card",
           
-          # # seleccionar valor de la variable
           div(
-            style = "width: 100%; display: flex; justify-content: center; margin-bottom: 20px;", 
+            id = "plot-title",
+            uiOutput("plot_title_dcrAlternos")
+          ),
+          
+          div(
+            plotlyOutput(
+              "barPlot_dcr_dcrAlternos",
+              height = "500px",
+              width = "100%"
+            )
+          )
+        ),
+        
+        # FILTROS
+        div(
+          class = "dashboard-card filters-card",
+          
+          div(
+            class = "filters-row",
+            
+            # TIPO DE DELITO
             div(
-              style = "text-align: center; display: inline-block;", 
-              # botón para seleccionar el sexo
-              createDropdownCheckbox(
+              class = "filter-box",
+              
+              createPickerFilter(
                 label = "Seleccione el Sexo:",
                 choices = dcrAlternos$Sexo,
-                selected = 1,
+                selected = dcrAlternos$Sexo[1],
                 id = "dcr_dcrAlternos_sexo"
-              ),
-              # botón para seleccionar el tipo de investigación 
-              createDropdownCheckbox(
+              )
+            ),
+            
+            # SEXO DE LAS VÍCTIMAS
+            div(
+              class = "filter-box",
+              
+              createPickerFilter(
                 label = HTML("Seleccione  el<br> Tipo de Supervisión:"),
                 choices = dcrAlternos$Tipo,
                 selected = dcrAlternos$Tipo,
                 id = "dcr_dcrAlternos_tipo"
               )
-            )
-          ),
-          
-          div(
-            style = "width: 100%; display: flex; flex-direction: column; align-items: center; padding-top: 0px;",
+            ),
+            
+            # AÑO
             div(
-              style = "width: 100%; display: flex; justify-content: center; align-items: center;",
-              div(
-                style = "flex: 1; display: flex; justify-content: center; margin-right: 10px",
-                # botón para seleccionar el año
-                createDropdownCheckbox(
-                  label = "Seleccione Año(s):",
-                  choices = dcrAlternos$Año,
-                  selected = dcrAlternos$Año,
-                  id = "dcr_dcrAlternos_year"
-                )
-              ),
-              div(
-                style = "flex: 1; display: flex; justify-content: center; margin-left: 0px;", 
-                showDataCheckbox("showTable_dcr_dcrAlternos")
+              class = "filter-box",
+              
+              createPickerFilter(
+                label = "Seleccione Año(s):",
+                choices = dcrAlternos$Año,
+                selected = dcrAlternos$Año,
+                id = "dcr_dcrAlternos_year"
               )
+            ),
+            
+            # MOSTRAR DATOS
+            div(
+              class = "filter-switch",
+              
+              showDataToggle("showTable_dcr_dcrAlternos")
             )
-          ),
-          
-          # Output UI para la tabla de datos
-          uiOutput("dataTableUI_dcr_dcrAlternos")
-          
+          )
         ),
         
-        # Sección principal con los gráficos
-        mainPanel(
-          style = "height: calc(100vh - 150px); padding-bottom: 10px;",
-          fluidRow(
-            column(12, 
-                   div(id = "scrollable-plot", 
-                       div(id = "plot-title", uiOutput("plot_title_dcrAlternos")),
-                       plotlyOutput("barPlot_dcr_dcrAlternos"),  height = "100%"))
-          ),
-          tags$div(style = "padding-bottom: 10px;"),
-          tags$div(
-            style = "padding-bottom: 10px;",
+        # TABLA + INFORMACIÓN
+        div(
+          class = "bottom-row",
+          
+          # TABLA DE DATOS
+          uiOutput("dataTableUI_dcr_dcrAlternos"),
+          
+          # INFORMACIÓN
+          div(
+            class = "info-column",
+            
+            # NOTA IMPORTANTE
             div(
-              class = "card",
-              style = "padding: 15px;color: white; background-color: #3e3f3a; border-radius: 5px; margin-top: 0; width: 100%;",
+              class = "info-card",
+              
               h4(
-                strong(actualizacion_dcr1, style="margin: 0px;") 
+                class = "info-card-title",
+                actualizacion_dcr3
               ),
+              
               p(
-                "Los datos representados en esta gráfica corresponden al
-                 promedio anual de confinados por delito de violencia doméstica
-                 y tipo de supervisión bajo Programas Alternos al Confinamiento
-                 (Comunidad) desde el año natural 2024 al 2026.",
-                
-                style = "font-size: 16px;padding: 0px;" 
+                paste0(
+                  "Los datos representados en esta gráfica corresponden al ",
+                  "promedio anual de confinados por delito de violencia doméstica ",
+                  "y tipo de supervisión bajo Programas Alternos al Confinamiento ",
+                  "(Comunidad) desde el año natural 2024 al 2026."
+                )
+              )
+            ),
+           
+            
+            # FUENTE DE LOS DATOS
+            div(
+              class = "source-card",
+              
+              h4(
+                class = "source-card-title",
+                "Fuente de los datos"
+              ),
+              
+              p(
+                tags$a(
+                  href = "https://dcr.pr.gov/",
+                  target = "_blank",
+                  rel = "noopener noreferrer",
+                  "Departamento de Corrección y Rehabilitación",
+                  class = "source-link"
+                )
               )
             )
           )
         )
-      ),
+      )
     ),
     
+    
     #### tab con datos de Programa de Servicios con Antelación al Juicio (dcr_PSAJ) ####
+    # tabPanel(
+    #   lowercaseTitle("Programa de Servicios con Antelación al Juicio"), 
+    #   br(), br(),
+    #   sidebarLayout(
+    #     sidebarPanel(
+    #       style = "display: flex; flex-direction: column; align-items: center;",
+    #       
+    #       # # seleccionar valor de la variable
+    #       div(
+    #         style = "width: 100%; display: flex; justify-content: center; margin-bottom: 20px;", 
+    #         div(
+    #           style = "text-align: center; display: inline-block;", 
+    #           # botón para seleccionar el sexo
+    #           createDropdownCheckbox(
+    #             label = "Seleccione el Sexo:",
+    #             choices = dcrPSAJ$Sexo,
+    #             selected = 1,
+    #             id = "dcr_dcrPSAJ_sexo"
+    #           ),
+    #           # botón para seleccionar el tipo de investigación 
+    #           createDropdownCheckbox(
+    #             label = HTML("Seleccione  el<br> Tipo de Supervisión:"),
+    #             choices = dcrPSAJ$Tipo,
+    #             selected = dcrPSAJ$Tipo,
+    #             id = "dcr_dcrPSAJ_tipo"
+    #           )
+    #         )
+    #       ),
+    #       
+    #       div(
+    #         style = "width: 100%; display: flex; flex-direction: column; align-items: center; padding-top: 0px;",
+    #         div(
+    #           style = "width: 100%; display: flex; justify-content: center; align-items: center;",
+    #           div(
+    #             style = "flex: 1; display: flex; justify-content: center; margin-right: 10px",
+    #             # botón para seleccionar el año
+    #             createDropdownCheckbox(
+    #               label = "Seleccione Año(s):",
+    #               choices = dcrPSAJ$Año,
+    #               selected = dcrPSAJ$Año,
+    #               id = "dcr_dcrPSAJ_year"
+    #             )
+    #           ),
+    #           div(
+    #             style = "flex: 1; display: flex; justify-content: center; margin-left: 0px;", 
+    #             showDataCheckbox("showTable_dcr_dcrPSAJ")
+    #           )
+    #         )
+    #       ),
+    #       
+    #       # Output UI para la tabla de datos
+    #       uiOutput("dataTableUI_dcr_dcrPSAJ")
+    #       
+    #     ),
+    #     
+    #     # Sección principal con los gráficos
+    #     mainPanel(
+    #       style = "height: calc(100vh - 150px); padding-bottom: 10px;",
+    #       fluidRow(
+    #         column(12, 
+    #                div(id = "scrollable-plot", 
+    #                    div(id = "plot-title", uiOutput("plot_title_dcrPSAJ")),
+    #                    plotlyOutput("barPlot_dcr_dcrPSAJ"),  height = "100%"))
+    #       ),
+    #       tags$div(style = "padding-bottom: 10px;"),
+    #       tags$div(
+    #         style = "padding-bottom: 10px;",
+    #         div(
+    #           class = "card",
+    #           style = "padding: 15px;color: white; background-color: #3e3f3a; border-radius: 5px; margin-top: 0; width: 100%;",
+    #           h4(
+    #             strong(actualizacion_dcr2, style="margin: 0px;") 
+    #           ),
+    #           p(
+    #             "Los datos representados en esta gráfica corresponden al
+    #              promedio anual de confinados por delito de violencia doméstica
+    #              y tipo de supervisión bajo Programa de Servicios con Antelación
+    #             al Juicio desde el año natural 2024 al 2026.",
+    #             
+    #             style = "font-size: 16px;padding: 0px;" 
+    #           )
+    #         )
+    #       )
+    #     )
+    #   ),
+    # ),
+    # 
+    
     tabPanel(
-      lowercaseTitle("Programa de Servicios con Antelación al Juicio"), 
-      br(), br(),
-      sidebarLayout(
-        sidebarPanel(
-          style = "display: flex; flex-direction: column; align-items: center;",
+      lowercaseTitle("Programa de Servicios con Antelación al Juicio"),
+      
+      div(
+        class = "dashboard-container",
+        
+        # GRÁFICA
+        div(
+          class = "dashboard-card plot-card",
           
-          # # seleccionar valor de la variable
           div(
-            style = "width: 100%; display: flex; justify-content: center; margin-bottom: 20px;", 
+            id = "plot-title",
+            uiOutput("plot_title_dcrPSAJ")
+          ),
+          
+          div(
+            plotlyOutput(
+              "barPlot_dcr_dcrPSAJ",
+              height = "500px",
+              width = "100%"
+            )
+          )
+        ),
+        
+        # FILTROS
+        div(
+          class = "dashboard-card filters-card",
+          
+          div(
+            class = "filters-row",
+            
+            # TIPO DE DELITO
             div(
-              style = "text-align: center; display: inline-block;", 
-              # botón para seleccionar el sexo
-              createDropdownCheckbox(
+              class = "filter-box",
+              
+              createPickerFilter(
                 label = "Seleccione el Sexo:",
                 choices = dcrPSAJ$Sexo,
-                selected = 1,
+                selected = dcrPSAJ$Sexo[1],
                 id = "dcr_dcrPSAJ_sexo"
-              ),
-              # botón para seleccionar el tipo de investigación 
-              createDropdownCheckbox(
+              )
+            ),
+            
+            # SEXO DE LAS VÍCTIMAS
+            div(
+              class = "filter-box",
+              
+              createPickerFilter(
                 label = HTML("Seleccione  el<br> Tipo de Supervisión:"),
                 choices = dcrPSAJ$Tipo,
                 selected = dcrPSAJ$Tipo,
                 id = "dcr_dcrPSAJ_tipo"
               )
-            )
-          ),
-          
-          div(
-            style = "width: 100%; display: flex; flex-direction: column; align-items: center; padding-top: 0px;",
+            ),
+            
+            # AÑO
             div(
-              style = "width: 100%; display: flex; justify-content: center; align-items: center;",
-              div(
-                style = "flex: 1; display: flex; justify-content: center; margin-right: 10px",
-                # botón para seleccionar el año
-                createDropdownCheckbox(
-                  label = "Seleccione Año(s):",
-                  choices = dcrPSAJ$Año,
-                  selected = dcrPSAJ$Año,
-                  id = "dcr_dcrPSAJ_year"
-                )
-              ),
-              div(
-                style = "flex: 1; display: flex; justify-content: center; margin-left: 0px;", 
-                showDataCheckbox("showTable_dcr_dcrPSAJ")
+              class = "filter-box",
+              
+              createPickerFilter(
+                label = "Seleccione Año(s):",
+                choices = dcrPSAJ$Año,
+                selected = dcrPSAJ$Año,
+                id = "dcr_dcrPSAJ_year"
               )
+            ),
+            
+            # MOSTRAR DATOS
+            div(
+              class = "filter-switch",
+              
+              showDataToggle("showTable_dcr_dcrPSAJ")
             )
-          ),
-          
-          # Output UI para la tabla de datos
-          uiOutput("dataTableUI_dcr_dcrPSAJ")
-          
+          )
         ),
         
-        # Sección principal con los gráficos
-        mainPanel(
-          style = "height: calc(100vh - 150px); padding-bottom: 10px;",
-          fluidRow(
-            column(12, 
-                   div(id = "scrollable-plot", 
-                       div(id = "plot-title", uiOutput("plot_title_dcrPSAJ")),
-                       plotlyOutput("barPlot_dcr_dcrPSAJ"),  height = "100%"))
-          ),
-          tags$div(style = "padding-bottom: 10px;"),
-          tags$div(
-            style = "padding-bottom: 10px;",
+        # TABLA + INFORMACIÓN
+        div(
+          class = "bottom-row",
+          
+          # TABLA DE DATOS
+          uiOutput("dataTableUI_dcr_dcrPSAJ"),
+          
+          # INFORMACIÓN
+          div(
+            class = "info-column",
+            
+            # NOTA IMPORTANTE
             div(
-              class = "card",
-              style = "padding: 15px;color: white; background-color: #3e3f3a; border-radius: 5px; margin-top: 0; width: 100%;",
+              class = "info-card",
+              
               h4(
-                strong(actualizacion_dcr2, style="margin: 0px;") 
+                class = "info-card-title",
+                actualizacion_dcr4
               ),
+              
               p(
-                "Los datos representados en esta gráfica corresponden al
-                 promedio anual de confinados por delito de violencia doméstica
-                 y tipo de supervisión bajo Programa de Servicios con Antelación
-                al Juicio desde el año natural 2024 al 2026.",
-                
-                style = "font-size: 16px;padding: 0px;" 
+                paste0(
+                  "Los datos representados en esta gráfica corresponden al ",
+                  "promedio anual de confinados por delito de violencia doméstica ",
+                  "y tipo de supervisión bajo Programa de Servicios con Antelación ",
+                  "al Juicio desde el año natural 2024 al 2026"
+                )
+              )
+            ),
+            
+            
+            # FUENTE DE LOS DATOS
+            div(
+              class = "source-card",
+              
+              h4(
+                class = "source-card-title",
+                "Fuente de los datos"
+              ),
+              
+              p(
+                tags$a(
+                  href = "https://dcr.pr.gov/",
+                  target = "_blank",
+                  rel = "noopener noreferrer",
+                  "Departamento de Corrección y Rehabilitación",
+                  class = "source-link"
+                )
               )
             )
           )
         )
-      ),
+      )
     ),
     
         #### tab con datos de casos activos al finalizar año del Programa de Evaluación y Asesoramiento (dcrPEA) ####
+    # tabPanel(
+    #   lowercaseTitle("Casos activos del Programa de Evaluación y Asesoramiento"),
+    #   br(), br(),
+    #   sidebarLayout(
+    #     sidebarPanel(
+    #       style = "display: flex; flex-direction: column; align-items: center;",
+    #       
+    #       # # seleccionar valor de la variable
+    #       div(
+    #         style = "width: 100%; display: flex; justify-content: center; margin-bottom: 20px;",  
+    #         div(
+    #           style = "text-align: center; display: inline-block;", 
+    #           # botón para seleccionar el tipo de investigación
+    #           createDropdownCheckbox(
+    #             label = "Seleccione el Programa:",
+    #             choices = dcrPEA$Programa,
+    #             selected = dcrPEA$Programa,
+    #             id = "dcr_dcrPEA_programa"
+    #           )
+    #         )
+    #       ),
+    #       
+    #       div(
+    #         style = "width: 100%; display: flex; flex-direction: column; align-items: center; padding-top: 0px;",
+    #         div(
+    #           style = "width: 100%; display: flex; justify-content: center; align-items: center;",
+    #           div(
+    #             style = "flex: 1; display: flex; justify-content: center; margin-right: 10px",
+    #             # botón para seleccionar el año
+    #             createDropdownCheckbox(
+    #               label = "Seleccione Año(s):",
+    #               choices = dcrPEA$Año,
+    #               selected = dcrPEA$Año,
+    #               id = "dcr_dcrPEA_year"
+    #             )
+    #           ),
+    #           div(
+    #             style = "flex: 1; display: flex; justify-content: center; margin-left: 0px;", 
+    #             showDataCheckbox("showTable_dcr_dcrPEA")
+    #           )
+    #         )
+    #       ),
+    #       
+    #       # Output UI para la tabla de datos
+    #       uiOutput("dataTableUI_dcr_dcrPEA")
+    #       
+    #     ),
+    #     
+    #     # Sección principal con los gráficos
+    #     mainPanel(
+    #       style = "height: calc(100vh - 150px); padding-bottom: 10px;",
+    #       fluidRow(
+    #         column(12, 
+    #                div(id = "scrollable-plot", 
+    #                    div(id = "plot-title", uiOutput("plot_title_dcrPEA")),
+    #                    plotlyOutput("barPlot_dcr_dcrPEA"),  height = "100%"))
+    #       ),
+    #       tags$div(style = "padding-bottom: 10px;"),
+    #       tags$div(
+    #         style = "padding-bottom: 10px;",
+    #         div(
+    #           class = "card",
+    #           style = "padding: 15px;color: white; background-color: #3e3f3a; border-radius: 5px; margin-top: 0; width: 100%;",
+    #           h4(
+    #             strong(actualizacion_dcr4, style="margin: 0px;") 
+    #           ),
+    #           p(
+    #             "Los datos representados en esta gráfica corresponden al
+    #             resumen de casos activos al finalizar el año para el 
+    #             Programa de Evaluación y Asesoramiento y los cuatro
+    #             tipos de tratamientos grupales e individuales. Los datos
+    #             del 2025 son preliminares (junio)",
+    #             
+    #             style = "font-size: 16px;padding: 0px;" 
+    #           )
+    #         )
+    #       )
+    #     )
+    #   )
+    # ),
+    
     tabPanel(
       lowercaseTitle("Casos activos del Programa de Evaluación y Asesoramiento"),
-      br(), br(),
-      sidebarLayout(
-        sidebarPanel(
-          style = "display: flex; flex-direction: column; align-items: center;",
+      
+      div(
+        class = "dashboard-container",
+        
+        # GRÁFICA
+        div(
+          class = "dashboard-card plot-card",
           
-          # # seleccionar valor de la variable
           div(
-            style = "width: 100%; display: flex; justify-content: center; margin-bottom: 20px;",  
+            id = "plot-title",
+            uiOutput("plot_title_dcrPEA")
+          ),
+          
+          div(
+            plotlyOutput(
+              "barPlot_dcr_dcrPEA",
+              width = "100%"
+            )
+          )
+        ),
+        
+        # FILTROS
+        div(
+          class = "dashboard-card filters-card",
+          
+          div(
+            class = "filters-row",
+            
+            # TIPO DE SERVICIO
             div(
-              style = "text-align: center; display: inline-block;", 
-              # botón para seleccionar el tipo de investigación
-              createDropdownCheckbox(
+              class = "filter-box",
+              
+              createPickerFilter(
                 label = "Seleccione el Programa:",
                 choices = dcrPEA$Programa,
                 selected = dcrPEA$Programa,
                 id = "dcr_dcrPEA_programa"
               )
-            )
-          ),
-          
-          div(
-            style = "width: 100%; display: flex; flex-direction: column; align-items: center; padding-top: 0px;",
+            ),
+            
+            # AÑO
             div(
-              style = "width: 100%; display: flex; justify-content: center; align-items: center;",
-              div(
-                style = "flex: 1; display: flex; justify-content: center; margin-right: 10px",
-                # botón para seleccionar el año
-                createDropdownCheckbox(
-                  label = "Seleccione Año(s):",
-                  choices = dcrPEA$Año,
-                  selected = dcrPEA$Año,
-                  id = "dcr_dcrPEA_year"
-                )
-              ),
-              div(
-                style = "flex: 1; display: flex; justify-content: center; margin-left: 0px;", 
-                showDataCheckbox("showTable_dcr_dcrPEA")
+              class = "filter-box",
+              
+              createPickerFilter(
+                label = "Seleccione Año(s):",
+                choices = dcrPEA$Año,
+                selected = dcrPEA$Año,
+                id = "dcr_dcrPEA_year"
               )
+            ),
+            
+            # MOSTRAR DATOS
+            div(
+              class = "filter-switch",
+              
+              showDataToggle("showTable_dcr_dcrPEA")
             )
-          ),
-          
-          # Output UI para la tabla de datos
-          uiOutput("dataTableUI_dcr_dcrPEA")
-          
+          )
         ),
         
-        # Sección principal con los gráficos
-        mainPanel(
-          style = "height: calc(100vh - 150px); padding-bottom: 10px;",
-          fluidRow(
-            column(12, 
-                   div(id = "scrollable-plot", 
-                       div(id = "plot-title", uiOutput("plot_title_dcrPEA")),
-                       plotlyOutput("barPlot_dcr_dcrPEA"),  height = "100%"))
-          ),
-          tags$div(style = "padding-bottom: 10px;"),
-          tags$div(
-            style = "padding-bottom: 10px;",
+        # TABLA + INFORMACIÓN
+        div(
+          class = "bottom-row",
+          
+          # TABLA DE DATOS
+          uiOutput("dataTableUI_dcr_dcrPEA"),
+          
+          # INFORMACIÓN
+          div(
+            class = "info-column",
+            
+            # NOTA IMPORTANTE
             div(
-              class = "card",
-              style = "padding: 15px;color: white; background-color: #3e3f3a; border-radius: 5px; margin-top: 0; width: 100%;",
+              class = "info-card",
+              
               h4(
-                strong(actualizacion_dcr4, style="margin: 0px;") 
+                class = "info-card-title",
+                actualizacion_dcr5
               ),
+              
               p(
                 "Los datos representados en esta gráfica corresponden al
-                resumen de casos activos al finalizar el año para el 
-                Programa de Evaluación y Asesoramiento y los cuatro
-                tipos de tratamientos grupales e individuales. Los datos
-                del 2025 son preliminares (junio)",
-                
-                style = "font-size: 16px;padding: 0px;" 
+            resumen de casos activos al finalizar el año para el 
+            Programa de Evaluación y Asesoramiento y los cuatro
+            tipos de tratamientos grupales e individuales. Los datos
+            del 2026 son preliminares."
+              )
+            ),
+            
+            
+            
+            # FUENTE DE LOS DATOS
+            div(
+              class = "source-card",
+              
+              h4(
+                class = "source-card-title",
+                "Fuente de los datos"
+              ),
+              
+              p(
+                tags$a(
+                  href = "https://dcr.pr.gov/",
+                  target = "_blank",
+                  rel = "noopener noreferrer",
+                  "Departamento de Corrección y Rehabilitación",
+                  class = "source-link"
+                )
               )
             )
           )
@@ -5741,196 +6124,482 @@ ui <-
     ),
     
         #### tab con datos de casos activos al finalizar año de Aprendiendo a Vivir sin Violencia (dcrAAVSV) ####
-        tabPanel(
-          lowercaseTitle("Aprendiendo a Vivir sin Violencia"),
-          br(), br(),
-          
-          sidebarLayout(
-            sidebarPanel(
-              style = "display: flex; flex-direction: column; align-items: center;",
-              
-              # # seleccionar valor de la variable
-              div(
-                style = "width: 100%; display: flex; justify-content: center; margin-bottom: 20px;", 
-                div(
-                  style = "text-align: center; display: inline-block;",  
-                  # botón para seleccionar tipo de maltrato
-                  createDropdownCheckbox_region(
-                    label = HTML("Seleccione <br> Región:"),
-                    choices = dcrAAVSV$Región,
-                    selected = 1,
-                    id = "dcr_dcrAAVSV_region"
-                  ),
-                  createDropdownCheckbox(
-                    label = HTML("Seleccione <br>Tipo(s) de Delito:"),
-                    choices = dcrAAVSV$Delito,
-                    selected = dcrAAVSV$Delito,
-                    id = "dcr_dcrAAVSV_tipo"
-                  ),
-                  createDropdownCheckbox(
-                    label = HTML("Seleccione <br> Sexo del Participante:"),
-                    choices = dcrAAVSV$Sexo,
-                    selected = 1,
-                    id = "dcr_dcrAAVSV_sexo"
-                  )
-                )
-              ),
-              
-              div(
-                style = "width: 100%; display: flex; flex-direction: column; align-items: center; padding-top: 0px;",
-                div(
-                  style = "width: 100%; display: flex; justify-content: center; align-items: center;",
-                  div(
-                    style = "flex: 1; display: flex; justify-content: center; margin-right: 10px",
-                    # botón para seleccionar año
-                    createDropdownCheckbox(
-                      label = "Seleccionar Año:",
-                      choices = dcrAAVSV$Año,
-                      selected = NULL,
-                      id = "dcr_dcrAAVSV_año"
-                    )
-                  ),
-                  div(
-                    style = "flex: 1; display: flex; justify-content: center; margin-left: 0px;", 
-                    showDataCheckbox("showTable_dcr_dcrAAVSV")
-                  )
-                )
-              ),
-              
-              # Output UI para la tabla de datos
-              uiOutput("dataTableUI_dcr_dcrAAVSV")
-              
-            ),
-            
-            # Sección principal con los gráficos
-            mainPanel(
-              style = "height: calc(100vh - 150px); padding-bottom: 10px;",
-              fluidRow(
-                column(12, 
-                       div(id = "scrollable-plot", 
-                           div(id = "plot-title", uiOutput("plot_title_dcrAAVSV")),
-                           plotlyOutput("barPlot_dcr_dcrAAVSV"),  height = "100%"))
-              ),
-              tags$div(style = "padding-bottom: 10px;"),
-              tags$div(
-                style = "padding-bottom: 10px;",
-                div(
-                  class = "card",
-                  style = "padding: 15px;color: white; background-color: #3e3f3a; border-radius: 5px; margin-top: 0; width: 100%;",
-                  h4(
-                    strong(actualizacion_dcr5, style="margin: 0px;") 
-                  ),
-                  p(
-                    "Los datos representados en esta gráfica corresponden al
-                    resumen de casos activos al finalizar el año para el 
-                    tratamiento Aprendiendo a Vivir sin Violencia (AAVSV) bajo
-                    el Programa de Evaluación y Asesoramiento. Los datos
-                    del 2025 son preliminares (junio)",
-                    
-                    style = "font-size: 16px;padding: 0px;" 
-                  )
-                )
-              )
+        # tabPanel(
+        #   lowercaseTitle("Aprendiendo a Vivir sin Violencia"),
+        #   br(), br(),
+        # 
+        #   sidebarLayout(
+        #     sidebarPanel(
+        #       style = "display: flex; flex-direction: column; align-items: center;",
+        # 
+        #       # # seleccionar valor de la variable
+        #       div(
+        #         style = "width: 100%; display: flex; justify-content: center; margin-bottom: 20px;",
+        #         div(
+        #           style = "text-align: center; display: inline-block;",
+        #           # botón para seleccionar tipo de maltrato
+        #           createDropdownCheckbox_region(
+        #             label = HTML("Seleccione <br> Región:"),
+        #             choices = dcrAAVSV$Región,
+        #             selected = 1,
+        #             id = "dcr_dcrAAVSV_region"
+        #           ),
+        #           createDropdownCheckbox(
+        #             label = HTML("Seleccione <br>Tipo(s) de Delito:"),
+        #             choices = dcrAAVSV$Delito,
+        #             selected = dcrAAVSV$Delito,
+        #             id = "dcr_dcrAAVSV_tipo"
+        #           ),
+        #           createDropdownCheckbox(
+        #             label = HTML("Seleccione <br> Sexo del Participante:"),
+        #             choices = dcrAAVSV$Sexo,
+        #             selected = 1,
+        #             id = "dcr_dcrAAVSV_sexo"
+        #           )
+        #         )
+        #       ),
+        # 
+        #       div(
+        #         style = "width: 100%; display: flex; flex-direction: column; align-items: center; padding-top: 0px;",
+        #         div(
+        #           style = "width: 100%; display: flex; justify-content: center; align-items: center;",
+        #           div(
+        #             style = "flex: 1; display: flex; justify-content: center; margin-right: 10px",
+        #             # botón para seleccionar año
+        #             createDropdownCheckbox(
+        #               label = "Seleccionar Año:",
+        #               choices = dcrAAVSV$Año,
+        #               selected = NULL,
+        #               id = "dcr_dcrAAVSV_año"
+        #             )
+        #           ),
+        #           div(
+        #             style = "flex: 1; display: flex; justify-content: center; margin-left: 0px;",
+        #             showDataCheckbox("showTable_dcr_dcrAAVSV")
+        #           )
+        #         )
+        #       ),
+        # 
+        #       # Output UI para la tabla de datos
+        #       uiOutput("dataTableUI_dcr_dcrAAVSV")
+        # 
+        #     ),
+        # 
+        #     # Sección principal con los gráficos
+        #     mainPanel(
+        #       style = "height: calc(100vh - 150px); padding-bottom: 10px;",
+        #       fluidRow(
+        #         column(12,
+        #                div(id = "scrollable-plot",
+        #                    div(id = "plot-title", uiOutput("plot_title_dcrAAVSV")),
+        #                    plotlyOutput("barPlot_dcr_dcrAAVSV"),  height = "100%"))
+        #       ),
+        #       tags$div(style = "padding-bottom: 10px;"),
+        #       tags$div(
+        #         style = "padding-bottom: 10px;",
+        #         div(
+        #           class = "card",
+        #           style = "padding: 15px;color: white; background-color: #3e3f3a; border-radius: 5px; margin-top: 0; width: 100%;",
+        #           h4(
+        #             strong(actualizacion_dcr5, style="margin: 0px;")
+        #           ),
+        #           p(
+        #             "Los datos representados en esta gráfica corresponden al
+        #             resumen de casos activos al finalizar el año para el
+        #             tratamiento Aprendiendo a Vivir sin Violencia (AAVSV) bajo
+        #             el Programa de Evaluación y Asesoramiento. Los datos
+        #             del 2025 son preliminares (junio)",
+        # 
+        #             style = "font-size: 16px;padding: 0px;"
+        #           )
+        #         )
+        #       )
+        #     )
+        #   )
+        # ),
+    
+    tabPanel(
+      lowercaseTitle("Aprendiendo a Vivir sin Violencia"),
+
+      div(
+        class = "dashboard-container",
+
+        # GRÁFICA
+        div(
+          class = "dashboard-card plot-card",
+
+          div(
+            id = "plot-title",
+            uiOutput("plot_title_dcrAAVSV")
+          ),
+
+          div(
+            plotlyOutput(
+              "barPlot_dcr_dcrAAVSV",
+              height = "500px",
+              width = "100%"
             )
           )
         ),
-        
-        #### tab con datos de casos activos al finalizar año de Conviviendo sin Violencia en Comunidad (dcrCSVC)####
-        
-        
-    tabPanel(
-      lowercaseTitle("Conviviendo sin Violencia en Comunidad"),
-      br(), br(),
-      
-      sidebarLayout(
-        sidebarPanel(
-          style = "display: flex; flex-direction: column; align-items: center;",
-          
-          # # seleccionar valor de la variable
+
+        # FILTROS
+        div(
+          class = "dashboard-card filters-card",
+
           div(
-            style = "width: 100%; display: flex; justify-content: center; margin-bottom: 20px;", 
+            class = "filters-row",
+
+            # REGION
             div(
-              style = "text-align: center; display: inline-block;",  
-              # botón para seleccionar tipo de maltrato
-              createDropdownCheckbox_region(
+              class = "filter-box",
+
+              createPickerFilter_region(
                 label = HTML("Seleccione <br> Región:"),
-                choices = dcrCSVC$Región,
-                selected = 1,
-                id = "dcr_dcrCSVC_region"
-              ),
-              createDropdownCheckbox(
+                choices = dcrAAVSV$Región,
+                selected = dcrAAVSV$Región[1],
+                id = "dcr_dcrAAVSV_region"
+              )
+            ),
+
+            # TIPO DE DELITO
+            div(
+              class = "filter-box",
+
+              createPickerFilter(
                 label = HTML("Seleccione <br>Tipo(s) de Delito:"),
-                choices = dcrCSVC$Delito,
-                selected = dcrCSVC$Delito,
-                id = "dcr_dcrCSVC_tipo"
-              ),
-              createDropdownCheckbox(
+                choices = dcrAAVSV$Delito,
+                selected = dcrAAVSV$Delito,
+                id = "dcr_dcrAAVSV_tipo"
+              )
+            ),
+
+            # SEXO
+            div(
+              class = "filter-box",
+
+              createPickerFilter(
                 label = HTML("Seleccione <br> Sexo del Participante:"),
-                choices = dcrCSVC$Sexo,
-                selected = 1,
-                id = "dcr_dcrCSVC_sexo"
+                choices = dcrAAVSV$Sexo,
+                selected = dcrAAVSV$Sexo[1],
+                id = "dcr_dcrAAVSV_sexo"
               )
-            )
-          ),
-          
-          div(
-            style = "width: 100%; display: flex; flex-direction: column; align-items: center; padding-top: 0px;",
+            ),
+
+            # AÑO
             div(
-              style = "width: 100%; display: flex; justify-content: center; align-items: center;",
-              div(
-                style = "flex: 1; display: flex; justify-content: center; margin-right: 10px",
-                # botón para seleccionar año
-                createDropdownCheckbox(
-                  label = "Seleccionar Año:",
-                  choices = dcrCSVC$Año,
-                  selected = NULL,
-                  id = "dcr_dcrCSVC_año"
-                )
-              ),
-              div(
-                style = "flex: 1; display: flex; justify-content: center; margin-left: 0px;", 
-                showDataCheckbox("showTable_dcr_dcrCSVC")
+              class = "filter-box",
+
+              createPickerFilter(
+                label = "Seleccionar Año:",
+                choices = dcrAAVSV$Año,
+                selected = NULL,
+                id = "dcr_dcrAAVSV_año"
               )
+            ),
+
+            # MOSTRAR DATOS
+            div(
+              class = "filter-switch",
+
+              showDataToggle("showTable_dcr_dcrAAVSV")
             )
-          ),
-          
-          # Output UI para la tabla de datos
-          uiOutput("dataTableUI_dcr_dcrCSVC")
-          
+          )
         ),
-        
-        # Sección principal con los gráficos
-        mainPanel(
-          style = "height: calc(100vh - 150px); padding-bottom: 10px;",
-          fluidRow(
-            column(12, 
-                   div(id = "scrollable-plot", 
-                       div(id = "plot-title", uiOutput("plot_title_dcrCSVC")),
-                       plotlyOutput("barPlot_dcr_dcrCSVC"),  height = "100%"))
-          ),
-          tags$div(style = "padding-bottom: 10px;"),
-          tags$div(
-            style = "padding-bottom: 10px;",
+
+        # TABLA + INFORMACIÓN
+        div(
+          class = "bottom-row",
+
+          # TABLA DE DATOS
+          uiOutput("dataTableUI_dcr_dcrAAVSV"),
+
+          # INFORMACIÓN
+          div(
+            class = "info-column",
+
+            # NOTA IMPORTANTE
             div(
-              class = "card",
-              style = "padding: 15px;color: white; background-color: #3e3f3a; border-radius: 5px; margin-top: 0; width: 100%;",
+              class = "info-card",
+
               h4(
-                strong(actualizacion_dcr6, style="margin: 0px;") 
+                class = "info-card-title",
+                actualizacion_dcr6
               ),
+
               p(
-                "Los datos representados en esta gráfica corresponden al
-                    resumen de casos activos al finalizar el año para el 
-                    tratamiento Conviviendo sin Violencia en Comunidad (CSVC) bajo
-                    el Programa de Evaluación y Asesoramiento. Los datos
-                    del 2025 son preliminares (junio)",
-                
-                style = "font-size: 16px;padding: 0px;" 
+                paste0(
+                  "Los datos representados en esta gráfica corresponden al ",
+                  "resumen de casos activos al finalizar el año para el ",
+                  "tratamiento Aprendiendo a Vivir sin Violencia (AAVSV) bajo ",
+                  "el Programa de Evaluación y Asesoramiento. ",
+                  "Los datos del 2025 son preliminares (junio)"
+                )
+              )
+            ),
+
+
+            # FUENTE DE LOS DATOS
+            div(
+              class = "source-card",
+
+              h4(
+                class = "source-card-title",
+                "Fuente de los datos"
+              ),
+
+              p(
+                tags$a(
+                  href = "https://dcr.pr.gov/",
+                  target = "_blank",
+                  rel = "noopener noreferrer",
+                  "Departamento de Corrección y Rehabilitación",
+                  class = "source-link"
+                )
               )
             )
           )
         )
       )
     ),
+        
+        #### tab con datos de casos activos al finalizar año de Conviviendo sin Violencia en Comunidad (dcrCSVC)####
+    # tabPanel(
+    #   lowercaseTitle("Conviviendo sin Violencia en Comunidad"),
+    #   br(), br(),
+    #   
+    #   sidebarLayout(
+    #     sidebarPanel(
+    #       style = "display: flex; flex-direction: column; align-items: center;",
+    #       
+    #       # # seleccionar valor de la variable
+    #       div(
+    #         style = "width: 100%; display: flex; justify-content: center; margin-bottom: 20px;", 
+    #         div(
+    #           style = "text-align: center; display: inline-block;",  
+    #           # botón para seleccionar tipo de maltrato
+    #           createDropdownCheckbox_region(
+    #             label = HTML("Seleccione <br> Región:"),
+    #             choices = dcrCSVC$Región,
+    #             selected = 1,
+    #             id = "dcr_dcrCSVC_region"
+    #           ),
+    #           createDropdownCheckbox(
+    #             label = HTML("Seleccione <br>Tipo(s) de Delito:"),
+    #             choices = dcrCSVC$Delito,
+    #             selected = dcrCSVC$Delito,
+    #             id = "dcr_dcrCSVC_tipo"
+    #           ),
+    #           createDropdownCheckbox(
+    #             label = HTML("Seleccione <br> Sexo del Participante:"),
+    #             choices = dcrCSVC$Sexo,
+    #             selected = 1,
+    #             id = "dcr_dcrCSVC_sexo"
+    #           )
+    #         )
+    #       ),
+    #       
+    #       div(
+    #         style = "width: 100%; display: flex; flex-direction: column; align-items: center; padding-top: 0px;",
+    #         div(
+    #           style = "width: 100%; display: flex; justify-content: center; align-items: center;",
+    #           div(
+    #             style = "flex: 1; display: flex; justify-content: center; margin-right: 10px",
+    #             # botón para seleccionar año
+    #             createDropdownCheckbox(
+    #               label = "Seleccionar Año:",
+    #               choices = dcrCSVC$Año,
+    #               selected = NULL,
+    #               id = "dcr_dcrCSVC_año"
+    #             )
+    #           ),
+    #           div(
+    #             style = "flex: 1; display: flex; justify-content: center; margin-left: 0px;", 
+    #             showDataCheckbox("showTable_dcr_dcrCSVC")
+    #           )
+    #         )
+    #       ),
+    #       
+    #       # Output UI para la tabla de datos
+    #       uiOutput("dataTableUI_dcr_dcrCSVC")
+    #       
+    #     ),
+    #     
+    #     # Sección principal con los gráficos
+    #     mainPanel(
+    #       style = "height: calc(100vh - 150px); padding-bottom: 10px;",
+    #       fluidRow(
+    #         column(12, 
+    #                div(id = "scrollable-plot", 
+    #                    div(id = "plot-title", uiOutput("plot_title_dcrCSVC")),
+    #                    plotlyOutput("barPlot_dcr_dcrCSVC"),  height = "100%"))
+    #       ),
+    #       tags$div(style = "padding-bottom: 10px;"),
+    #       tags$div(
+    #         style = "padding-bottom: 10px;",
+    #         div(
+    #           class = "card",
+    #           style = "padding: 15px;color: white; background-color: #3e3f3a; border-radius: 5px; margin-top: 0; width: 100%;",
+    #           h4(
+    #             strong(actualizacion_dcr6, style="margin: 0px;") 
+    #           ),
+    #           p(
+    #             "Los datos representados en esta gráfica corresponden al
+    #                 resumen de casos activos al finalizar el año para el 
+    #                 tratamiento Conviviendo sin Violencia en Comunidad (CSVC) bajo
+    #                 el Programa de Evaluación y Asesoramiento. Los datos
+    #                 del 2025 son preliminares (junio)",
+    #             
+    #             style = "font-size: 16px;padding: 0px;" 
+    #           )
+    #         )
+    #       )
+    #     )
+    #   )
+    # ),
+    
+    tabPanel(
+      lowercaseTitle("Conviviendo sin Violencia en Comunidad"),
+      
+      div(
+        class = "dashboard-container",
+        
+        # GRÁFICA
+        div(
+          class = "dashboard-card plot-card",
+          
+          div(
+            id = "plot-title",
+            uiOutput("plot_title_dcrCSVC")
+          ),
+          
+          div(
+            plotlyOutput(
+              "barPlot_dcr_dcrCSVC",
+              height = "500px",
+              width = "100%"
+            )
+          )
+        ),
+        
+        # FILTROS
+        div(
+          class = "dashboard-card filters-card",
+          
+          div(
+            class = "filters-row",
+            
+            # REGION
+            div(
+              class = "filter-box",
+              
+              createPickerFilter_region(
+                label = HTML("Seleccione <br> Región:"),
+                choices = dcrCSVC$Región,
+                selected = dcrCSVC$Región[1],
+                id = "dcr_dcrCSVC_region"
+              )
+            ),
+            
+            # TIPO DE DELITO
+            div(
+              class = "filter-box",
+              
+              createPickerFilter(
+                label = HTML("Seleccione <br>Tipo(s) de Delito:"),
+                choices = dcrCSVC$Delito,
+                selected = dcrCSVC$Delito,
+                id = "dcr_dcrCSVC_tipo"
+              )
+            ),
+            
+            # SEXO
+            div(
+              class = "filter-box",
+              
+              createPickerFilter(
+                label = HTML("Seleccione <br> Sexo del Participante:"),
+                choices = dcrCSVC$Sexo,
+                selected = dcrCSVC$Sexo[1],
+                id = "dcr_dcrCSVC_sexo"
+              )
+            ),
+            
+            # AÑO
+            div(
+              class = "filter-box",
+              
+              createPickerFilter(
+                label = "Seleccionar Año:",
+                choices = dcrCSVC$Año,
+                selected = NULL,
+                id = "dcr_dcrCSVC_año"
+              )
+            ),
+            
+            # MOSTRAR DATOS
+            div(
+              class = "filter-switch",
+              
+              showDataToggle("showTable_dcr_dcrCSVC")
+            )
+          )
+        ),
+        
+        # TABLA + INFORMACIÓN
+        div(
+          class = "bottom-row",
+          
+          # TABLA DE DATOS
+          uiOutput("dataTableUI_dcr_dcrCSVC"),
+          
+          # INFORMACIÓN
+          div(
+            class = "info-column",
+            
+            # NOTA IMPORTANTE
+            div(
+              class = "info-card",
+              
+              h4(
+                class = "info-card-title",
+                actualizacion_dcr8
+              ),
+              
+              p(
+                paste0(
+                  "Los datos representados en esta gráfica corresponden al ",
+                  "resumen de casos activos al finalizar el año para el ",
+                  "tratamiento Conviviendo sin Violencia en Comunidad (CSVC) bajo ",
+                  "el Programa de Evaluación y Asesoramiento. ",
+                  "Los datos del 2025 son preliminares (junio)"
+                )
+              )
+            ),
+
+            # FUENTE DE LOS DATOS
+            div(
+              class = "source-card",
+              
+              h4(
+                class = "source-card-title",
+                "Fuente de los datos"
+              ),
+              
+              p(
+                tags$a(
+                  href = "https://dcr.pr.gov/",
+                  target = "_blank",
+                  rel = "noopener noreferrer",
+                  "Departamento de Corrección y Rehabilitación",
+                  class = "source-link"
+                )
+              )
+            )
+          )
+        )
+      )
+    ),
+    
         #### tab de Publicaciones del Departamento de Correccion ####
         # tabPanel(
         #   lowercaseTitle("Publicaciones"),
@@ -5987,603 +6656,1511 @@ ui <-
     tabsetPanel(
       
         #### tab con datos de ley 148 - Violencia Sexual por grupo de edad (OP_148_SoliGrupEdad) ####
+        # tabPanel(
+        #   # lowercaseTitle("Órdenes de protección solicitadas por edad y región"), 
+        #   lowercaseTitle("Órdenes de protección solicitadas por grupo de edad"), 
+        #   br(), br(),
+        #     sidebarLayout(
+        #       sidebarPanel(
+        #         style = "display: flex; flex-direction: column; align-items: center;",
+        #         
+        #         # # seleccionar valor de la variable
+        #         div(
+        #           style = "width: 100%; display: flex; justify-content: center; margin-bottom: 20px; ",  
+        #           div(
+        #             style = "text-align: center; display: inline-block;",  
+        #             # botón para seleccionar el grupo de edad
+        #             createDropdownCheckbox(
+        #               label = HTML("Seleccione<br> Grupo(s) de Edad:"),
+        #               choices = OP_148_SoliGrupEdad$Edad,
+        #               selected = OP_148_SoliGrupEdad$Edad,
+        #               id = "trib_OP_148_SoliGrupEdad_Edad"
+        #             )
+        #             ,
+        #             # botón para seleccionar el distrito fiscal
+        #             createDropdownCheckbox_region(
+        #               label = HTML("Seleccione <br> Región Judicial:"),
+        #               choices = OP_148_SoliGrupEdad$Región,
+        #               selected = NULL,
+        #               id = "trib_OP_148_SoliGrupEdad_Región"
+        #             )
+        #           )
+        #         ),
+        #         
+        #         div(
+        #           style = "width: 100%; display: flex; flex-direction: column; align-items: center; padding-top: 0px;",
+        #           div(
+        #             style = "width: 100%; display: flex; justify-content: center; align-items: center;",
+        #             div(
+        #               style = "flex: 1; display: flex; justify-content: center; margin-right: 10px",
+        #               # botón para seleccionar el año
+        #               createDropdownCheckbox_añoFiscal(
+        #                 label = HTML("Seleccione <br> Año(s) Fiscal:"),
+        #                 choices = OP_148_SoliGrupEdad$AñoFiscal,
+        #                 selected = OP_148_SoliGrupEdad$AñoFiscal,
+        #                 id = "trib_OP_148_SoliGrupEdad_AñoFiscal"
+        #               )
+        #             ),
+        #             div(
+        #               style = "flex: 1; display: flex; justify-content: center; margin-left: 0px;", 
+        #               showDataCheckbox("showTable_OP_148_SoliGrupEdad")
+        #             )
+        #           )
+        #         ),
+        #         
+        #         # Output UI para la tabla de datos
+        #         uiOutput("dataTableUI_OP_148_SoliGrupEdad")
+        #         
+        #       ),
+        #     
+        #     # Sección principal con los gráficos
+        #     mainPanel(
+        #       style = "height: calc(100vh - 150px); padding-bottom: 10px;",
+        #       fluidRow(
+        #         column(12, 
+        #                div(id = "scrollable-plot", 
+        #                    div(id = "plot-title", uiOutput("plot_title_OP_148_SoliGrupEdad")),
+        #                    plotlyOutput("barPlot_OP_148_SoliGrupEdad"),  height = "100%"))
+        #       ),
+        #       tags$div(style = "padding-bottom: 10px;"),
+        #       tags$div(
+        #         style = "padding-bottom: 10px;",
+        #         div(
+        #           class = "card",
+        #           style = "padding: 15px;color: white; background-color: #3e3f3a; border-radius: 5px; margin-top: 0; width: 100%;",
+        #           h4(
+        #             strong(actualizacion_tribunales1, style="margin: 0px;") 
+        #           ),
+        #           uiOutput("texto_Solicitadas")
+        #         )
+        #       )
+        #     )
+        #   ),
+        # ),
+        
         tabPanel(
-          # lowercaseTitle("Órdenes de protección solicitadas por edad y región"), 
-          lowercaseTitle("Órdenes de protección solicitadas por grupo de edad"), 
-          br(), br(),
-            sidebarLayout(
-              sidebarPanel(
-                style = "display: flex; flex-direction: column; align-items: center;",
-                
-                # # seleccionar valor de la variable
-                div(
-                  style = "width: 100%; display: flex; justify-content: center; margin-bottom: 20px; ",  
-                  div(
-                    style = "text-align: center; display: inline-block;",  
-                    # botón para seleccionar el grupo de edad
-                    createDropdownCheckbox(
-                      label = HTML("Seleccione<br> Grupo(s) de Edad:"),
-                      choices = OP_148_SoliGrupEdad$Edad,
-                      selected = OP_148_SoliGrupEdad$Edad,
-                      id = "trib_OP_148_SoliGrupEdad_Edad"
-                    )
-                    ,
-                    # botón para seleccionar el distrito fiscal
-                    createDropdownCheckbox_region(
-                      label = HTML("Seleccione <br> Región Judicial:"),
-                      choices = OP_148_SoliGrupEdad$Región,
-                      selected = NULL,
-                      id = "trib_OP_148_SoliGrupEdad_Región"
-                    )
-                  )
-                ),
-                
-                div(
-                  style = "width: 100%; display: flex; flex-direction: column; align-items: center; padding-top: 0px;",
-                  div(
-                    style = "width: 100%; display: flex; justify-content: center; align-items: center;",
-                    div(
-                      style = "flex: 1; display: flex; justify-content: center; margin-right: 10px",
-                      # botón para seleccionar el año
-                      createDropdownCheckbox_añoFiscal(
-                        label = HTML("Seleccione <br> Año(s) Fiscal:"),
-                        choices = OP_148_SoliGrupEdad$AñoFiscal,
-                        selected = OP_148_SoliGrupEdad$AñoFiscal,
-                        id = "trib_OP_148_SoliGrupEdad_AñoFiscal"
-                      )
-                    ),
-                    div(
-                      style = "flex: 1; display: flex; justify-content: center; margin-left: 0px;", 
-                      showDataCheckbox("showTable_OP_148_SoliGrupEdad")
-                    )
-                  )
-                ),
-                
-                # Output UI para la tabla de datos
-                uiOutput("dataTableUI_OP_148_SoliGrupEdad")
-                
-              ),
+          lowercaseTitle("Órdenes de protección solicitadas por grupo de edad"),
+          
+          div(
+            class = "dashboard-container",
             
-            # Sección principal con los gráficos
-            mainPanel(
-              style = "height: calc(100vh - 150px); padding-bottom: 10px;",
-              fluidRow(
-                column(12, 
-                       div(id = "scrollable-plot", 
-                           div(id = "plot-title", uiOutput("plot_title_OP_148_SoliGrupEdad")),
-                           plotlyOutput("barPlot_OP_148_SoliGrupEdad"),  height = "100%"))
+            # GRÁFICA
+            div(
+              class = "dashboard-card plot-card",
+              
+              div(
+                id = "plot-title",
+                uiOutput("plot_title_OP_148_SoliGrupEdad")
               ),
-              tags$div(style = "padding-bottom: 10px;"),
-              tags$div(
-                style = "padding-bottom: 10px;",
+              
+              # CONTENEDOR CON SCROLL VERTICAL INDEPENDIENTE
+              div(
+                id = "scrollable-plot",
+                style = paste(
+                  "height: calc(100vh - 350px);",
+                  "min-height: 350px;",
+                  "overflow-y: auto;",
+                  "overflow-x: hidden;",
+                  "width: 100%;"
+                ),
+                
+                plotlyOutput(
+                  "barPlot_OP_148_SoliGrupEdad",
+                  height = "auto",
+                  width = "100%"
+                )
+              )
+            ),
+            
+            # FILTROS
+            div(
+              class = "dashboard-card filters-card",
+              
+              div(
+                class = "filters-row",
+                
+                # GRUPO DE EDAD
                 div(
-                  class = "card",
-                  style = "padding: 15px;color: white; background-color: #3e3f3a; border-radius: 5px; margin-top: 0; width: 100%;",
+                  class = "filter-box",
+                  
+                  createPickerFilter(
+                    label = HTML("Seleccione <br> Grupo(s) de Edad:"),
+                    choices = OP_148_SoliGrupEdad$Edad,
+                    selected = OP_148_SoliGrupEdad$Edad,
+                    id = "trib_OP_148_SoliGrupEdad_Edad"
+                  )
+                ),
+                
+                # REGIÓN JUDICIAL
+                div(
+                  class = "filter-box",
+                  
+                  createPickerFilter_region(
+                    label = HTML("Seleccione <br> Región Judicial:"),
+                    choices = OP_148_SoliGrupEdad$Región,
+                    selected = NULL,
+                    id = "trib_OP_148_SoliGrupEdad_Región"
+                  )
+                ),
+                
+                # AÑO FISCAL
+                div(
+                  class = "filter-box",
+                  
+                  createPickerFilter_añoFiscal(
+                    label = HTML("Seleccione <br> Año(s) Fiscal:"),
+                    choices = OP_148_SoliGrupEdad$AñoFiscal,
+                    selected = OP_148_SoliGrupEdad$AñoFiscal,
+                    id = "trib_OP_148_SoliGrupEdad_AñoFiscal"
+                  )
+                ),
+                
+                # MOSTRAR DATOS
+                div(
+                  class = "filter-switch",
+                  
+                  showDataToggle("showTable_OP_148_SoliGrupEdad")
+                )
+              )
+            ),
+            
+            # TABLA + INFORMACIÓN
+            div(
+              class = "bottom-row",
+              
+              # TABLA DE DATOS
+              uiOutput("dataTableUI_OP_148_SoliGrupEdad"),
+              
+              # COLUMNA DE INFORMACIÓN
+              div(
+                class = "info-column",
+                
+                # NOTA IMPORTANTE
+                div(
+                  class = "info-card",
+                  
                   h4(
-                    strong(actualizacion_tribunales1, style="margin: 0px;") 
+                    class = "info-card-title",
+                    actualizacion_tribunales1
                   ),
+                  
                   uiOutput("texto_Solicitadas")
+                ),
+                
+                # FUENTE DE LOS DATOS
+                div(
+                  class = "source-card",
+                  
+                  h4(
+                    class = "source-card-title",
+                    "Fuente de los datos"
+                  ),
+                  
+                  p(
+                    tags$a(
+                      href = "https://poderjudicial.pr/mision-y-vision-de-la-rama-judicial/",
+                      target = "_blank",
+                      rel = "noopener noreferrer",
+                      "Oficina de Administración de los Tribunales, Directoría de Operaciones, Oficina de Estadísticas",
+                      class = "source-link"
+                    )
+                  )
                 )
               )
             )
-          ),
+          )
         ),
         
         #### tab con datos de ley 148 - Violencia Sexual por grupo de edad (OP_Ley148_ex_parteEmitidas) ####
+        # tabPanel(
+        #   # lowercaseTitle("Órdenes de protección ex parte emitidas por delito cometido y región"), 
+        #   lowercaseTitle("Órdenes de protección ex parte emitidas por delito cometido"), 
+        #   br(), br(),
+        #     sidebarLayout(
+        #       sidebarPanel(
+        #         style = "display: flex; flex-direction: column; align-items: center;",
+        #         
+        #         # # seleccionar valor de la variable
+        #         div(
+        #           style = "width: 100%; display: flex; justify-content: center; margin-bottom: 20px;", 
+        #           div(
+        #             style = "text-align: center; display: inline-block;",
+        #             # botón para seleccionar el delito
+        #             createDropdownCheckbox(
+        #               label = HTML("Seleccione <br> Delito(s) Cometido:"),
+        #               choices = OP_Ley148_ex_parteEmitidas$Delito,
+        #               selected = OP_Ley148_ex_parteEmitidas$Delito,
+        #               id = "trib_OP_Ley148_ex_parteEmitidas_Delito"
+        #             )
+        #             ,
+        #             # botón para seleccionar la región fiscal
+        #             createDropdownCheckbox_region(
+        #               label = HTML("Seleccione <br> Región Judicial:"),
+        #               choices = OP_Ley148_ex_parteEmitidas$Región,
+        #               selected = NULL,
+        #               id = "trib_OP_Ley148_ex_parteEmitidas_Región"
+        #             )
+        #           )
+        #         ),
+        #         
+        #         div(
+        #           style = "width: 100%; display: flex; flex-direction: column; align-items: center; padding-top: 0px;",
+        #           div(
+        #             style = "width: 100%; display: flex; justify-content: center; align-items: center;",
+        #             div(
+        #               style = "flex: 1; display: flex; justify-content: center; margin-right: 10px",
+        #               # botón para seleccionar el año fiscal
+        #               createDropdownCheckbox_añoFiscal(
+        #                 label = HTML("Seleccione <br> Año(s) Fiscal:"),
+        #                 choices = OP_Ley148_ex_parteEmitidas$AñoFiscal,
+        #                 selected = OP_Ley148_ex_parteEmitidas$AñoFiscal,
+        #                 id = "trib_OP_Ley148_ex_parteEmitidas_AñoFiscal"
+        #               )
+        #             ),
+        #             div(
+        #               style = "flex: 1; display: flex; justify-content: center; margin-left: 0px;", 
+        #               showDataCheckbox("showTable_OP_Ley148_ex_parteEmitidas")
+        #             )
+        #           )
+        #         ),
+        #         
+        #         # Output UI para la tabla de datos
+        #         uiOutput("dataTableUI_OP_Ley148_ex_parteEmitidas")
+        #         
+        #       ),
+        #     
+        #     # Sección principal con los gráficos
+        #     mainPanel(
+        #       style = "height: calc(100vh - 150px); padding-bottom: 10px;",
+        #       fluidRow(
+        #         column(12, 
+        #                div(id = "scrollable-plot", 
+        #                    div(id = "plot-title", uiOutput("plot_title_OP_Ley148_ex_parteEmitidas")),
+        #                    plotlyOutput("barPlot_OP_Ley148_ex_parteEmitidas"),  height = "100%"))
+        #       ),
+        #       tags$div(style = "padding-bottom: 10px;"),
+        #       tags$div(
+        #         style = "padding-bottom: 10px;",
+        #         div(
+        #           class = "card",
+        #           style = "padding: 15px;color: white; background-color: #3e3f3a; border-radius: 5px; margin-top: 0; width: 100%;",
+        #           h4(
+        #             strong(actualizacion_tribunales2, style="margin: 0px;") 
+        #           ),
+        #           uiOutput("texto_exparteEmitidas")
+        #         )
+        #       )
+        #     )
+        #   ),
+        # ),
+        
         tabPanel(
-          # lowercaseTitle("Órdenes de protección ex parte emitidas por delito cometido y región"), 
-          lowercaseTitle("Órdenes de protección ex parte emitidas por delito cometido"), 
-          br(), br(),
-            sidebarLayout(
-              sidebarPanel(
-                style = "display: flex; flex-direction: column; align-items: center;",
-                
-                # # seleccionar valor de la variable
-                div(
-                  style = "width: 100%; display: flex; justify-content: center; margin-bottom: 20px;", 
-                  div(
-                    style = "text-align: center; display: inline-block;",
-                    # botón para seleccionar el delito
-                    createDropdownCheckbox(
-                      label = HTML("Seleccione <br> Delito(s) Cometido:"),
-                      choices = OP_Ley148_ex_parteEmitidas$Delito,
-                      selected = OP_Ley148_ex_parteEmitidas$Delito,
-                      id = "trib_OP_Ley148_ex_parteEmitidas_Delito"
-                    )
-                    ,
-                    # botón para seleccionar la región fiscal
-                    createDropdownCheckbox_region(
-                      label = HTML("Seleccione <br> Región Judicial:"),
-                      choices = OP_Ley148_ex_parteEmitidas$Región,
-                      selected = NULL,
-                      id = "trib_OP_Ley148_ex_parteEmitidas_Región"
-                    )
-                  )
-                ),
-                
-                div(
-                  style = "width: 100%; display: flex; flex-direction: column; align-items: center; padding-top: 0px;",
-                  div(
-                    style = "width: 100%; display: flex; justify-content: center; align-items: center;",
-                    div(
-                      style = "flex: 1; display: flex; justify-content: center; margin-right: 10px",
-                      # botón para seleccionar el año fiscal
-                      createDropdownCheckbox_añoFiscal(
-                        label = HTML("Seleccione <br> Año(s) Fiscal:"),
-                        choices = OP_Ley148_ex_parteEmitidas$AñoFiscal,
-                        selected = OP_Ley148_ex_parteEmitidas$AñoFiscal,
-                        id = "trib_OP_Ley148_ex_parteEmitidas_AñoFiscal"
-                      )
-                    ),
-                    div(
-                      style = "flex: 1; display: flex; justify-content: center; margin-left: 0px;", 
-                      showDataCheckbox("showTable_OP_Ley148_ex_parteEmitidas")
-                    )
-                  )
-                ),
-                
-                # Output UI para la tabla de datos
-                uiOutput("dataTableUI_OP_Ley148_ex_parteEmitidas")
-                
-              ),
+          lowercaseTitle("Órdenes de protección ex parte emitidas por delito cometido"),
+          
+          div(
+            class = "dashboard-container",
             
-            # Sección principal con los gráficos
-            mainPanel(
-              style = "height: calc(100vh - 150px); padding-bottom: 10px;",
-              fluidRow(
-                column(12, 
-                       div(id = "scrollable-plot", 
-                           div(id = "plot-title", uiOutput("plot_title_OP_Ley148_ex_parteEmitidas")),
-                           plotlyOutput("barPlot_OP_Ley148_ex_parteEmitidas"),  height = "100%"))
+            # GRÁFICA
+            div(
+              class = "dashboard-card plot-card",
+              
+              div(
+                id = "plot-title",
+                uiOutput("plot_title_OP_Ley148_ex_parteEmitidas")
               ),
-              tags$div(style = "padding-bottom: 10px;"),
-              tags$div(
-                style = "padding-bottom: 10px;",
+              
+              # CONTENEDOR CON SCROLL VERTICAL INDEPENDIENTE
+              div(
+                id = "scrollable-plot",
+                style = paste(
+                  "height: calc(100vh - 350px);",
+                  "min-height: 350px;",
+                  "overflow-y: auto;",
+                  "overflow-x: hidden;",
+                  "width: 100%;"
+                ),
+                
+                plotlyOutput(
+                  "barPlot_OP_Ley148_ex_parteEmitidas",
+                  height = "auto",
+                  width = "100%"
+                )
+              )
+            ),
+            
+            # FILTROS
+            div(
+              class = "dashboard-card filters-card",
+              
+              div(
+                class = "filters-row",
+                
+                # DELITO COMETIDO
                 div(
-                  class = "card",
-                  style = "padding: 15px;color: white; background-color: #3e3f3a; border-radius: 5px; margin-top: 0; width: 100%;",
+                  class = "filter-box",
+                  
+                  createPickerFilter(
+                    label = HTML("Seleccione <br> Delito(s) Cometido:"),
+                    choices = OP_Ley148_ex_parteEmitidas$Delito,
+                    selected = OP_Ley148_ex_parteEmitidas$Delito,
+                    id = "trib_OP_Ley148_ex_parteEmitidas_Delito"
+                  )
+                ),
+                
+                # REGIÓN JUDICIAL
+                div(
+                  class = "filter-box",
+                  
+                  createPickerFilter_region(
+                    label = HTML("Seleccione <br> Región Judicial:"),
+                    choices = OP_Ley148_ex_parteEmitidas$Región,
+                    selected = NULL,
+                    id = "trib_OP_Ley148_ex_parteEmitidas_Región"
+                  )
+                ),
+                
+                # AÑO FISCAL
+                div(
+                  class = "filter-box",
+                  
+                  createPickerFilter_añoFiscal(
+                    label = HTML("Seleccione <br> Año(s) Fiscal:"),
+                    choices = OP_Ley148_ex_parteEmitidas$AñoFiscal,
+                    selected = OP_Ley148_ex_parteEmitidas$AñoFiscal,
+                    id = "trib_OP_Ley148_ex_parteEmitidas_AñoFiscal"
+                  )
+                ),
+                
+                # MOSTRAR DATOS
+                div(
+                  class = "filter-switch",
+                  
+                  showDataToggle("showTable_OP_Ley148_ex_parteEmitidas")
+                )
+              )
+            ),
+            
+            # TABLA + INFORMACIÓN
+            div(
+              class = "bottom-row",
+              
+              # TABLA DE DATOS
+              uiOutput("dataTableUI_OP_Ley148_ex_parteEmitidas"),
+              
+              # COLUMNA DE INFORMACIÓN
+              div(
+                class = "info-column",
+                
+                # NOTA IMPORTANTE
+                div(
+                  class = "info-card",
+                  
                   h4(
-                    strong(actualizacion_tribunales2, style="margin: 0px;") 
+                    class = "info-card-title",
+                    actualizacion_tribunales2
                   ),
+                  
                   uiOutput("texto_exparteEmitidas")
+                ),
+                
+                # FUENTE DE LOS DATOS
+                div(
+                  class = "source-card",
+                  
+                  h4(
+                    class = "source-card-title",
+                    "Fuente de los datos"
+                  ),
+                  
+                  p(
+                    tags$a(
+                      href = "https://poderjudicial.pr/mision-y-vision-de-la-rama-judicial/",
+                      target = "_blank",
+                      rel = "noopener noreferrer",
+                      "Oficina de Administración de los Tribunales, Directoría de Operaciones, Oficina de Estadísticas",
+                      class = "source-link"
+                    )
+                  )
                 )
               )
             )
-          ),
+          )
         ),
         
+        
         #### tab con datos de solicitudes de órdenes de protección archivadas (OP_LEY148Archivadas) ####
+        # tabPanel(
+        #   lowercaseTitle("Órdenes de protección ex parte archivadas por razón y región"), 
+        #   br(), br(),
+        #     sidebarLayout(
+        #       sidebarPanel(
+        #         style = "display: flex; flex-direction: column; align-items: center;",
+        #         
+        #         # # seleccionar valor de la variable
+        #         div(
+        #           style = "width: 100%; display: flex; justify-content: center; margin-bottom: 20px;",  
+        #           div(
+        #             style = "text-align: center; display: inline-block;", 
+        #             # botón para seleccionar la razón de archivado
+        #             createDropdownCheckbox(
+        #               label = "Seleccione Razón(s):",
+        #               choices = OP_LEY148Archivadas$Razón,
+        #               selected = OP_LEY148Archivadas$Razón,
+        #               id = "trib_OP_LEY148Archivadas_Razón"
+        #             ),
+        #             # botón para seleccionar la región fiscal
+        #             createDropdownCheckbox_region(
+        #               label = "Seleccione Distrito(s) Fiscal:",
+        #               choices = OP_LEY148Archivadas$Región,
+        #               # selected = OP_LEY148Archivadas$Región,
+        #               selected = NULL,
+        #               id = "trib_OP_LEY148Archivadas_Región"
+        #             )
+        #           )
+        #         ),
+        #         
+        #         div(
+        #           style = "width: 100%; display: flex; flex-direction: column; align-items: center; padding-top: 0px;",
+        #           div(
+        #             style = "width: 100%; display: flex; justify-content: center; align-items: center;",
+        #             div(
+        #               style = "flex: 1; display: flex; justify-content: center; margin-right: 10px",
+        #               # botón para seleccionar el año fiscal
+        #               createDropdownCheckbox_añoFiscal(
+        #                 label = HTML("Seleccione <br> Año(s) Fiscal:"),
+        #                 choices = OP_LEY148Archivadas$AñoFiscal,
+        #                 selected = OP_LEY148Archivadas$AñoFiscal,
+        #                 id = "trib_OP_LEY148Archivadas_AñoFiscal"
+        #               )
+        #             ),
+        #             div(
+        #               style = "flex: 1; display: flex; justify-content: center; margin-left: 0px;", 
+        #               showDataCheckbox("showTable_OP_LEY148Archivadas")
+        #             )
+        #           )
+        #         ),
+        #         
+        #         # Output UI para la tabla de datos
+        #         uiOutput("dataTableUI_OP_LEY148Archivadas")
+        #         
+        #       ),
+        #     
+        #     # Sección principal con los gráficos
+        #     mainPanel(
+        #       style = "height: calc(100vh - 150px); padding-bottom: 10px;",
+        #       fluidRow(
+        #         column(12, 
+        #                div(id = "scrollable-plot", 
+        #                    div(id = "plot-title", uiOutput("plot_title_OP_LEY148Archivadas")),
+        #                    plotlyOutput("barPlot_OP_LEY148Archivadas"),  height = "100%"))
+        #       ),
+        #       tags$div(style = "padding-bottom: 10px;"),
+        #       tags$div(
+        #         style = "padding-bottom: 10px;",
+        #         div(
+        #           class = "card",
+        #           style = "padding: 15px;color: white; background-color: #3e3f3a; border-radius: 5px; margin-top: 0; width: 100%;",
+        #           h4(
+        #             strong(actualizacion_tribunales3, style="margin: 0px;") 
+        #           ),
+        #           uiOutput("texto_exparteArchivadas")
+        #         )
+        #       )
+        #     )
+        #   ),
+        # ),
+        
         tabPanel(
-          lowercaseTitle("Órdenes de protección ex parte archivadas por razón y región"), 
-          br(), br(),
-            sidebarLayout(
-              sidebarPanel(
-                style = "display: flex; flex-direction: column; align-items: center;",
-                
-                # # seleccionar valor de la variable
-                div(
-                  style = "width: 100%; display: flex; justify-content: center; margin-bottom: 20px;",  
-                  div(
-                    style = "text-align: center; display: inline-block;", 
-                    # botón para seleccionar la razón de archivado
-                    createDropdownCheckbox(
-                      label = "Seleccione Razón(s):",
-                      choices = OP_LEY148Archivadas$Razón,
-                      selected = OP_LEY148Archivadas$Razón,
-                      id = "trib_OP_LEY148Archivadas_Razón"
-                    ),
-                    # botón para seleccionar la región fiscal
-                    createDropdownCheckbox_region(
-                      label = "Seleccione Distrito(s) Fiscal:",
-                      choices = OP_LEY148Archivadas$Región,
-                      # selected = OP_LEY148Archivadas$Región,
-                      selected = NULL,
-                      id = "trib_OP_LEY148Archivadas_Región"
-                    )
-                  )
-                ),
-                
-                div(
-                  style = "width: 100%; display: flex; flex-direction: column; align-items: center; padding-top: 0px;",
-                  div(
-                    style = "width: 100%; display: flex; justify-content: center; align-items: center;",
-                    div(
-                      style = "flex: 1; display: flex; justify-content: center; margin-right: 10px",
-                      # botón para seleccionar el año fiscal
-                      createDropdownCheckbox_añoFiscal(
-                        label = HTML("Seleccione <br> Año(s) Fiscal:"),
-                        choices = OP_LEY148Archivadas$AñoFiscal,
-                        selected = OP_LEY148Archivadas$AñoFiscal,
-                        id = "trib_OP_LEY148Archivadas_AñoFiscal"
-                      )
-                    ),
-                    div(
-                      style = "flex: 1; display: flex; justify-content: center; margin-left: 0px;", 
-                      showDataCheckbox("showTable_OP_LEY148Archivadas")
-                    )
-                  )
-                ),
-                
-                # Output UI para la tabla de datos
-                uiOutput("dataTableUI_OP_LEY148Archivadas")
-                
-              ),
+          lowercaseTitle("Órdenes de protección ex parte archivadas por razón y región"),
+          
+          div(
+            class = "dashboard-container",
             
-            # Sección principal con los gráficos
-            mainPanel(
-              style = "height: calc(100vh - 150px); padding-bottom: 10px;",
-              fluidRow(
-                column(12, 
-                       div(id = "scrollable-plot", 
-                           div(id = "plot-title", uiOutput("plot_title_OP_LEY148Archivadas")),
-                           plotlyOutput("barPlot_OP_LEY148Archivadas"),  height = "100%"))
+            # GRÁFICA
+            div(
+              class = "dashboard-card plot-card",
+              
+              div(
+                id = "plot-title",
+                uiOutput("plot_title_OP_LEY148Archivadas")
               ),
-              tags$div(style = "padding-bottom: 10px;"),
-              tags$div(
-                style = "padding-bottom: 10px;",
+              
+              # CONTENEDOR CON SCROLL VERTICAL INDEPENDIENTE
+              div(
+                id = "scrollable-plot",
+                style = paste(
+                  "height: calc(100vh - 350px);",
+                  "min-height: 350px;",
+                  "overflow-y: auto;",
+                  "overflow-x: hidden;",
+                  "width: 100%;"
+                ),
+                
+                plotlyOutput(
+                  "barPlot_OP_LEY148Archivadas",
+                  height = "auto",
+                  width = "100%"
+                )
+              )
+            ),
+            
+            # FILTROS
+            div(
+              class = "dashboard-card filters-card",
+              
+              div(
+                class = "filters-row",
+                
+                # RAZÓN DE ARCHIVADO
                 div(
-                  class = "card",
-                  style = "padding: 15px;color: white; background-color: #3e3f3a; border-radius: 5px; margin-top: 0; width: 100%;",
+                  class = "filter-box",
+                  
+                  createPickerFilter(
+                    label = "Seleccione Razón(s):",
+                    choices = OP_LEY148Archivadas$Razón,
+                    selected = OP_LEY148Archivadas$Razón,
+                    id = "trib_OP_LEY148Archivadas_Razón"
+                  )
+                ),
+                
+                # REGIÓN JUDICIAL
+                div(
+                  class = "filter-box",
+                  
+                  createPickerFilter_region(
+                    label = "Seleccione Distrito(s) Fiscal:",
+                    choices = OP_LEY148Archivadas$Región,
+                    selected = NULL,
+                    id = "trib_OP_LEY148Archivadas_Región"
+                  )
+                ),
+                
+                # AÑO FISCAL
+                div(
+                  class = "filter-box",
+                  
+                  createPickerFilter_añoFiscal(
+                    label = HTML("Seleccione <br> Año(s) Fiscal:"),
+                    choices = OP_LEY148Archivadas$AñoFiscal,
+                    selected = OP_LEY148Archivadas$AñoFiscal,
+                    id = "trib_OP_LEY148Archivadas_AñoFiscal"
+                  )
+                ),
+                
+                # MOSTRAR DATOS
+                div(
+                  class = "filter-switch",
+                  
+                  showDataToggle("showTable_OP_LEY148Archivadas")
+                )
+              )
+            ),
+            
+            # TABLA + INFORMACIÓN
+            div(
+              class = "bottom-row",
+              
+              # TABLA DE DATOS
+              uiOutput("dataTableUI_OP_LEY148Archivadas"),
+              
+              # COLUMNA DE INFORMACIÓN
+              div(
+                class = "info-column",
+                
+                # NOTA IMPORTANTE
+                div(
+                  class = "info-card",
+                  
                   h4(
-                    strong(actualizacion_tribunales3, style="margin: 0px;") 
+                    class = "info-card-title",
+                    actualizacion_tribunales3
                   ),
+                  
                   uiOutput("texto_exparteArchivadas")
+                ),
+                
+                # FUENTE DE LOS DATOS
+                div(
+                  class = "source-card",
+                  
+                  h4(
+                    class = "source-card-title",
+                    "Fuente de los datos"
+                  ),
+                  
+                  p(
+                    tags$a(
+                      href = "https://poderjudicial.pr/mision-y-vision-de-la-rama-judicial/",
+                      target = "_blank",
+                      rel = "noopener noreferrer",
+                      "Oficina de Administración de los Tribunales, Directoría de Operaciones, Oficina de Estadísticas",
+                      class = "source-link"
+                    )
+                  )
                 )
               )
             )
-          ),
+          )
         ),
         
         #### tab con datos de solicitudes de órdenes de protección denegadas (OP_LEY148Denegadas) ####
+        # tabPanel(
+        #   lowercaseTitle("Órdenes de protección denegadas por razón de denegación y región"), 
+        #   br(), br(),
+        #     sidebarLayout(
+        #       sidebarPanel(
+        #         style = "display: flex; flex-direction: column; align-items: center;",
+        #         
+        #         # # seleccionar valor de la variable
+        #         div(
+        #           style = "width: 100%; display: flex; justify-content: center; margin-bottom: 20px;",  
+        #           div(
+        #             style = "text-align: center; display: inline-block;", 
+        #             # botón para seleccionar la razón de archivado
+        #             createDropdownCheckbox(
+        #               label = "Seleccione Razón(s):",
+        #               choices = OP_LEY148Denegadas$Razón,
+        #               selected = OP_LEY148Denegadas$Razón,
+        #               id = "trib_OP_LEY148Denegadas_Razón"
+        #             ),
+        #             customSeparator(),
+        #             # botón para seleccionar la región fiscal
+        #             createDropdownCheckbox_region(
+        #               label = "Seleccione Región Judicial:",
+        #               choices = OP_LEY148Denegadas$Región,
+        #               # selected = OP_LEY148Denegadas$Región,
+        #               selected = NULL,
+        #               id = "trib_OP_LEY148Denegadas_Región"
+        #             )
+        #           )
+        #         ),
+        #         
+        #         div(
+        #           style = "width: 100%; display: flex; flex-direction: column; align-items: center; padding-top: 0px;",
+        #           div(
+        #             style = "width: 100%; display: flex; justify-content: center; align-items: center;",
+        #             div(
+        #               style = "flex: 1; display: flex; justify-content: center; margin-right: 10px",
+        #               # botón para seleccionar el año fiscal
+        #               createDropdownCheckbox_añoFiscal(
+        #                 label = HTML("Seleccione <br> Año(s) Fiscal:"),
+        #                 choices = OP_LEY148Denegadas$AñoFiscal,
+        #                 selected = OP_LEY148Denegadas$AñoFiscal,
+        #                 id = "trib_OP_LEY148Denegadas_AñoFiscal"
+        #               )
+        #             ),
+        #             div(
+        #               style = "flex: 1; display: flex; justify-content: center; margin-left: 0px;", 
+        #               showDataCheckbox("showTable_OP_LEY148Denegadas")
+        #             )
+        #           )
+        #         ),
+        #         
+        #         # Output UI para la tabla de datos
+        #         uiOutput("dataTableUI_OP_LEY148Denegadas")
+        #         
+        #       ),
+        #     
+        #     # Sección principal con los gráficos
+        #     mainPanel(
+        #       style = "height: calc(100vh - 150px); padding-bottom: 10px;",
+        #       fluidRow(
+        #         column(12, 
+        #                div(id = "scrollable-plot", 
+        #                    div(id = "plot-title", uiOutput("plot_title_OP_LEY148Denegadas")),
+        #                    plotlyOutput("barPlot_OP_LEY148Denegadas"),  height = "100%"))
+        #       ),
+        #       tags$div(style = "padding-bottom: 10px;"),
+        #       tags$div(
+        #         style = "padding-bottom: 10px;",
+        #         div(
+        #           class = "card",
+        #           style = "padding: 15px;color: white; background-color: #3e3f3a; border-radius: 5px; margin-top: 0; width: 100%;",
+        #           h4(
+        #             strong(actualizacion_tribunales4, style="margin: 0px;") 
+        #           ),
+        #           uiOutput("texto_Denegadas")
+        #         )
+        #       )
+        #     )
+        #   ),
+        # ),
+        
+        
         tabPanel(
-          lowercaseTitle("Órdenes de protección denegadas por razón de denegación y región"), 
-          br(), br(),
-            sidebarLayout(
-              sidebarPanel(
-                style = "display: flex; flex-direction: column; align-items: center;",
-                
-                # # seleccionar valor de la variable
-                div(
-                  style = "width: 100%; display: flex; justify-content: center; margin-bottom: 20px;",  
-                  div(
-                    style = "text-align: center; display: inline-block;", 
-                    # botón para seleccionar la razón de archivado
-                    createDropdownCheckbox(
-                      label = "Seleccione Razón(s):",
-                      choices = OP_LEY148Denegadas$Razón,
-                      selected = OP_LEY148Denegadas$Razón,
-                      id = "trib_OP_LEY148Denegadas_Razón"
-                    ),
-                    customSeparator(),
-                    # botón para seleccionar la región fiscal
-                    createDropdownCheckbox_region(
-                      label = "Seleccione Región Judicial:",
-                      choices = OP_LEY148Denegadas$Región,
-                      # selected = OP_LEY148Denegadas$Región,
-                      selected = NULL,
-                      id = "trib_OP_LEY148Denegadas_Región"
-                    )
-                  )
-                ),
-                
-                div(
-                  style = "width: 100%; display: flex; flex-direction: column; align-items: center; padding-top: 0px;",
-                  div(
-                    style = "width: 100%; display: flex; justify-content: center; align-items: center;",
-                    div(
-                      style = "flex: 1; display: flex; justify-content: center; margin-right: 10px",
-                      # botón para seleccionar el año fiscal
-                      createDropdownCheckbox_añoFiscal(
-                        label = HTML("Seleccione <br> Año(s) Fiscal:"),
-                        choices = OP_LEY148Denegadas$AñoFiscal,
-                        selected = OP_LEY148Denegadas$AñoFiscal,
-                        id = "trib_OP_LEY148Denegadas_AñoFiscal"
-                      )
-                    ),
-                    div(
-                      style = "flex: 1; display: flex; justify-content: center; margin-left: 0px;", 
-                      showDataCheckbox("showTable_OP_LEY148Denegadas")
-                    )
-                  )
-                ),
-                
-                # Output UI para la tabla de datos
-                uiOutput("dataTableUI_OP_LEY148Denegadas")
-                
-              ),
+          lowercaseTitle("Órdenes de protección denegadas por razón de denegación y región"),
+          
+          div(
+            class = "dashboard-container",
             
-            # Sección principal con los gráficos
-            mainPanel(
-              style = "height: calc(100vh - 150px); padding-bottom: 10px;",
-              fluidRow(
-                column(12, 
-                       div(id = "scrollable-plot", 
-                           div(id = "plot-title", uiOutput("plot_title_OP_LEY148Denegadas")),
-                           plotlyOutput("barPlot_OP_LEY148Denegadas"),  height = "100%"))
+            # GRÁFICA
+            div(
+              class = "dashboard-card plot-card",
+              
+              div(
+                id = "plot-title",
+                uiOutput("plot_title_OP_LEY148Denegadas")
               ),
-              tags$div(style = "padding-bottom: 10px;"),
-              tags$div(
-                style = "padding-bottom: 10px;",
+              
+              # CONTENEDOR CON SCROLL VERTICAL INDEPENDIENTE
+              div(
+                id = "scrollable-plot",
+                style = paste(
+                  "height: calc(100vh - 350px);",
+                  "min-height: 350px;",
+                  "overflow-y: auto;",
+                  "overflow-x: hidden;",
+                  "width: 100%;"
+                ),
+                
+                plotlyOutput(
+                  "barPlot_OP_LEY148Denegadas",
+                  height = "auto",
+                  width = "100%"
+                )
+              )
+            ),
+            
+            # FILTROS
+            div(
+              class = "dashboard-card filters-card",
+              
+              div(
+                class = "filters-row",
+                
+                # RAZÓN DE DENEGACIÓN
                 div(
-                  class = "card",
-                  style = "padding: 15px;color: white; background-color: #3e3f3a; border-radius: 5px; margin-top: 0; width: 100%;",
+                  class = "filter-box",
+                  
+                  createPickerFilter(
+                    label = "Seleccione Razón(s):",
+                    choices = OP_LEY148Denegadas$Razón,
+                    selected = OP_LEY148Denegadas$Razón,
+                    id = "trib_OP_LEY148Denegadas_Razón"
+                  )
+                ),
+                
+                # REGIÓN JUDICIAL
+                div(
+                  class = "filter-box",
+                  
+                  createPickerFilter_region(
+                    label = "Seleccione Región Judicial:",
+                    choices = OP_LEY148Denegadas$Región,
+                    selected = NULL,
+                    id = "trib_OP_LEY148Denegadas_Región"
+                  )
+                ),
+                
+                # AÑO FISCAL
+                div(
+                  class = "filter-box",
+                  
+                  createPickerFilter_añoFiscal(
+                    label = HTML("Seleccione <br> Año(s) Fiscal:"),
+                    choices = OP_LEY148Denegadas$AñoFiscal,
+                    selected = OP_LEY148Denegadas$AñoFiscal,
+                    id = "trib_OP_LEY148Denegadas_AñoFiscal"
+                  )
+                ),
+                
+                # MOSTRAR DATOS
+                div(
+                  class = "filter-switch",
+                  
+                  showDataToggle("showTable_OP_LEY148Denegadas")
+                )
+              )
+            ),
+            
+            # TABLA + INFORMACIÓN
+            div(
+              class = "bottom-row",
+              
+              # TABLA DE DATOS
+              uiOutput("dataTableUI_OP_LEY148Denegadas"),
+              
+              # COLUMNA DE INFORMACIÓN
+              div(
+                class = "info-column",
+                
+                # NOTA IMPORTANTE
+                div(
+                  class = "info-card",
+                  
                   h4(
-                    strong(actualizacion_tribunales4, style="margin: 0px;") 
+                    class = "info-card-title",
+                    actualizacion_tribunales4
                   ),
+                  
                   uiOutput("texto_Denegadas")
+                ),
+                
+                # FUENTE DE LOS DATOS
+                div(
+                  class = "source-card",
+                  
+                  h4(
+                    class = "source-card-title",
+                    "Fuente de los datos"
+                  ),
+                  
+                  p(
+                    tags$a(
+                      href = "https://poderjudicial.pr/mision-y-vision-de-la-rama-judicial/",
+                      target = "_blank",
+                      rel = "noopener noreferrer",
+                      "Oficina de Administración de los Tribunales, Directoría de Operaciones, Oficina de Estadísticas",
+                      class = "source-link"
+                    )
+                  )
                 )
               )
             )
-          ),
+          )
         ),
         
         #### tab con datos de solicitudes de órdenes de protección finales emitidas (OP_LEY148FinalEmitidas) ####
+        # tabPanel(
+        #   # lowercaseTitle("Órdenes de protección emitidas por delito cometido y región"), 
+        #   lowercaseTitle("Órdenes de protección emitidas por delito cometido"), 
+        #   br(), br(),
+        #     sidebarLayout(
+        #       sidebarPanel(
+        #         style = "display: flex; flex-direction: column; align-items: center;",
+        #         
+        #         # # seleccionar valor de la variable
+        #         div(
+        #           style = "width: 100%; display: flex; justify-content: center; margin-bottom: 20px;", 
+        #           div(
+        #             style = "text-align: center; display: inline-block;", 
+        #             # botón para seleccionar la razón de archivado
+        #             createDropdownCheckbox(
+        #               label = HTML("Seleccione <br> Delito(s) Cometido:"),
+        #               choices = OP_LEY148FinalEmitidas$Delito,
+        #               selected = OP_LEY148FinalEmitidas$Delito,
+        #               id = "trib_OP_LEY148FinalEmitidas_Delito"
+        #             )
+        #             ,
+        #             createDropdownCheckbox_region(
+        #               label = HTML("Seleccione <br> Región Judicial:"),
+        #               choices = OP_LEY148FinalEmitidas$Región,
+        #               selected = NULL,
+        #               id = "trib_OP_LEY148FinalEmitidas_Región"
+        #             )
+        #           )
+        #         ),
+        #         
+        #         div(
+        #           style = "width: 100%; display: flex; flex-direction: column; align-items: center; padding-top: 0px;",
+        #           div(
+        #             style = "width: 100%; display: flex; justify-content: center; align-items: center;",
+        #             div(
+        #               style = "flex: 1; display: flex; justify-content: center; margin-right: 10px;",
+        #               # botón para seleccionar el año fiscal
+        #               createDropdownCheckbox_añoFiscal(
+        #                 label = HTML("Seleccione <br> Año(s) Fiscal:"),
+        #                 choices = OP_LEY148FinalEmitidas$AñoFiscal,
+        #                 selected = OP_LEY148FinalEmitidas$AñoFiscal,
+        #                 id = "trib_OP_LEY148FinalEmitidas_AñoFiscal"
+        #               )
+        #             ),
+        #             div(
+        #               style = "flex: 1; display: flex; justify-content: center; margin-left: 0px;", 
+        #               showDataCheckbox("showTable_OP_LEY148FinalEmitidas")
+        #             )
+        #           )
+        #         ),
+        #         
+        #         # Output UI para la tabla de datos
+        #         uiOutput("dataTableUI_OP_LEY148FinalEmitidas")
+        #         
+        #       ),
+        #     
+        #     
+        #     # Sección principal con los gráficos
+        #     mainPanel(
+        #       style = "height: calc(100vh - 150px); padding-bottom: 10px;",
+        #       fluidRow(
+        #         column(12, 
+        #                div(id = "scrollable-plot", 
+        #                    div(id = "plot-title", uiOutput("plot_title_OP_LEY148FinalEmitidas")),
+        #                    plotlyOutput("barPlot_OP_LEY148FinalEmitidas"),  height = "100%"))
+        #                    
+        #                    # plotlyOutput("plot_OP_LEY148FinalEmitidas"),  height = "100%"))
+        #               
+        #       ),
+        #       tags$div(style = "padding-bottom: 10px;"),
+        #       tags$div(
+        #         style = "padding-bottom: 10px;",
+        #         div(
+        #           class = "card",
+        #           style = "padding: 15px;color: white; background-color: #3e3f3a; border-radius: 5px; margin-top: 0; width: 100%;",
+        #           h4(
+        #             strong(actualizacion_tribunales5, style="margin: 0px;") 
+        #           ),
+        #           uiOutput("texto_FinalEmitidas")
+        #         )
+        #       )
+        #     )
+        #   ),
+        # ),
+        
         tabPanel(
-          # lowercaseTitle("Órdenes de protección emitidas por delito cometido y región"), 
-          lowercaseTitle("Órdenes de protección emitidas por delito cometido"), 
-          br(), br(),
-            sidebarLayout(
-              sidebarPanel(
-                style = "display: flex; flex-direction: column; align-items: center;",
+          lowercaseTitle("Órdenes de protección emitidas por delito cometido"),
+          
+          div(
+            class = "dashboard-container",
+            
+            # GRÁFICA
+            div(
+              class = "dashboard-card plot-card",
+              
+              div(
+                id = "plot-title",
+                uiOutput("plot_title_OP_LEY148FinalEmitidas")
+              ),
+              
+              # CONTENEDOR CON SCROLL VERTICAL INDEPENDIENTE
+              div(
+                id = "scrollable-plot",
+                style = paste(
+                  "height: calc(100vh - 350px);",
+                  "min-height: 350px;",
+                  "overflow-y: auto;",
+                  "overflow-x: hidden;",
+                  "width: 100%;"
+                ),
                 
-                # # seleccionar valor de la variable
+                plotlyOutput(
+                  "barPlot_OP_LEY148FinalEmitidas",
+                  height = "auto",
+                  width = "100%"
+                )
+              )
+            ),
+            
+            # FILTROS
+            div(
+              class = "dashboard-card filters-card",
+              
+              div(
+                class = "filters-row",
+                
+                # DELITO COMETIDO
                 div(
-                  style = "width: 100%; display: flex; justify-content: center; margin-bottom: 20px;", 
-                  div(
-                    style = "text-align: center; display: inline-block;", 
-                    # botón para seleccionar la razón de archivado
-                    createDropdownCheckbox(
-                      label = HTML("Seleccione <br> Delito(s) Cometido:"),
-                      choices = OP_LEY148FinalEmitidas$Delito,
-                      selected = OP_LEY148FinalEmitidas$Delito,
-                      id = "trib_OP_LEY148FinalEmitidas_Delito"
-                    )
-                    ,
-                    createDropdownCheckbox_region(
-                      label = HTML("Seleccione <br> Región Judicial:"),
-                      choices = OP_LEY148FinalEmitidas$Región,
-                      selected = NULL,
-                      id = "trib_OP_LEY148FinalEmitidas_Región"
-                    )
+                  class = "filter-box",
+                  
+                  createPickerFilter(
+                    label = HTML("Seleccione <br> Delito(s) Cometido:"),
+                    choices = OP_LEY148FinalEmitidas$Delito,
+                    selected = OP_LEY148FinalEmitidas$Delito,
+                    id = "trib_OP_LEY148FinalEmitidas_Delito"
                   )
                 ),
                 
+                # REGIÓN JUDICIAL
                 div(
-                  style = "width: 100%; display: flex; flex-direction: column; align-items: center; padding-top: 0px;",
-                  div(
-                    style = "width: 100%; display: flex; justify-content: center; align-items: center;",
-                    div(
-                      style = "flex: 1; display: flex; justify-content: center; margin-right: 10px;",
-                      # botón para seleccionar el año fiscal
-                      createDropdownCheckbox_añoFiscal(
-                        label = HTML("Seleccione <br> Año(s) Fiscal:"),
-                        choices = OP_LEY148FinalEmitidas$AñoFiscal,
-                        selected = OP_LEY148FinalEmitidas$AñoFiscal,
-                        id = "trib_OP_LEY148FinalEmitidas_AñoFiscal"
-                      )
-                    ),
-                    div(
-                      style = "flex: 1; display: flex; justify-content: center; margin-left: 0px;", 
-                      showDataCheckbox("showTable_OP_LEY148FinalEmitidas")
-                    )
+                  class = "filter-box",
+                  
+                  createPickerFilter_region(
+                    label = HTML("Seleccione <br> Región Judicial:"),
+                    choices = OP_LEY148FinalEmitidas$Región,
+                    selected = NULL,
+                    id = "trib_OP_LEY148FinalEmitidas_Región"
                   )
                 ),
                 
-                # Output UI para la tabla de datos
-                uiOutput("dataTableUI_OP_LEY148FinalEmitidas")
-                
-              ),
-            
-            
-            # Sección principal con los gráficos
-            mainPanel(
-              style = "height: calc(100vh - 150px); padding-bottom: 10px;",
-              fluidRow(
-                column(12, 
-                       div(id = "scrollable-plot", 
-                           div(id = "plot-title", uiOutput("plot_title_OP_LEY148FinalEmitidas")),
-                           plotlyOutput("barPlot_OP_LEY148FinalEmitidas"),  height = "100%"))
-                           
-                           # plotlyOutput("plot_OP_LEY148FinalEmitidas"),  height = "100%"))
-                      
-              ),
-              tags$div(style = "padding-bottom: 10px;"),
-              tags$div(
-                style = "padding-bottom: 10px;",
+                # AÑO FISCAL
                 div(
-                  class = "card",
-                  style = "padding: 15px;color: white; background-color: #3e3f3a; border-radius: 5px; margin-top: 0; width: 100%;",
+                  class = "filter-box",
+                  
+                  createPickerFilter_añoFiscal(
+                    label = HTML("Seleccione <br> Año(s) Fiscal:"),
+                    choices = OP_LEY148FinalEmitidas$AñoFiscal,
+                    selected = OP_LEY148FinalEmitidas$AñoFiscal,
+                    id = "trib_OP_LEY148FinalEmitidas_AñoFiscal"
+                  )
+                ),
+                
+                # MOSTRAR DATOS
+                div(
+                  class = "filter-switch",
+                  
+                  showDataToggle("showTable_OP_LEY148FinalEmitidas")
+                )
+              )
+            ),
+            
+            # TABLA + INFORMACIÓN
+            div(
+              class = "bottom-row",
+              
+              # TABLA DE DATOS
+              uiOutput("dataTableUI_OP_LEY148FinalEmitidas"),
+              
+              # COLUMNA DE INFORMACIÓN
+              div(
+                class = "info-column",
+                
+                # NOTA IMPORTANTE
+                div(
+                  class = "info-card",
+                  
                   h4(
-                    strong(actualizacion_tribunales5, style="margin: 0px;") 
+                    class = "info-card-title",
+                    actualizacion_tribunales5
                   ),
+                  
                   uiOutput("texto_FinalEmitidas")
+                ),
+                
+                # FUENTE DE LOS DATOS
+                div(
+                  class = "source-card",
+                  
+                  h4(
+                    class = "source-card-title",
+                    "Fuente de los datos"
+                  ),
+                  
+                  p(
+                    tags$a(
+                      href = "https://poderjudicial.pr/mision-y-vision-de-la-rama-judicial/",
+                      target = "_blank",
+                      rel = "noopener noreferrer",
+                      "Oficina de Administración de los Tribunales, Directoría de Operaciones, Oficina de Estadísticas",
+                      class = "source-link"
+                    )
+                  )
                 )
               )
             )
-          ),
+          )
         ),
         
         #### tab con datos de solicitudes de órdenes de protección finales emitidas (OP_LEY148Genero) ####
+        # tabPanel(
+        #   lowercaseTitle("Órdenes de protección emitidas por parte y sexo"),
+        #   br(), br(),
+        #     sidebarLayout(
+        #       sidebarPanel(
+        #         style = "display: flex; flex-direction: column; align-items: center;",
+        # 
+        #         # # seleccionar valor de la variable
+        #         div(
+        #           style = "width: 100%; display: flex; justify-content: center; margin-bottom: 20px;",
+        #           div(
+        #             style = "text-align: center; display: inline-block;",
+        #             # botón para seleccionar la parte
+        #             createDropdownCheckbox(
+        #               label = "Seleccione Parte(s):",
+        #               choices = OP_LEY148Genero$Parte,
+        #               selected = OP_LEY148Genero$Parte,
+        #               id = "trib_OP_LEY148Genero_Parte"
+        #             ),
+        #             # botón para seleccionar el sexo de la parte
+        #             createDropdownCheckbox(
+        #               label = "Seleccione Sexo:",
+        #               choices = OP_LEY148Genero$Sexo,
+        #               selected = OP_LEY148Genero$Sexo,
+        #               id = "trib_OP_LEY148Genero_Sexo"
+        #             )
+        #           )
+        #         ),
+        # 
+        #         div(
+        #           style = "width: 100%; display: flex; flex-direction: column; align-items: center; padding-top: 0px;",
+        #           div(
+        #             style = "width: 100%; display: flex; justify-content: center; align-items: center;",
+        #             div(
+        #               style = "flex: 1; display: flex; justify-content: center; margin-right: 10px",
+        #               # botón para seleccionar el año fiscal
+        #               createDropdownCheckbox_añoFiscal(
+        #                 label = HTML("Seleccione <br> Año(s) Fiscal:"),
+        #                 choices = OP_LEY148Genero$AñoFiscal,
+        #                 selected = OP_LEY148Genero$AñoFiscal,
+        #                 id = "trib_OP_LEY148Genero_AñoFiscal"
+        #               )
+        #             ),
+        #             div(
+        #               style = "flex: 1; display: flex; justify-content: center; margin-left: 0px;",
+        #               showDataCheckbox("showTable_OP_LEY148Genero")
+        #             )
+        #           )
+        #         ),
+        # 
+        #         # Output UI para la tabla de datos
+        #         uiOutput("dataTableUI_OP_LEY148Genero")
+        # 
+        #       ),
+        # 
+        #     # Sección principal con los gráficos
+        #     mainPanel(
+        #       style = "height: calc(100vh - 150px); padding-bottom: 10px;",
+        #       fluidRow(
+        #         column(12,
+        #                div(id = "scrollable-plot",
+        #                    div(id = "plot-title", uiOutput("plot_title_OP_LEY148Genero")),
+        #                    plotlyOutput("barPlot_OP_LEY148Genero"),  height = "100%"))
+        #       ),
+        #       tags$div(style = "padding-bottom: 10px;"),
+        #       tags$div(
+        #         style = "padding-bottom: 10px;",
+        #         div(
+        #           class = "card",
+        #           style = "padding: 15px;color: white; background-color: #3e3f3a; border-radius: 5px; margin-top: 0; width: 100%;",
+        #           h4(
+        #             strong(actualizacion_tribunales6, style="margin: 0px;")
+        #           ),
+        #           p(
+        #             "Los datos representados en esta gráfica corresponden a
+        #             las órdenes de protección emitidas bajo la Ley 148,
+        #             por sexo, la parte y año fiscal. Los datos para cada año
+        #             fiscal se identifican con el año en que finaliza el mismo,
+        #             por ejemplo, para los datos del año fiscal 2020-2021,
+        #             los datos son presentados como año fiscal 2021.",
+        # 
+        #             style = "font-size: 16px;padding: 0px;"
+        #           )
+        #         )
+        #       )
+        #     )
+        #   ),
+        # ),
+        
         tabPanel(
-          lowercaseTitle("Órdenes de protección emitidas por parte y sexo"), 
-          br(), br(),
-            sidebarLayout(
-              sidebarPanel(
-                style = "display: flex; flex-direction: column; align-items: center;",
-                
-                # # seleccionar valor de la variable
-                div(
-                  style = "width: 100%; display: flex; justify-content: center; margin-bottom: 20px;",  
-                  div(
-                    style = "text-align: center; display: inline-block;",  
-                    # botón para seleccionar la parte
-                    createDropdownCheckbox(
-                      label = "Seleccione Parte(s):",
-                      choices = OP_LEY148Genero$Parte,
-                      selected = OP_LEY148Genero$Parte,
-                      id = "trib_OP_LEY148Genero_Parte"
-                    ),
-                    # botón para seleccionar el sexo de la parte
-                    createDropdownCheckbox(
-                      label = "Seleccione Sexo:",
-                      choices = OP_LEY148Genero$Sexo,
-                      selected = OP_LEY148Genero$Sexo,
-                      id = "trib_OP_LEY148Genero_Sexo"
-                    )
-                  )
-                ),
-                
-                div(
-                  style = "width: 100%; display: flex; flex-direction: column; align-items: center; padding-top: 0px;",
-                  div(
-                    style = "width: 100%; display: flex; justify-content: center; align-items: center;",
-                    div(
-                      style = "flex: 1; display: flex; justify-content: center; margin-right: 10px",
-                      # botón para seleccionar el año fiscal
-                      createDropdownCheckbox_añoFiscal(
-                        label = HTML("Seleccione <br> Año(s) Fiscal:"),
-                        choices = OP_LEY148Genero$AñoFiscal,
-                        selected = OP_LEY148Genero$AñoFiscal,
-                        id = "trib_OP_LEY148Genero_AñoFiscal"
-                      )
-                    ),
-                    div(
-                      style = "flex: 1; display: flex; justify-content: center; margin-left: 0px;", 
-                      showDataCheckbox("showTable_OP_LEY148Genero")
-                    )
-                  )
-                ),
-                
-                # Output UI para la tabla de datos
-                uiOutput("dataTableUI_OP_LEY148Genero")
-                
-              ),
+          lowercaseTitle("Órdenes de protección emitidas por parte y sexo"),
+          
+          div(
+            class = "dashboard-container",
             
-            # Sección principal con los gráficos
-            mainPanel(
-              style = "height: calc(100vh - 150px); padding-bottom: 10px;",
-              fluidRow(
-                column(12, 
-                       div(id = "scrollable-plot", 
-                           div(id = "plot-title", uiOutput("plot_title_OP_LEY148Genero")),
-                           plotlyOutput("barPlot_OP_LEY148Genero"),  height = "100%"))
+            # GRÁFICA
+            div(
+              class = "dashboard-card plot-card",
+              
+              div(
+                id = "plot-title",
+                uiOutput("plot_title_OP_LEY148Genero")
               ),
-              tags$div(style = "padding-bottom: 10px;"),
-              tags$div(
-                style = "padding-bottom: 10px;",
+              
+              # CONTENEDOR CON SCROLL VERTICAL INDEPENDIENTE
+              div(
+                id = "scrollable-plot",
+                style = paste(
+                  "height: calc(100vh - 350px);",
+                  "min-height: 350px;",
+                  "overflow-y: auto;",
+                  "overflow-x: hidden;",
+                  "width: 100%;"
+                ),
+                
+                plotlyOutput(
+                  "barPlot_OP_LEY148Genero",
+                  height = "auto",
+                  width = "100%"
+                )
+              )
+            ),
+            
+            # FILTROS
+            div(
+              class = "dashboard-card filters-card",
+              
+              div(
+                class = "filters-row",
+                
+                # FILTRO DE PARTE
                 div(
-                  class = "card",
-                  style = "padding: 15px;color: white; background-color: #3e3f3a; border-radius: 5px; margin-top: 0; width: 100%;",
+                  class = "filter-box",
+                  
+                  createPickerFilter(
+                    label = "Seleccione Parte(s):",
+                    choices = OP_LEY148Genero$Parte,
+                    selected = OP_LEY148Genero$Parte,
+                    id = "trib_OP_LEY148Genero_Parte"
+                  )
+                ),
+                
+                # FILTRO DE SEXO
+                div(
+                  class = "filter-box",
+                  
+                  createPickerFilter(
+                    label = "Seleccione Sexo:",
+                    choices = OP_LEY148Genero$Sexo,
+                    selected = OP_LEY148Genero$Sexo,
+                    id = "trib_OP_LEY148Genero_Sexo"
+                  )
+                ),
+                
+                # FILTRO DE AÑO FISCAL
+                div(
+                  class = "filter-box",
+                  
+                  createPickerFilter_añoFiscal(
+                    label = HTML("Seleccione <br> Año(s) Fiscal:"),
+                    choices = OP_LEY148Genero$AñoFiscal,
+                    selected = OP_LEY148Genero$AñoFiscal,
+                    id = "trib_OP_LEY148Genero_AñoFiscal"
+                  )
+                ),
+                
+                # MOSTRAR TABLA DE DATOS
+                div(
+                  class = "filter-switch",
+                  
+                  showDataToggle("showTable_OP_LEY148Genero")
+                )
+              )
+            ),
+            
+            # TABLA DE DATOS + INFORMACIÓN
+            div(
+              class = "bottom-row",
+              
+              # TABLA DE DATOS
+              uiOutput("dataTableUI_OP_LEY148Genero"),
+              
+              # COLUMNA DE INFORMACIÓN
+              div(
+                class = "info-column",
+                
+                # NOTA IMPORTANTE
+                div(
+                  class = "info-card",
+                  
                   h4(
-                    strong(actualizacion_tribunales6, style="margin: 0px;") 
+                    class = "info-card-title",
+                    actualizacion_tribunales6
                   ),
+                  
                   p(
                     "Los datos representados en esta gráfica corresponden a
-                    las órdenes de protección emitidas bajo la Ley 148, 
-                    por sexo, la parte y año fiscal. Los datos para cada año
-                    fiscal se identifican con el año en que finaliza el mismo,
-                    por ejemplo, para los datos del año fiscal 2020-2021, 
-                    los datos son presentados como año fiscal 2021.",
-                    
-                    style = "font-size: 16px;padding: 0px;" 
+            las órdenes de protección emitidas bajo la Ley 148,
+            por sexo, la parte y año fiscal. Los datos para cada año
+            fiscal se identifican con el año en que finaliza el mismo,
+            por ejemplo, para los datos del año fiscal 2020-2021,
+            los datos son presentados como año fiscal 2021."
                   )
                 )
               )
             )
-          ),
+          )
         ),
         
-        
         #### tab con datos de Movimiento de Casos Criminales de Violencia Doméstica (tribCasosCrim) ####
+        # tabPanel(
+        #   lowercaseTitle("Movimiento de casos criminales en Tribunal de Primera Instancia por Ley 54"), 
+        #   br(), br(),
+        #   sidebarLayout(
+        #     sidebarPanel(
+        #       style = "display: flex; flex-direction: column; align-items: center;",
+        #       
+        #       # # seleccionar valor de la variable
+        #       div(
+        #         style = "width: 100%; display: flex; justify-content: center; margin-bottom: 20px;", 
+        #         div(
+        #           style = "text-align: center; display: inline-block;",  
+        #           # botón para seleccionar el Delito
+        #           createDropdownCheckbox(
+        #             label = "Seleccione Delito(s):",
+        #             choices = tribCasosCrim$Delito,
+        #             selected = tribCasosCrim$Delito,
+        #             id = "trib_tribCasosCrim_Delito"
+        #           ),
+        #           # botón para seleccionar el estado del caso
+        #           createDropdownCheckbox(
+        #             label = "Seleccione Estado del Caso:",
+        #             choices = tribCasosCrim$Casos,
+        #             selected = 1,
+        #             id = "trib_tribCasosCrim_Casos"
+        #           )
+        #         )
+        #       ),
+        #       
+        #       div(
+        #         style = "width: 100%; display: flex; flex-direction: column; align-items: center; padding-top: 0px;",
+        #         div(
+        #           style = "width: 100%; display: flex; justify-content: center; align-items: center;",
+        #           div(
+        #             style = "flex: 1; display: flex; justify-content: center; margin-right: 10px",
+        #             # botón para seleccionar el año fiscal
+        #             createDropdownCheckbox_añoFiscal(
+        #               label = HTML("Seleccione <br> Año(s) Fiscal:"),
+        #               choices = tribCasosCrim$AñoFiscal,
+        #               selected = tribCasosCrim$AñoFiscal,
+        #               id = "trib_tribCasosCrim_AñoFiscal"
+        #             )
+        #           ),
+        #           div(
+        #             style = "flex: 1; display: flex; justify-content: center; margin-left: 0px;", 
+        #             showDataCheckbox("showTable_tribCasosCrim")
+        #           )
+        #         )
+        #       ),
+        #       
+        #       # Output UI para la tabla de datos
+        #       uiOutput("dataTableUI_tribCasosCrim")
+        #       
+        #     ),
+        #     
+        #     # Sección principal con los gráficos
+        #     mainPanel(
+        #       style = "height: calc(100vh - 150px); padding-bottom: 10px;",
+        #       fluidRow(
+        #         column(12, 
+        #                div(id = "scrollable-plot", 
+        #                    div(id = "plot-title", uiOutput("plot_title_tribCasosCrim")),
+        #                    plotlyOutput("barPlot_tribCasosCrim"),  height = "100%"))
+        #       ),
+        #       tags$div(style = "padding-bottom: 10px;"),
+        #       tags$div(
+        #         style = "padding-bottom: 10px;",
+        #         div(
+        #           class = "card",
+        #           style = "padding: 15px;color: white; background-color: #3e3f3a; border-radius: 5px; margin-top: 0; width: 100%;",
+        #           h4(
+        #             strong(actualizacion_tribunales7, style="margin: 0px;") 
+        #           ),
+        #           p(
+        #             "Los datos representados en esta gráfica corresponden al
+        #             movimiento de casos criminales de violencia doméstica en 
+        #             el tribunal de primera instancia según la ley Núm. 54 
+        #             por delito cometido y año fiscal. Los datos para cada año 
+        #             fiscal se identifican con el año en que finaliza el mismo,
+        #             por ejemplo, para los datos del año fiscal 2020-2021, 
+        #             los datos son presentados como año fiscal 2021. Los datos 
+        #             del 2026 son preliminares.",
+        #             
+        #             style = "font-size: 16px;padding: 0px;" 
+        #           )
+        #         )
+        #       )
+        #     )
+        #   ),
+        # ),
+        
         tabPanel(
-          lowercaseTitle("Movimiento de casos criminales en Tribunal de Primera Instancia por Ley 54"), 
-          br(), br(),
-          sidebarLayout(
-            sidebarPanel(
-              style = "display: flex; flex-direction: column; align-items: center;",
+          lowercaseTitle("Movimiento de casos criminales en Tribunal de Primera Instancia por Ley 54"),
+          
+          div(
+            class = "dashboard-container",
+            
+            # GRÁFICA
+            div(
+              class = "dashboard-card plot-card",
               
-              # # seleccionar valor de la variable
               div(
-                style = "width: 100%; display: flex; justify-content: center; margin-bottom: 20px;", 
+                id = "plot-title",
+                uiOutput("plot_title_tribCasosCrim")
+              ),
+              
+              # CONTENEDOR CON SCROLL VERTICAL INDEPENDIENTE
+              div(
+                id = "scrollable-plot",
+                style = paste(
+                  "height: calc(100vh - 350px);",
+                  "min-height: 350px;",
+                  "overflow-y: auto;",
+                  "overflow-x: hidden;",
+                  "width: 100%;"
+                ),
+                
+                plotlyOutput(
+                  "barPlot_tribCasosCrim",
+                  height = "auto",
+                  width = "100%"
+                )
+              )
+            ),
+            
+            # FILTROS
+            div(
+              class = "dashboard-card filters-card",
+              
+              div(
+                class = "filters-row",
+                
+                # FILTRO DE DELITO
                 div(
-                  style = "text-align: center; display: inline-block;",  
-                  # botón para seleccionar el Delito
-                  createDropdownCheckbox(
+                  class = "filter-box",
+                  
+                  createPickerFilter(
                     label = "Seleccione Delito(s):",
                     choices = tribCasosCrim$Delito,
                     selected = tribCasosCrim$Delito,
                     id = "trib_tribCasosCrim_Delito"
-                  ),
-                  # botón para seleccionar el estado del caso
-                  createDropdownCheckbox(
+                  )
+                ),
+                
+                # FILTRO DE ESTADO DEL CASO
+                div(
+                  class = "filter-box",
+                  
+                  createPickerFilter(
                     label = "Seleccione Estado del Caso:",
                     choices = tribCasosCrim$Casos,
-                    selected = 1,
+                    selected = tribCasosCrim$Casos[1],
                     id = "trib_tribCasosCrim_Casos"
                   )
-                )
-              ),
-              
-              div(
-                style = "width: 100%; display: flex; flex-direction: column; align-items: center; padding-top: 0px;",
+                ),
+                
+                # FILTRO DE AÑO FISCAL
                 div(
-                  style = "width: 100%; display: flex; justify-content: center; align-items: center;",
-                  div(
-                    style = "flex: 1; display: flex; justify-content: center; margin-right: 10px",
-                    # botón para seleccionar el año fiscal
-                    createDropdownCheckbox_añoFiscal(
-                      label = HTML("Seleccione <br> Año(s) Fiscal:"),
-                      choices = tribCasosCrim$AñoFiscal,
-                      selected = tribCasosCrim$AñoFiscal,
-                      id = "trib_tribCasosCrim_AñoFiscal"
-                    )
-                  ),
-                  div(
-                    style = "flex: 1; display: flex; justify-content: center; margin-left: 0px;", 
-                    showDataCheckbox("showTable_tribCasosCrim")
+                  class = "filter-box",
+                  
+                  createPickerFilter_añoFiscal(
+                    label = HTML("Seleccione <br> Año(s) Fiscal:"),
+                    choices = tribCasosCrim$AñoFiscal,
+                    selected = tribCasosCrim$AñoFiscal,
+                    id = "trib_tribCasosCrim_AñoFiscal"
                   )
+                ),
+                
+                # MOSTRAR TABLA DE DATOS
+                div(
+                  class = "filter-switch",
+                  
+                  showDataToggle("showTable_tribCasosCrim")
                 )
-              ),
-              
-              # Output UI para la tabla de datos
-              uiOutput("dataTableUI_tribCasosCrim")
-              
+              )
             ),
             
-            # Sección principal con los gráficos
-            mainPanel(
-              style = "height: calc(100vh - 150px); padding-bottom: 10px;",
-              fluidRow(
-                column(12, 
-                       div(id = "scrollable-plot", 
-                           div(id = "plot-title", uiOutput("plot_title_tribCasosCrim")),
-                           plotlyOutput("barPlot_tribCasosCrim"),  height = "100%"))
-              ),
-              tags$div(style = "padding-bottom: 10px;"),
-              tags$div(
-                style = "padding-bottom: 10px;",
+            # TABLA DE DATOS + INFORMACIÓN
+            div(
+              class = "bottom-row",
+              
+              # TABLA DE DATOS
+              uiOutput("dataTableUI_tribCasosCrim"),
+              
+              # COLUMNA DE INFORMACIÓN
+              div(
+                class = "info-column",
+                
+                # NOTA IMPORTANTE
                 div(
-                  class = "card",
-                  style = "padding: 15px;color: white; background-color: #3e3f3a; border-radius: 5px; margin-top: 0; width: 100%;",
+                  class = "info-card",
+                  
                   h4(
-                    strong(actualizacion_tribunales7, style="margin: 0px;") 
+                    class = "info-card-title",
+                    actualizacion_tribunales7
                   ),
+                  
                   p(
                     "Los datos representados en esta gráfica corresponden al
-                    movimiento de casos criminales de violencia doméstica en 
-                    el tribunal de primera instancia según la ley Núm. 54 
-                    por delito cometido y año fiscal. Los datos para cada año 
-                    fiscal se identifican con el año en que finaliza el mismo,
-                    por ejemplo, para los datos del año fiscal 2020-2021, 
-                    los datos son presentados como año fiscal 2021. Los datos 
-                    del 2026 son preliminares.",
-                    
-                    style = "font-size: 16px;padding: 0px;" 
+            movimiento de casos criminales de violencia doméstica en 
+            el Tribunal de Primera Instancia según la Ley Núm. 54, 
+            por delito cometido y año fiscal. Los datos para cada año 
+            fiscal se identifican con el año en que finaliza el mismo,
+            por ejemplo, para los datos del año fiscal 2020-2021, 
+            los datos son presentados como año fiscal 2021. Los datos 
+            del 2026 son preliminares."
                   )
                 )
               )
             )
-          ),
+          )
         ),
         
         # tabPanel(

@@ -1333,7 +1333,7 @@ cleanSheet_OP_Ley148_ex_parteEmitidas <- function(file,
 #### cleanSheet_OP_LEY148Archivadas ####
 cleanSheet_OP_LEY148Archivadas <- function(file, 
                                            sheets = c("2020-2021", "2021-2022", "2022-2023",
-                                                      "2023-2024", "2024-2025"),
+                                                      "2023-2024", "2024-2025", "2025-2026"),
                                            new_names = c("Total", "Solicitud Peticionaria",
                                                          "Otra Razón")) {
   
@@ -1371,6 +1371,7 @@ cleanSheet_OP_LEY148Archivadas <- function(file,
         AñoFiscal == "2022-2023" ~ "2023",
         AñoFiscal == "2023-2024" ~ "2024",
         AñoFiscal == "2024-2025" ~ "2025",
+        AñoFiscal == "2025-2026" ~ "2026",
         TRUE ~ as.character(AñoFiscal)
       ))
     ) %>%
@@ -1384,7 +1385,7 @@ cleanSheet_OP_LEY148Archivadas <- function(file,
 #### cleanSheet_OP_LEY148Denegadas ####
 cleanSheet_OP_LEY148Denegadas <- function(file, 
                                           sheets = c("2020-2021", "2021-2022", "2022-2023", 
-                                                     "2023-2024", "2024-2025"),
+                                                     "2023-2024", "2024-2025", "2025-2026"),
                                           new_names = c("No Aplican Disposiciones Ley148", 
                                                         "No ha lugar archivo de petición",
                                                         "No Prueban Elementos",
@@ -1419,6 +1420,7 @@ cleanSheet_OP_LEY148Denegadas <- function(file,
         AñoFiscal == "2022-2023" ~ "2023",
         AñoFiscal == "2023-2024" ~ "2024",
         AñoFiscal == "2024-2025" ~ "2025",
+        AñoFiscal == "2025-2026" ~ "2026",
         TRUE ~ as.character(AñoFiscal)
       )),
       ÓrdenesDenegadas = replace_na(ÓrdenesDenegadas, 0)
@@ -1432,7 +1434,7 @@ cleanSheet_OP_LEY148Denegadas <- function(file,
 #### cleanSheet_OP_LEY148FinalEmitidas ####
 cleanSheet_OP_LEY148FinalEmitidas <- function(file, 
                                               sheets = c("2020-2021", "2021-2022", "2022-2023",
-                                                         "2023-2024", "2024-2025"),
+                                                         "2023-2024", "2024-2025", "2025-2026"),
                                               new_names = c("Total", "Agresión Sexual", "Acoso Sexual",
                                                             "Actos Lascivos", "Incesto")) {
   
@@ -1465,6 +1467,7 @@ cleanSheet_OP_LEY148FinalEmitidas <- function(file,
         AñoFiscal == "2022-2023" ~ "2023",
         AñoFiscal == "2023-2024" ~ "2024",
         AñoFiscal == "2024-2025" ~ "2025",
+        AñoFiscal == "2025-2026" ~ "2026",
         TRUE ~ as.character(AñoFiscal)
       )),
       ÓrdenesEmitidas = replace_na(ÓrdenesEmitidas, 0)

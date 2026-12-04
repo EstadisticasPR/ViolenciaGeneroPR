@@ -631,7 +631,7 @@ mapa_cavv <- st_read(paste0(maps_fol, "/regiones_vivienda.shp")) %>%
 ##### Actualizaciones de los Datos #####
 ##################################################################################
 # Fecha actualizacion de los datos de SNMV tab1
-actualizacion_snmv1 <- "Última actualización: 24 de septiembre de 2026"
+actualizacion_snmv1 <- "Última actualización: 31 de octubre de 2026"
 
 # Fecha actualizacion de los datos de SNMV tab2
 actualizacion_snmv2 <- "Última actualización: 24 de septiembre de 2026"
@@ -697,22 +697,28 @@ actualizacion_opm5 <- "Última actualización: 30 de septiembre de 2026"
 actualizacion_opm6 <- "Última actualización: 30 de septiembre de 2026"
 
 # Fecha actualizacion correccion y rehabilitacion tab1
-actualizacion_dcr1 <- "Última actualización: 30 de junio de 2026"
+actualizacion_dcr1 <- "Última actualización: 30 de junio de 2026" #apagado
 
 # Fecha actualizacion correccion y rehabilitacion tab2
-actualizacion_dcr2 <- "Última actualización: 31 de agosto de 2026"
+actualizacion_dcr2 <- "Última actualización: 31 de agosto de 2026" #apagado
 
 # Fecha actualizacion correccion y rehabilitacion tab3
 actualizacion_dcr3 <- "Última actualización: 30 de junio de 2026"
 
 # Fecha actualizacion correccion y rehabilitacion tab4
-actualizacion_dcr4<- "Última actualización: 30 de junio de 2025"
+actualizacion_dcr4<- "Última actualización: 30 de junio de 2026"
 
 # Fecha actualizacion correccion y rehabilitacion tab5
-actualizacion_dcr5 <- "Última actualización: 30 de junio de 2025"
+actualizacion_dcr5 <- "Última actualización: 30 de junio de 2026"
 
 # Fecha actualizacion correccion y rehabilitacion tab6
 actualizacion_dcr6<- "Última actualización: 30 de junio de 2025"
+
+# Fecha actualizacion correccion y rehabilitacion tab7
+actualizacion_dcr7<- "Última actualización: 30 de junio de 2025"
+
+# Fecha actualizacion correccion y rehabilitacion tab8
+actualizacion_dcr8<- "Última actualización: 30 de junio de 2025"
 
 # Fecha actualizacion Tribunales tab1
 actualizacion_tribunales1 <- "Última actualización: 30 de junio de 2026"
@@ -721,13 +727,13 @@ actualizacion_tribunales1 <- "Última actualización: 30 de junio de 2026"
 actualizacion_tribunales2 <- "Última actualización: 30 de junio de 2026"
 
 # Fecha actualizacion Tribunales tab3
-actualizacion_tribunales3 <- "Última actualización: 30 de junio de 2026"
+actualizacion_tribunales3 <- "Última actualización: 30 de septiembre de 2026"
 
 # Fecha actualizacion Tribunales tab4
-actualizacion_tribunales4 <- "Última actualización: 30 de junio de 2026"
+actualizacion_tribunales4 <- "Última actualización: 30 de septiembre de 2026"
 
 # Fecha actualizacion Tribunales tab5
-actualizacion_tribunales5 <- "Última actualización: 30 de junio de 2026"
+actualizacion_tribunales5 <- "Última actualización: 30 de septiembre de 2026"
 
 # Fecha actualizacion Tribunales tab6
 actualizacion_tribunales6 <- "Última actualización: 15 de octubre de 2024"
@@ -736,16 +742,16 @@ actualizacion_tribunales6 <- "Última actualización: 15 de octubre de 2024"
 actualizacion_tribunales7 <- "Última actualización: 30 de junio de 2026"
 
 # Fecha actualizacion datos cavv tab1
-actualizacion_cavv1 <- "Última actualización: 30 de septiembre de 2026"
+actualizacion_cavv1 <- "Última actualización: 31 de octubre de 2026"
 
 # Fecha actualizacion datos cavv tab2
-actualizacion_cavv2 <- "Última actualización: 30 de septiembre de 2026"
+actualizacion_cavv2 <- "Última actualización: 31 de octubre de 2026"
 
 # Fecha actualizacion datos cavv tab3
-actualizacion_cavv3 <- "Última actualización: 30 de septiembre de 2026"
+actualizacion_cavv3 <- "Última actualización: 31 de octubre de 2026"
 
 # Fecha actualizacion datos cavv tab4
-actualizacion_cavv4 <- "Última actualización: 30 de septiembre de 2026"
+actualizacion_cavv4 <- "Última actualización: 31 de octubre de 2026"
 
 ##################################################################################
 ##### Credenciales para el web hosting #####
