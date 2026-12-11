@@ -105,11 +105,7 @@ ui <-
       tags$ul(
         
         ### Foto con enlace a la página de IEPR ###
-        embedImage("logo_IEPR", "iepr_logo.png", "https://www.estadisticas.pr.gov/", "estadisticas.pr.gov"),
-        
-        ### Foto con enlace a la página de PARE ###
-        # embedImage("logo_PARE", "logo_PARE.png", "https://parelaviolencia.pr.gov/", "PARE.gov"),
-        # style = 'padding-top: 4px;',
+        embedImage("logo_IEPR", "imagenes/iepr_logo.png", "https://www.estadisticas.pr.gov/", "estadisticas.pr.gov"),
         
         ### Título de la App ###
         tags$li(
@@ -1219,7 +1215,7 @@ ui <-
               br(),
               embedImage(
                 "Fiscalias_PR", 
-                "Fiscalias_PR.png", 
+                "imagenes/Fiscalias_PR.png", 
                 "https://www.justicia.pr.gov/secretarias-y-oficinas/oficina-del-jefe-de-los-fiscales/listado-de-fiscalias/",
                 "https://www.justicia.pr.gov/", 
                 size = "250",
@@ -1687,13 +1683,6 @@ ui <-
             column(12, DTOutput("dataTable_Def_avp"))
           ),
           
-          # tags$ul(style = "list-style-type: none; text-align: center;",
-          #         sectionTitle("Regiones de Vivienda Pública", "24px")),
-          # embedImage("RegionesVivienda", "RegionesVivienda.png", 
-          #            "https://www.avp.pr.gov/regiones-directorio.aspx",
-          #            "https://www.avp.pr.gov/regiones-directorio.aspx", size = "250"
-          # )
-          
           tags$div(
             style = "display: flex; justify-content: center; align-items: center; text-align: center;",
             tags$ul(
@@ -1701,7 +1690,7 @@ ui <-
               sectionTitle("Regiones de Administración de Vivienda Pública", "24px"),
               br(),
               embedImage(
-                "RegionesVivienda", "RegionesVivienda.png", 
+                "RegionesVivienda", "imagenes/RegionesVivienda.png", 
                 "https://www.avp.pr.gov/regiones-directorio.aspx",
                 "https://www.avp.pr.gov/regiones-directorio.aspx", size = "250",
                 padding_bottom = "20px"
@@ -2180,7 +2169,7 @@ ui <-
           )
         ),
         
-        #### tab para el barplot de datos de víctimas de delitos sexuales (npprDS_totales_victima, npprDS_victima) ####
+        #### tab para el barplot de datos de víctimas de delitos sexuales (pprDS_totales_victima, pprDS_victima) ####
         tabPanel(
           lowercaseTitle("Víctimas de Delitos Sexuales"),
           
@@ -2193,11 +2182,11 @@ ui <-
               
               div(
                 id = "plot-title",
-                uiOutput("plot_title_npprDS_totales_victimas")
+                uiOutput("plot_title_pprDS_totales_victimas")
               ),
               
               plotlyOutput(
-                "barPlot_npprDS_totales_victimas",
+                "barPlot_pprDS_totales_victimas",
                 height = "450px",
                 width = "100%"
               )
@@ -2209,11 +2198,11 @@ ui <-
               
               div(
                 id = "plot-title",
-                uiOutput("plot_title_npprDS_victima")
+                uiOutput("plot_title_pprDS_victima")
               ),
               
               plotlyOutput(
-                "barPlot_npprDS_victima",
+                "barPlot_pprDS_victima",
                 height = "500px",
                 width = "100%"
               )
@@ -2232,9 +2221,9 @@ ui <-
                   
                   createPickerFilter(
                     label = HTML("Seleccione<br>Grupo(s) de Edad:"),
-                    choices = npprDS_victima$Edad,
-                    selected = npprDS_victima$Edad,
-                    id = "npprDS_victimas_edad"
+                    choices = pprDS_victima$Edad,
+                    selected = pprDS_victima$Edad,
+                    id = "pprDS_victimas_edad"
                   )
                 ),
                 
@@ -2244,9 +2233,9 @@ ui <-
                   
                   createPickerFilter(
                     label = HTML("Seleccione<br>Sexo de las Víctimas:"),
-                    choices = npprDS_victima$Sexo,
-                    selected = npprDS_victima$Sexo,
-                    id = "npprDS_victimas_sexo"
+                    choices = pprDS_victima$Sexo,
+                    selected = pprDS_victima$Sexo,
+                    id = "pprDS_victimas_sexo"
                   )
                 ),
                 
@@ -2256,9 +2245,9 @@ ui <-
                   
                   createPickerFilter(
                     label = "Seleccione año(s):",
-                    choices = npprDS_victima$Año,
-                    selected = npprDS_victima$Año,
-                    id = "npprDS_victimas_año"
+                    choices = pprDS_victima$Año,
+                    selected = pprDS_victima$Año,
+                    id = "pprDS_victimas_año"
                   )
                 ),
                 
@@ -2266,7 +2255,7 @@ ui <-
                 div(
                   class = "filter-switch",
                   
-                  showDataToggle("showTable_npprDS_victimas")
+                  showDataToggle("showTable_pprDS_victimas")
                 )
               )
             ),
@@ -2276,7 +2265,7 @@ ui <-
               class = "bottom-row",
               
               # TABLA DE DATOS
-              uiOutput("dataTableUI_npprDS_victimas"),
+              uiOutput("dataTableUI_pprDS_victimas"),
               
               # INFORMACIÓN
               div(
@@ -2325,7 +2314,7 @@ ui <-
           )
         ),
         
-        #### tab para el barplot de datos de víctimas y ofensores de delitos sexuales (npprDS_totales_ofensores y npprDS_ofensores) ####
+        #### tab para el barplot de datos de víctimas y ofensores de delitos sexuales (pprDS_totales_ofensores y pprDS_ofensores) ####
         tabPanel(
           lowercaseTitle("Ofensores de Delitos Sexuales"),
           
@@ -2338,11 +2327,11 @@ ui <-
               
               div(
                 id = "plot-title",
-                uiOutput("plot_title_npprDS_totales_ofensores")
+                uiOutput("plot_title_pprDS_totales_ofensores")
               ),
               
               plotlyOutput(
-                "barPlot_npprDS_totales_ofensores",
+                "barPlot_pprDS_totales_ofensores",
                 height = "450px",
                 width = "100%"
               )
@@ -2354,11 +2343,11 @@ ui <-
               
               div(
                 id = "plot-title",
-                uiOutput("plot_title_npprDS_ofensores")
+                uiOutput("plot_title_pprDS_ofensores")
               ),
               
               plotlyOutput(
-                "barPlot_npprDS_ofensores",
+                "barPlot_pprDS_ofensores",
                 height = "500px",
                 width = "100%"
               )
@@ -2377,9 +2366,9 @@ ui <-
                   
                   createPickerFilter(
                     label = HTML("Seleccione<br>Grupo(s) de Edad:"),
-                    choices = npprDS_ofensores$Edad,
-                    selected = npprDS_ofensores$Edad,
-                    id = "npprDS_ofensores_edad"
+                    choices = pprDS_ofensores$Edad,
+                    selected = pprDS_ofensores$Edad,
+                    id = "pprDS_ofensores_edad"
                   )
                 ),
                 
@@ -2389,9 +2378,9 @@ ui <-
                   
                   createPickerFilter(
                     label = HTML("Seleccione<br>Sexo de los Ofensores:"),
-                    choices = npprDS_ofensores$Sexo,
-                    selected = npprDS_ofensores$Sexo,
-                    id = "npprDS_ofensores_sexo"
+                    choices = pprDS_ofensores$Sexo,
+                    selected = pprDS_ofensores$Sexo,
+                    id = "pprDS_ofensores_sexo"
                   )
                 ),
                 
@@ -2401,9 +2390,9 @@ ui <-
                   
                   createPickerFilter(
                     label = "Seleccione año(s):",
-                    choices = npprDS_ofensores$Año,
-                    selected = npprDS_ofensores$Año,
-                    id = "npprDS_ofensores_año"
+                    choices = pprDS_ofensores$Año,
+                    selected = pprDS_ofensores$Año,
+                    id = "pprDS_ofensores_año"
                   )
                 ),
                 
@@ -2411,7 +2400,7 @@ ui <-
                 div(
                   class = "filter-switch",
                   
-                  showDataToggle("showTable_npprDS_ofensores")
+                  showDataToggle("showTable_pprDS_ofensores")
                 )
               )
             ),
@@ -2421,7 +2410,7 @@ ui <-
               class = "bottom-row",
               
               # TABLA DE DATOS
-              uiOutput("dataTableUI_npprDS_ofensores"),
+              uiOutput("dataTableUI_pprDS_ofensores"),
               
               # INFORMACIÓN
               div(
@@ -2471,7 +2460,7 @@ ui <-
         ),
         
         
-        #### tab para el barplot de datos de casos de delitos sexuales por tipo de delito y sexo (npprDS_victimas_agrupados y npprDS_ofensores_agrupados) ####
+        #### tab para el barplot de datos de casos de delitos sexuales por tipo de delito y sexo (pprDS_victimas_agrupados y pprDS_ofensores_agrupados) ####
         tabPanel(
           lowercaseTitle("Delitos Sexuales por edad y sexo"),
 
@@ -2484,11 +2473,11 @@ ui <-
 
               div(
                 id = "plot-title",
-                uiOutput("plot_title_npprDS_victimas_agrupados")
+                uiOutput("plot_title_pprDS_victimas_agrupados")
               ),
 
               plotlyOutput(
-                "barPlot_npprDS_victimas_agrupados",
+                "barPlot_pprDS_victimas_agrupados",
                 height = "500px",
                 width = "100%"
               )
@@ -2500,11 +2489,11 @@ ui <-
 
               div(
                 id = "plot-title",
-                uiOutput("plot_title_npprDS_ofensores_agrupados")
+                uiOutput("plot_title_pprDS_ofensores_agrupados")
               ),
 
               plotlyOutput(
-                "barPlot_npprDS_ofensores_agrupados",
+                "barPlot_pprDS_ofensores_agrupados",
                 height = "500px",
                 width = "100%"
               )
@@ -2523,9 +2512,9 @@ ui <-
 
                   createPickerFilter(
                     label = HTML("Seleccione<br>Grupo(s) de Edad:"),
-                    choices = npprDS_victimas_agrupados$Edad,
-                    selected = npprDS_victimas_agrupados$Edad,
-                    id = "npprDS_victimas_agrupados_edad"
+                    choices = pprDS_victimas_agrupados$Edad,
+                    selected = pprDS_victimas_agrupados$Edad,
+                    id = "pprDS_victimas_agrupados_edad"
                   )
                 ),
 
@@ -2535,9 +2524,9 @@ ui <-
 
                   createPickerFilter(
                     label = HTML("Seleccione<br>Sexo de las Víctimas:"),
-                    choices = npprDS_victimas_agrupados$Sexo,
-                    selected = npprDS_victimas_agrupados$Sexo,
-                    id = "npprDS_victimas_agrupados_sexo"
+                    choices = pprDS_victimas_agrupados$Sexo,
+                    selected = pprDS_victimas_agrupados$Sexo,
+                    id = "pprDS_victimas_agrupados_sexo"
                   )
                 ),
 
@@ -2547,9 +2536,9 @@ ui <-
 
                   createPickerFilter(
                     label = "Seleccione año(s):",
-                    choices = npprDS_victimas_agrupados$Año,
-                    selected = npprDS_victimas_agrupados$Año,
-                    id = "npprDS_victimas_agrupados_año"
+                    choices = pprDS_victimas_agrupados$Año,
+                    selected = pprDS_victimas_agrupados$Año,
+                    id = "pprDS_victimas_agrupados_año"
                   )
                 ),
 
@@ -2557,7 +2546,7 @@ ui <-
                 div(
                   class = "filter-switch",
 
-                  showDataToggle("showTable_npprDS_victimas_agrupados")
+                  showDataToggle("showTable_pprDS_victimas_agrupados")
                 )
               )
             ),
@@ -2567,7 +2556,7 @@ ui <-
               class = "bottom-row",
 
               # TABLA DE DATOS
-              uiOutput("dataTableUI_npprDS_victimas_agrupados"),
+              uiOutput("dataTableUI_pprDS_victimas_agrupados"),
 
               # INFORMACIÓN
               div(
@@ -2616,7 +2605,7 @@ ui <-
           )
         ),
         
-        #### tab para el barplot de datos de casos de delitos sexuales por region (npprDS_region) ####
+        #### tab para el barplot de datos de casos de delitos sexuales por region (pprDS_region) ####
         tabPanel(
           lowercaseTitle("Mapas de casos de delitos sexuales"),
           
@@ -2629,7 +2618,7 @@ ui <-
               
               div(
                 class = "plot-title",
-                uiOutput("plot_title_npprDS_region")
+                uiOutput("plot_title_pprDS_region")
               ),
               
               # MAPA 1: VÍCTIMAS MUJERES
@@ -2642,7 +2631,7 @@ ui <-
                 ),
                 
                 leafletOutput(
-                  "map_npprDS_victimas_mujeres",
+                  "map_pprDS_victimas_mujeres",
                   height = "300px",
                   width = "100%"
                 )
@@ -2658,7 +2647,7 @@ ui <-
                 ),
                 
                 leafletOutput(
-                  "map_npprDS_victimas_hombres",
+                  "map_pprDS_victimas_hombres",
                   height = "300px",
                   width = "100%"
                 )
@@ -2674,7 +2663,7 @@ ui <-
                 ),
                 
                 leafletOutput(
-                  "map_npprDS_ofensores_mujeres",
+                  "map_pprDS_ofensores_mujeres",
                   height = "300px",
                   width = "100%"
                 )
@@ -2690,7 +2679,7 @@ ui <-
                 ),
                 
                 leafletOutput(
-                  "map_npprDS_ofensores_hombres",
+                  "map_pprDS_ofensores_hombres",
                   height = "300px",
                   width = "100%"
                 )
@@ -2709,9 +2698,9 @@ ui <-
                   class = "filter-box",
                   
                   selectInput(
-                    "select_mapa_npprDS_region_año",
+                    "select_mapa_pprDS_region_año",
                     "Seleccione Año:",
-                    choices = levels(mapa_npprDS_region$Año),
+                    choices = levels(mapa_pprDS_region$Año),
                     selected = 1
                   )
                 )
@@ -2736,8 +2725,8 @@ ui <-
                   
                   p(
                     "Los datos representados en estos mapas corresponden al
-            total de casos de delitos sexuales por región del
-            Negociado de la Policía desde el año natural 2019 al 2026.
+            total de casos de delitos sexuales por región la Policia de 
+            Puerto Rico desde el año natural 2019 al 2026.
             Los datos de 2026 son preliminares."
                   )
                 ),
@@ -2769,7 +2758,7 @@ ui <-
         
         
         
-        #### tab para el barplot de datos de casos de delitos sexuales por relacion Ofensor/Victima (npprDS_relacion) ####
+        #### tab para el barplot de datos de casos de delitos sexuales por relacion Ofensor/Victima (pprDS_relacion) ####
         tabPanel(
           lowercaseTitle("Delitos Sexuales por relación Ofensor/Víctima"),
           
@@ -2782,12 +2771,12 @@ ui <-
               
               div(
                 id = "plot-title",
-                uiOutput("plot_title_npprDS_relacion")
+                uiOutput("plot_title_pprDS_relacion")
               ),
               
               div(
                 plotlyOutput(
-                  "barPlot_npprDS_relacion",
+                  "barPlot_pprDS_relacion",
                   height = "500px",
                   width = "100%"
                 )
@@ -2807,9 +2796,9 @@ ui <-
                   
                   createPickerFilter_region(
                     label = HTML("Seleccione<br>Región:"),
-                    choices = npprDS_relacion$Región,
+                    choices = pprDS_relacion$Región,
                     selected = NULL,
-                    id = "npprDS_relacion_region"
+                    id = "pprDS_relacion_region"
                   )
                 ),
                 
@@ -2819,9 +2808,9 @@ ui <-
                   
                   createPickerFilter(
                     label = HTML("Seleccione<br>Tipo de Relación:"),
-                    choices = npprDS_relacion$Relación,
-                    selected = npprDS_relacion$Relación,
-                    id = "npprDS_relacion_relacion"
+                    choices = pprDS_relacion$Relación,
+                    selected = pprDS_relacion$Relación,
+                    id = "pprDS_relacion_relacion"
                   )
                 ),
                 
@@ -2831,9 +2820,9 @@ ui <-
                   
                   createPickerFilter(
                     label = "Seleccione año(s):",
-                    choices = npprDS_relacion$Año,
-                    selected = npprDS_relacion$Año,
-                    id = "npprDS_relacion_año"
+                    choices = pprDS_relacion$Año,
+                    selected = pprDS_relacion$Año,
+                    id = "pprDS_relacion_año"
                   )
                 ),
                 
@@ -2841,7 +2830,7 @@ ui <-
                 div(
                   class = "filter-switch",
                   
-                  showDataToggle("showTable_npprDS_relacion")
+                  showDataToggle("showTable_pprDS_relacion")
                 )
               )
             ),
@@ -2898,7 +2887,7 @@ ui <-
           )
         ),
         
-        #### tab para el barplot de datos de casos de delitos sexuales por tipo de delito y sexo (npprDS_tiposdelitos) ####
+        #### tab para el barplot de datos de casos de delitos sexuales por tipo de delito y sexo (pprDS_tiposdelitos) ####
         tabPanel(
           lowercaseTitle("Delitos Sexuales por tipo de delito y sexo"),
           
@@ -2911,12 +2900,12 @@ ui <-
               
               div(
                 id = "plot-title",
-                uiOutput("plot_title_npprDS_tiposdelitos")
+                uiOutput("plot_title_pprDS_tiposdelitos")
               ),
               
               div(
                 plotlyOutput(
-                  "barPlot_npprDS_tiposdelitos",
+                  "barPlot_pprDS_tiposdelitos",
                   height = "500px",
                   width = "100%"
                 )
@@ -2936,9 +2925,9 @@ ui <-
                   
                   createPickerFilter(
                     label = HTML("Seleccione<br>Delito:"),
-                    choices = npprDS_tiposdelitos$Delitos,
+                    choices = pprDS_tiposdelitos$Delitos,
                     selected = delitos_iniciales,
-                    id = "npprDS_tiposdelitos_delito"
+                    id = "pprDS_tiposdelitos_delito"
                   )
                 ),
                 
@@ -2948,9 +2937,9 @@ ui <-
                   
                   createPickerFilter(
                     label = HTML("Seleccione<br>Sexo de las Víctimas:"),
-                    choices = npprDS_tiposdelitos$Sexo,
-                    selected = npprDS_tiposdelitos$Sexo,
-                    id = "npprDS_tiposdelitos_sexo"
+                    choices = pprDS_tiposdelitos$Sexo,
+                    selected = pprDS_tiposdelitos$Sexo,
+                    id = "pprDS_tiposdelitos_sexo"
                   )
                 ),
                 
@@ -2960,9 +2949,9 @@ ui <-
                   
                   createPickerFilter(
                     label = "Seleccione año(s):",
-                    choices = npprDS_tiposdelitos$Año,
-                    selected = npprDS_tiposdelitos$Año,
-                    id = "npprDS_tiposdelitos_año"
+                    choices = pprDS_tiposdelitos$Año,
+                    selected = pprDS_tiposdelitos$Año,
+                    id = "pprDS_tiposdelitos_año"
                   )
                 ),
                 
@@ -2970,7 +2959,7 @@ ui <-
                 div(
                   class = "filter-switch",
                   
-                  showDataToggle("showTable_npprDS_tiposdelitos")
+                  showDataToggle("showTable_pprDS_tiposdelitos")
                 )
               )
             ),
@@ -2980,7 +2969,7 @@ ui <-
               class = "bottom-row",
               
               # TABLA DE DATOS
-              uiOutput("dataTableUI_npprDS_tiposdelitos"),
+              uiOutput("dataTableUI_pprDS_tiposdelitos"),
               
               # INFORMACIÓN
               div(
@@ -3030,7 +3019,7 @@ ui <-
         ),
         
         
-        #### tab de Publicaciones del Negociado de la Policia ####
+        #### tab de Publicaciones de la Policia de Puerto Rico ####
         # tabPanel(
         #   lowercaseTitle("Publicaciones"),
         #   br(), br(),
@@ -3064,7 +3053,7 @@ ui <-
           lowercaseTitle("Definiciones y Metadatos"),
           br(),
           tags$ul(style = "list-style-type: none; text-align: center;",
-                  sectionTitle("Negociado de la Policía", "24px")),
+                  sectionTitle("Policía de Puerto Rico", "24px")),
           fluidRow(
             column(12, DTOutput("dataTable_Def_poli"))
           ),
@@ -3077,7 +3066,7 @@ ui <-
               sectionTitle("Regiones Policíacas", "24px"),
               br(),
               embedImage(
-                "RegionesPoliciácas", "RegionesPoliciacas.png", 
+                "RegionesPoliciácas", "imagenes/RegionesPoliciacas.png", 
                 "https://www.policia.pr.gov/",
                 "https://www.policia.pr.gov/", size = "250",
                 padding_bottom = "20px"
@@ -5567,7 +5556,7 @@ ui <-
   
   
   
-    #### Tab del Centro de Ayuda a Víctimas de Violación ####
+    #### Tab del Instituto de Ciencias Forenses ####
        #### tab con datos de Tendencia Anual de SAFE Kits por Estado de Querella ####
   tabPanel(
     lowercaseTitle("Instituto de Ciencias Forenses"),
@@ -5612,7 +5601,7 @@ ui <-
                   label = HTML("Seleccione<br>Estado de Querella:"),
                   choices = safekitsDF$Kits,
                   selected = safekitsDF$Kits,
-                  id = "cavv_safekitsDF_Kits"
+                  id = "icf_safekitsDF_Kits"
                 )
               ),
               
@@ -5624,7 +5613,7 @@ ui <-
                   label = "Seleccione Año(s):",
                   choices = safekitsDF$Año,
                   selected = safekitsDF$Año,
-                  id = "cavv_safekitsDF_Año"
+                  id = "icf_safekitsDF_Año"
                 )
               ),
               
@@ -5654,7 +5643,7 @@ ui <-
                 
                 h4(
                   class = "info-card-title",
-                  actualizacion_cavv1
+                  actualizacion_icf1
                 ),
                 
                 p(
@@ -5732,7 +5721,7 @@ ui <-
                   label = HTML("Seleccione<br>Categoría:"),
                   choices = safekitsDF_edades$Categoria,
                   selected = safekitsDF_edades$Categoria,
-                  id = "cavv_safekitsDF_edades_Categoria"
+                  id = "icf_safekitsDF_edades_Categoria"
                 )
               ),
               
@@ -5744,7 +5733,7 @@ ui <-
                   label = "Seleccione Año(s):",
                   choices = safekitsDF_edades$Año,
                   selected = safekitsDF_edades$Año,
-                  id = "cavv_safekitsDF_edades_Año"
+                  id = "icf_safekitsDF_edades_Año"
                 )
               ),
               
@@ -5774,7 +5763,7 @@ ui <-
                 
                 h4(
                   class = "info-card-title",
-                  actualizacion_cavv2
+                  actualizacion_icf2
                 ),
                 
                 p(
@@ -5851,7 +5840,7 @@ ui <-
                   label = HTML("Seleccione<br>Laboratorio(s):"),
                   choices = safekitsDF_analizados$Laboratorio,
                   selected = safekitsDF_analizados$Laboratorio,
-                  id = "cavv_safekitsDF_analizados_Laboratorio"
+                  id = "icf_safekitsDF_analizados_Laboratorio"
                 )
               ),
               
@@ -5863,7 +5852,7 @@ ui <-
                   label = "Seleccione Año(s):",
                   choices = safekitsDF_analizados$Año,
                   selected = safekitsDF_analizados$Año,
-                  id = "cavv_safekitsDF_analizados_Año"
+                  id = "icf_safekitsDF_analizados_Año"
                 )
               ),
               
@@ -5893,7 +5882,7 @@ ui <-
                 
                 h4(
                   class = "info-card-title",
-                  actualizacion_cavv3
+                  actualizacion_icf3
                 ),
                 
                 p(
@@ -5928,7 +5917,7 @@ ui <-
         )
       ),
       
-      #### tab con datos del mapa SAFE Kits recibidos por region (mapa_cavv) ####
+      #### tab con datos del mapa SAFE Kits recibidos por region (mapa_icf) ####
       
       tabPanel(
         lowercaseTitle("Mapas de SAKs Kits recibidos por región policiaca"),
@@ -5942,14 +5931,14 @@ ui <-
             
             div(
               class = "plot-title",
-              uiOutput("plot_title_mapaCAVV")
+              uiOutput("plot_title_mapaICF")
             ),
             
             div(
               class = "map-section",
               
               leafletOutput(
-                "map_mapaCAVV",
+                "map_mapaICF",
                 height = "450px",
                 width = "100%"
               )
@@ -5968,9 +5957,9 @@ ui <-
                 class = "filter-box",
                 
                 selectInput(
-                  "select_mapaCAVV_año",
+                  "select_mapaICF_año",
                   "Seleccione Año:",
-                  choices = levels(mapa_cavv$Año),
+                  choices = levels(mapa_icf$Año),
                   selected = 1
                 )
               ),
@@ -5979,7 +5968,7 @@ ui <-
               div(
                 class = "filter-switch",
                 
-                showDataToggle("showTable_mapaCAVV")
+                showDataToggle("showTable_mapaICF")
               )
             )
           ),
@@ -5989,7 +5978,7 @@ ui <-
             class = "bottom-row",
             
             # TABLA DE DATOS
-            uiOutput("dataTableUI_mapaCAVV"),
+            uiOutput("dataTableUI_mapaICF"),
             
             # INFORMACIÓN
             div(
@@ -6001,7 +5990,7 @@ ui <-
                 
                 h4(
                   class = "info-card-title",
-                  actualizacion_cavv4
+                  actualizacion_icf4
                 ),
                 
                 p(
@@ -6036,7 +6025,7 @@ ui <-
         )
       ),
       
-      #### tab de Publicaciones del CAVV ####
+      #### tab de Publicaciones del ICF ####
       # tabPanel(
       #   lowercaseTitle("Publicaciones"),
       #   br(), br(),
@@ -6072,9 +6061,9 @@ ui <-
         lowercaseTitle("Definiciones y Metadatos"),
         br(),
         tags$ul(style = "list-style-type: none; text-align: center;",
-                sectionTitle("Centro de Ayuda a Víctimas de Violación", "24px")),
+                sectionTitle("Instituto de Ciencias Forenses", "24px")),
         fluidRow(
-          column(12, DTOutput("dataTable_Def_cavv"))
+          column(12, DTOutput("dataTable_Def_icf"))
         )
       )
     )    
@@ -6226,7 +6215,7 @@ ui <-
               column(3,
                      class = "image-column",  # Clase para aplicar estilos personalizados
                      br(),
-                     a(img(src = 'IEPRlocal.png', height = 300),
+                     a(img(src = 'imagenes/IEPRlocal.png', height = 300),
                        href = "https://www.google.com/maps/place/Instituto+de+Estad%C3%ADsticas+de+Puerto+Rico/@18.4279999,-66.056444,17.5z/data=!4m5!3m4!1s0x8c0368a432af0b3d:0x274ac1c656b89f89!8m2!3d18.4275192!4d-66.0562994"),
                      style = "padding-left: 50px; padding-top: 60px; text-align: center;"),
               
@@ -6234,7 +6223,7 @@ ui <-
               column(3,
                      class = "image-column",  # Clase para aplicar estilos personalizados
                      br(),
-                     a(img(src='IEPRmap.png', height=300),
+                     a(img(src='imagenes/IEPRmap.png', height=300),
                        href='https://www.google.com/maps/place/Instituto+de+Estad%C3%ADsticas+de+Puerto+Rico/@18.4279999,-66.056444,17.5z/data=!4m5!3m4!1s0x8c0368a432af0b3d:0x274ac1c656b89f89!8m2!3d18.4275192!4d-66.0562994'),
                      style = "padding-left: 110px; padding-top: 60px; text-align: center;")
             )

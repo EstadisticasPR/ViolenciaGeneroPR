@@ -351,7 +351,7 @@ cleanSheet_despDF <- function(file, tipo = c("Adultas", "Menores")) {
   tipo <- match.arg(tipo)
   
   df <- read_excel(file) %>%
-    # ---- Limpieza base (antes estaba en cleanSheet_npprDesp) ----
+    # ---- Limpieza base (antes estaba en cleanSheet_pprDesp) ----
   rename(Estado = Año) %>%
     pivot_longer(
       cols = -Estado,
@@ -387,7 +387,7 @@ cleanSheet_despDF <- function(file, tipo = c("Adultas", "Menores")) {
   return(df)
 }
 
-#### cleanSheet_npprVDedad ####
+#### cleanSheet_pprVDedad ####
 cleanSheet_vEdad <- function(file, years = 2021:2026) {
   
   
@@ -436,7 +436,7 @@ cleanSheet_vEdad <- function(file, years = 2021:2026) {
 }
 
 
-#### cleanSheet_npprMalt ####
+#### cleanSheet_pprMalt ####
 cleanSheet_maltPoli <- function(file, years = 2021:2025) {
   
   # ---- Leer y añadir año por hoja ----
@@ -483,8 +483,8 @@ cleanSheet_maltPoli <- function(file, years = 2021:2025) {
   return(df)
 }
 
-#### cleanSheet_npprDS_totales ####
-cleanSheet_npprDS_totales <- function(file, sheets = c("Victimas", "Ofensores")) {
+#### cleanSheet_pprDS_totales ####
+cleanSheet_pprDS_totales <- function(file, sheets = c("Victimas", "Ofensores")) {
   
   # ---- Leer y añadir Rol por hoja ----
   ds_list <- lapply(sheets, function(sheet_name) {
@@ -511,8 +511,8 @@ cleanSheet_npprDS_totales <- function(file, sheets = c("Victimas", "Ofensores"))
   return(df)
 }
 
-#### cleanSheet_npprDS_victima ####
-cleanSheet_npprDS_victima <- function(file, years = 2019:2026) {
+#### cleanSheet_pprDS_victima ####
+cleanSheet_pprDS_victima <- function(file, years = 2019:2026) {
   
   # ---- Leer y añadir Año por hoja ----
   vict_list <- lapply(as.character(years), function(sheet_name) {
@@ -542,8 +542,8 @@ cleanSheet_npprDS_victima <- function(file, years = 2019:2026) {
   return(df)
 }
 
-#### cleanSheet_npprDS_ofensores ####
-cleanSheet_npprDS_ofensores <- function(file, years = 2019:2026) {
+#### cleanSheet_pprDS_ofensores ####
+cleanSheet_pprDS_ofensores <- function(file, years = 2019:2026) {
   
   # ---- Leer y añadir Año por hoja ----
   ofens_list <- lapply(as.character(years), function(sheet_name) {
@@ -573,8 +573,8 @@ cleanSheet_npprDS_ofensores <- function(file, years = 2019:2026) {
   return(df)
 }
 
-#### cleanSheet_npprDS_region ####
-cleanSheet_npprDS_region <- function(file, years = 2019:2026) {
+#### cleanSheet_pprDS_region ####
+cleanSheet_pprDS_region <- function(file, years = 2019:2026) {
   
   # ---- Leer y añadir Año por hoja ----
   region_list <- lapply(as.character(years), function(sheet_name) {
@@ -605,8 +605,8 @@ cleanSheet_npprDS_region <- function(file, years = 2019:2026) {
   return(df)
 }
 
-#### cleanSheet_npprDS_victimas_agrupados ####
-cleanSheet_npprDS_victimas_agrupados <- function(file, years = 2019:2026) {
+#### cleanSheet_pprDS_victimas_agrupados ####
+cleanSheet_pprDS_victimas_agrupados <- function(file, years = 2019:2026) {
   
   # ---- Leer y añadir Año por hoja ----
   vict_list <- lapply(as.character(years), function(sheet_name) {
@@ -634,8 +634,8 @@ cleanSheet_npprDS_victimas_agrupados <- function(file, years = 2019:2026) {
   return(df)
 }
 
-#### cleanSheet_npprDS_ofensores_agrupados ####
-cleanSheet_npprDS_ofensores_agrupados <- function(file, years = 2019:2026) {
+#### cleanSheet_pprDS_ofensores_agrupados ####
+cleanSheet_pprDS_ofensores_agrupados <- function(file, years = 2019:2026) {
   
   # ---- Leer y añadir Año por hoja ----
   ofens_list <- lapply(as.character(years), function(sheet_name) {
@@ -663,8 +663,8 @@ cleanSheet_npprDS_ofensores_agrupados <- function(file, years = 2019:2026) {
   return(df)
 }
 
-#### cleanSheet_npprDS_relacion ####
-cleanSheet_npprDS_relacion <- function(file, years = 2019:2026) {
+#### cleanSheet_pprDS_relacion ####
+cleanSheet_pprDS_relacion <- function(file, years = 2019:2026) {
   
   # ---- Leer y añadir Año por hoja ----
   relacion_list <- lapply(as.character(years), function(sheet_name) {
@@ -691,8 +691,8 @@ cleanSheet_npprDS_relacion <- function(file, years = 2019:2026) {
   return(df)
 }
 
-#### cleanSheet_npprDS_tiposdelitos ####
-cleanSheet_npprDS_tiposdelitos <- function(file, years = 2019:2026) {
+#### cleanSheet_pprDS_tiposdelitos ####
+cleanSheet_pprDS_tiposdelitos <- function(file, years = 2019:2026) {
   
   # ---- Leer y añadir Año por hoja ----
   delitos_list <- lapply(as.character(years), function(sheet_name) {
@@ -3337,8 +3337,8 @@ renderMap <- function(data, value_col, value_col_region, map_zoom,
 #     )
 # }
 
-#### renderMap_npprDS ####
-renderMap_npprDS <- function(data, value_col, value_col_region, map_zoom,
+#### renderMap_pprDS ####
+renderMap_pprDS <- function(data, value_col, value_col_region, map_zoom,
                              municipios_geo) {
   
   # =====================================================
@@ -3614,7 +3614,7 @@ renderMap_npprDS <- function(data, value_col, value_col_region, map_zoom,
 
 
 # 
-# renderMap_npprDS <- function(data, value_col, value_col_region, map_zoom,
+# renderMap_pprDS <- function(data, value_col, value_col_region, map_zoom,
 #                              municipios_geo) {
 #   # CARTO BASEMAP
 #   
@@ -3755,8 +3755,8 @@ renderMap_npprDS <- function(data, value_col, value_col_region, map_zoom,
 #     )
 # }
 
-#### renderMap_npprDS NO COROPLETICO ####
-# renderMap_npprDS <- function(data, value_col, value_col_region, map_zoom,
+#### renderMap_pprDS NO COROPLETICO ####
+# renderMap_pprDS <- function(data, value_col, value_col_region, map_zoom,
 #                              municipios_geo) {
 #   # CARTO BASEMAP
 #   carto_api_key <- Sys.getenv("CARTO_API_KEY")
@@ -3978,7 +3978,7 @@ renderMap_npprDS <- function(data, value_col, value_col_region, map_zoom,
 #     # NÚMERO SOBRE CADA REGIÓN
 #     value_labels <- paste0(
 #       
-#       "<div class='nppr-casos-label'>",
+#       "<div class='ppr-casos-label'>",
 #       
 #       data$casos_label[indices_validos],
 #       
@@ -4006,7 +4006,7 @@ renderMap_npprDS <- function(data, value_col, value_col_region, map_zoom,
 #           
 #           textOnly = TRUE,
 #           
-#           className = "nppr-casos-marker"
+#           className = "ppr-casos-marker"
 #         )
 #       )
 #   }
@@ -4021,14 +4021,14 @@ renderMap_npprDS <- function(data, value_col, value_col_region, map_zoom,
 #       
 #          #NÚMERO DE CASOS
 #       
-#       .nppr-casos-marker {
+#       .ppr-casos-marker {
 #         background: transparent !important;
 #         border: none !important;
 #         box-shadow: none !important;
 #         padding: 0 !important;
 #       }
 #       
-#       .nppr-casos-label {
+#       .ppr-casos-label {
 #         
 #         font-family:
 #           Arial,
@@ -5790,7 +5790,7 @@ renderMap_ICF <- function(data, value_col, value_col_region, map_zoom,
     coords <- st_coordinates(puntos)
     
     value_labels <- paste0(
-      "<div class='nppr-casos-label'>",
+      "<div class='ppr-casos-label'>",
       data$casos_label[indices_validos],
       "</div>"
     )
@@ -5815,7 +5815,7 @@ renderMap_ICF <- function(data, value_col, value_col_region, map_zoom,
           
           textOnly = TRUE,
           
-          className = "nppr-casos-marker"
+          className = "ppr-casos-marker"
         )
       )
   }
@@ -5829,14 +5829,14 @@ renderMap_ICF <- function(data, value_col, value_col_region, map_zoom,
 
       <style>
 
-      .nppr-casos-marker {
+      .ppr-casos-marker {
         background: transparent !important;
         border: none !important;
         box-shadow: none !important;
         padding: 0 !important;
       }
 
-      .nppr-casos-label {
+      .ppr-casos-label {
 
         font-family:
           Arial,

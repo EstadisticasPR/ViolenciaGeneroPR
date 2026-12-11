@@ -283,14 +283,14 @@ mapaAvp_municipio_asig <- create_map_avp_municipio(
 
 
 ##################################################################################
-#### Procesamiento de datos del Negociado de Policía ####
+#### Procesamiento de datos del Policia de Puerto Rico ####
 ##################################################################################
 #### Directorio ####
-poli <- here::here("data", "Negociado_de_Policia", "/")
+poli <- here::here("data", "Policia_de_Puerto_Rico", "/")
 
 #### despDF ####
-despDF_Adultas <- cleanSheet_despDF(paste0(poli, "npprDesp.xlsx"), "Adultas")
-despDF_Menores <- cleanSheet_despDF(paste0(poli, "npprDesp.xlsx"), "Menores")
+despDF_Adultas <- cleanSheet_despDF(paste0(poli, "pprDesp.xlsx"), "Adultas")
+despDF_Menores <- cleanSheet_despDF(paste0(poli, "pprDesp.xlsx"), "Menores")
 
 # Unir los datos de adultas y menores
 despDF <- dplyr::bind_rows(
@@ -299,70 +299,70 @@ despDF <- dplyr::bind_rows(
 )
 
 #### vEdad ####
-vEdad <- cleanSheet_vEdad(paste0(poli, "npprVDedad.xlsx"))
+vEdad <- cleanSheet_vEdad(paste0(poli, "pprVDedad.xlsx"))
 
 #### maltPoli ####
-maltPoli <- cleanSheet_maltPoli(paste0(poli, "nppr_maltrato.xlsx"))
+maltPoli <- cleanSheet_maltPoli(paste0(poli, "ppr_maltrato.xlsx"))
 
-#### npprDS_totales ####
-npprDS_totales <- cleanSheet_npprDS_totales(paste0(poli, "npprDS_totales.xlsx"))
+#### pprDS_totales ####
+pprDS_totales <- cleanSheet_pprDS_totales(paste0(poli, "pprDS_totales.xlsx"))
 # Datos totales de víctimas
-npprDS_totales_victimas <- npprDS_totales %>%
+pprDS_totales_victimas <- pprDS_totales %>%
   dplyr::filter(Rol == "Victimas")
 
 # Datos totales de ofensores
-npprDS__totales_ofensores <- npprDS_totales %>%
+pprDS__totales_ofensores <- pprDS_totales %>%
   dplyr::filter(Rol == "Ofensores")
 
 
-#### npprDS_victima ####
-npprDS_victima <- cleanSheet_npprDS_victima(paste0(poli, "npprDS_victima.xlsx"))
+#### pprDS_victima ####
+pprDS_victima <- cleanSheet_pprDS_victima(paste0(poli, "pprDS_victima.xlsx"))
 
 
-#### npprDS_ofensores ####
-npprDS_ofensores <- cleanSheet_npprDS_ofensores(paste0(poli, "npprDS_ofensores.xlsx"))
+#### pprDS_ofensores ####
+pprDS_ofensores <- cleanSheet_pprDS_ofensores(paste0(poli, "pprDS_ofensores.xlsx"))
 
 # Unir víctimas y ofensores en un solo dataframe para descarga
-npprDS_rol <- dplyr::bind_rows(npprDS_victima, npprDS_ofensores)
+pprDS_rol <- dplyr::bind_rows(pprDS_victima, pprDS_ofensores)
 
-#### npprDS_region ####
-npprDS_region <- cleanSheet_npprDS_region(paste0(poli, "npprDS_region.xlsx"))
+#### pprDS_region ####
+pprDS_region <- cleanSheet_pprDS_region(paste0(poli, "pprDS_region.xlsx"))
 
 # Combinar con shapefile
-mapa_npprDS_region <- st_read(paste0(maps_fol, "/regiones_vivienda.shp")) %>%
-  merge(npprDS_region, by.x = "GROUP", by.y = "Región") %>%
+mapa_pprDS_region <- st_read(paste0(maps_fol, "/regiones_vivienda.shp")) %>%
+  merge(pprDS_region, by.x = "GROUP", by.y = "Región") %>%
   rename(Región = GROUP) %>%
   relocate(Año, Región, Categoría, geometry, Casos)
 
 #Filtrar según Categoría
-mapa_npprDS_victimas_mujeres   <- mapa_npprDS_region %>% filter(Categoría == "Víctimas: Mujeres")
-mapa_npprDS_victimas_hombres   <- mapa_npprDS_region %>% filter(Categoría == "Víctimas: Hombres")
-mapa_npprDS_ofensores_mujeres  <- mapa_npprDS_region %>% filter(Categoría == "Ofensores: Mujeres")
-mapa_npprDS_ofensores_hombres  <- mapa_npprDS_region %>% filter(Categoría == "Ofensores: Hombres")
+mapa_pprDS_victimas_mujeres   <- mapa_pprDS_region %>% filter(Categoría == "Víctimas: Mujeres")
+mapa_pprDS_victimas_hombres   <- mapa_pprDS_region %>% filter(Categoría == "Víctimas: Hombres")
+mapa_pprDS_ofensores_mujeres  <- mapa_pprDS_region %>% filter(Categoría == "Ofensores: Mujeres")
+mapa_pprDS_ofensores_hombres  <- mapa_pprDS_region %>% filter(Categoría == "Ofensores: Hombres")
 
-#### npprDS_victimas_agrupados ####
-npprDS_victimas_agrupados <- cleanSheet_npprDS_victimas_agrupados(
-  paste0(poli, "npprDS_victimas_agrupados.xlsx")
+#### pprDS_victimas_agrupados ####
+pprDS_victimas_agrupados <- cleanSheet_pprDS_victimas_agrupados(
+  paste0(poli, "pprDS_victimas_agrupados.xlsx")
 )
 
 
-#### npprDS_ofensores_agrupados ####
-npprDS_ofensores_agrupados <- cleanSheet_npprDS_ofensores_agrupados(
-  paste0(poli, "npprDS_ofensores_agrupados.xlsx")
+#### pprDS_ofensores_agrupados ####
+pprDS_ofensores_agrupados <- cleanSheet_pprDS_ofensores_agrupados(
+  paste0(poli, "pprDS_ofensores_agrupados.xlsx")
 )
 
-#### npprDS_relacion ####
-npprDS_relacion <- cleanSheet_npprDS_relacion(
-  paste0(poli, "npprDS_relacion.xlsx")
+#### pprDS_relacion ####
+pprDS_relacion <- cleanSheet_pprDS_relacion(
+  paste0(poli, "pprDS_relacion.xlsx")
 )
 
-#### npprDS_tiposdelitos ####
-npprDS_tiposdelitos <- cleanSheet_npprDS_tiposdelitos(
-  paste0(poli, "npprDS_tiposdelitos.xlsx")
+#### pprDS_tiposdelitos ####
+pprDS_tiposdelitos <- cleanSheet_pprDS_tiposdelitos(
+  paste0(poli, "pprDS_tiposdelitos.xlsx")
 )
 
 # Delitos seleccionados inicialmente
-delitos_totales <- npprDS_tiposdelitos %>%
+delitos_totales <- pprDS_tiposdelitos %>%
   group_by(Delitos) %>%
   summarise(
     Total = sum(Casos, na.rm = TRUE),
@@ -375,14 +375,14 @@ delitos_iniciales <- delitos_totales %>%
   pull(Delitos)
 
 #### inciDF ####
-inciDF <- cleanSheet_inciDF(paste0(poli, "NPPRincidentes"))
+inciDF <- cleanSheet_inciDF(paste0(poli, "pprIncidentes"))
 
 # Crear un dataframe con las coordenadas de las fiscalías policiacas y 
 # combinar los datos de delitos con los datos geográficos de los distritos fiscales
 inciMapa <- st_read(paste0(maps_fol, "/distritos_fiscales.shp")) %>%
   merge(inciDF, by.x = "GROUP", by.y = "Áreas Policiacas")
 
-#### Guardar datos procesados de Negociado de Policía ####
+#### Guardar datos procesados de Policía de Puerto Rico ####
 # dataframes <- list(despDF, vEdad) # Lista de dataframes (por ejemplo: homiEdad y inci)
 # 
 # # Lista de nombres de hojas correspondientes a los dataframes
@@ -582,28 +582,28 @@ tribCasosCrim <- cleanSheet_tribCasosCrim(archivo_tribCasosCrim)
 
 
 ##################################################################################
-#### Procesamiento de datos del CAVV ####
+#### Procesamiento de datos del ICF ####
 ##################################################################################
 #### Directorio ####
-cavv <- here::here("data", "Prevencion_de_violencia_de_genero_CAVV", "/")
+icf <- here::here("data", "Instituto_Ciencias_Forenses", "/")
 #### safekitsDF ####
-archivo_safekitsDF <- paste0(cavv, "SAFEkits.xlsx")
+archivo_safekitsDF <- paste0(icf, "SAFEkits.xlsx")
 safekitsDF <- cleansheet_safekitsDF(archivo_safekitsDF)
 
 #### safekitsDF_edades ####
-archivo_safekitsDF_edades <- paste0(cavv, "SAFEkits.xlsx")
+archivo_safekitsDF_edades <- paste0(icf, "SAFEkits.xlsx")
 safekitsDF_edades <- cleansheet_safekitsDF_edades(archivo_safekitsDF_edades)
 
 #### safekitsDF_analizados ####
-archivo_safekitsDF_analizados <- paste0(cavv, "SAFEkits.xlsx")
+archivo_safekitsDF_analizados <- paste0(icf, "SAFEkits.xlsx")
 safekitsDF_analizados <- cleansheet_safekitsDF_analizados(archivo_safekitsDF_analizados)
 
 #### safekits_region ####
 # kits recibidos por region policiaca
-archivo_safekits_region <- paste0(cavv, "SAFEkits.xlsx")
+archivo_safekits_region <- paste0(icf, "SAFEkits.xlsx")
 safekits_region <- cleansheet_safekits_region(archivo_safekits_region)
 
-mapa_cavv <- st_read(paste0(maps_fol, "/regiones_vivienda.shp")) %>%
+mapa_icf <- st_read(paste0(maps_fol, "/regiones_vivienda.shp")) %>%
   merge(safekits_region, by.x = "GROUP", by.y = "Región") %>%
   rename(Región = GROUP) %>%
   relocate(
@@ -611,7 +611,7 @@ mapa_cavv <- st_read(paste0(maps_fol, "/regiones_vivienda.shp")) %>%
   )
 
 
-#### Guardar datos procesados de CAVV ####
+#### Guardar datos procesados de ICF ####
 # dataframes <- list(safekitsDF) # Lista de dataframes 
 # 
 # # Lista de nombres de hojas correspondientes a los dataframes
@@ -741,17 +741,17 @@ actualizacion_tribunales6 <- "Última actualización: 15 de octubre de 2024"
 # Fecha actualizacion Tribunales tab1
 actualizacion_tribunales7 <- "Última actualización: 30 de junio de 2026"
 
-# Fecha actualizacion datos cavv tab1
-actualizacion_cavv1 <- "Última actualización: 31 de octubre de 2026"
+# Fecha actualizacion datos icf tab1
+actualizacion_icf1 <- "Última actualización: 31 de octubre de 2026"
 
-# Fecha actualizacion datos cavv tab2
-actualizacion_cavv2 <- "Última actualización: 31 de octubre de 2026"
+# Fecha actualizacion datos icf tab2
+actualizacion_icf2 <- "Última actualización: 31 de octubre de 2026"
 
-# Fecha actualizacion datos cavv tab3
-actualizacion_cavv3 <- "Última actualización: 31 de octubre de 2026"
+# Fecha actualizacion datos icf tab3
+actualizacion_icf3 <- "Última actualización: 31 de octubre de 2026"
 
-# Fecha actualizacion datos cavv tab4
-actualizacion_cavv4 <- "Última actualización: 31 de octubre de 2026"
+# Fecha actualizacion datos icf tab4
+actualizacion_icf4 <- "Última actualización: 31 de octubre de 2026"
 
 ##################################################################################
 ##### Credenciales para el web hosting #####

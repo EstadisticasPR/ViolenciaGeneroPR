@@ -1525,7 +1525,7 @@ server <- function(input, output, session) {
   
   
   #####################################################
-  ########## Tab del Negociado de la Policia ##########
+  ########## Tab del Policia de Puerto Rico ##########
   #####################################################
   #### Tab con datos de mujeres desaparecidas (despDF) ####
   # Filtrar el conjunto de datos según los valores seleccionados del año y la categoria de evento
@@ -2123,23 +2123,23 @@ server <- function(input, output, session) {
   
 
   
-  #### Tab con datos de victimas de delitos sexuales por sexo (npprDS_totales_victima y npprDS_victima) ####
+  #### Tab con datos de victimas de delitos sexuales por sexo (pprDS_totales_victima y pprDS_victima) ####
   # Filtrar los totales de víctimas por año y sexo
-  npprDS_totales_victimas_filt <- reactive({
+  pprDS_totales_victimas_filt <- reactive({
     filter(
-      npprDS_totales_victimas,
-      Año %in% input$checkGroup_npprDS_victimas_año,
-      Sexo %in% input$checkGroup_npprDS_victimas_sexo
+      pprDS_totales_victimas,
+      Año %in% input$checkGroup_pprDS_victimas_año,
+      Sexo %in% input$checkGroup_pprDS_victimas_sexo
     )
   })
   
   # Filtrar los datos de víctimas por edad, año y sexo
-  npprDS_victima_filt <- reactive({
+  pprDS_victima_filt <- reactive({
     filter(
-      npprDS_victima,
-      Edad %in% input$checkGroup_npprDS_victimas_edad,
-      Año %in% input$checkGroup_npprDS_victimas_año,
-      Sexo %in% input$checkGroup_npprDS_victimas_sexo
+      pprDS_victima,
+      Edad %in% input$checkGroup_pprDS_victimas_edad,
+      Año %in% input$checkGroup_pprDS_victimas_año,
+      Sexo %in% input$checkGroup_pprDS_victimas_sexo
     )
   })
   
@@ -2147,20 +2147,20 @@ server <- function(input, output, session) {
   ### BOTONES PARA SELECCIONAR / DESELECCIONAR TODO ###
   
   # Grupo de edad
-  observeEvent(input$deselectAll_npprDS_victimas_edad, {
+  observeEvent(input$deselectAll_pprDS_victimas_edad, {
     updateCheckboxGroup(
       session,
-      "checkGroup_npprDS_victimas_edad",
+      "checkGroup_pprDS_victimas_edad",
       input,
-      npprDS_victima$Edad
+      pprDS_victima$Edad
     )
   })
   
   observe({
-    inputId <- "checkGroup_npprDS_victimas_edad"
-    buttonId <- "deselectAll_npprDS_victimas_edad"
+    inputId <- "checkGroup_pprDS_victimas_edad"
+    buttonId <- "deselectAll_pprDS_victimas_edad"
     
-    all_choices <- levels(npprDS_victima$Edad)
+    all_choices <- levels(pprDS_victima$Edad)
     selected <- input[[inputId]]
     
     is_all_selected <- !is.null(selected) &&
@@ -2178,20 +2178,20 @@ server <- function(input, output, session) {
   })
   
   # Año
-  observeEvent(input$deselectAll_npprDS_victimas_año, {
+  observeEvent(input$deselectAll_pprDS_victimas_año, {
     updateCheckboxGroup(
       session,
-      "checkGroup_npprDS_victimas_año",
+      "checkGroup_pprDS_victimas_año",
       input,
-      npprDS_victima$Año
+      pprDS_victima$Año
     )
   })
   
   observe({
-    inputId <- "checkGroup_npprDS_victimas_año"
-    buttonId <- "deselectAll_npprDS_victimas_año"
+    inputId <- "checkGroup_pprDS_victimas_año"
+    buttonId <- "deselectAll_pprDS_victimas_año"
     
-    all_choices <- levels(npprDS_victima$Año)
+    all_choices <- levels(pprDS_victima$Año)
     selected <- input[[inputId]]
     
     is_all_selected <- !is.null(selected) &&
@@ -2209,20 +2209,20 @@ server <- function(input, output, session) {
   })
   
   # Sexo
-  observeEvent(input$deselectAll_npprDS_victimas_sexo, {
+  observeEvent(input$deselectAll_pprDS_victimas_sexo, {
     updateCheckboxGroup(
       session,
-      "checkGroup_npprDS_victimas_sexo",
+      "checkGroup_pprDS_victimas_sexo",
       input,
-      npprDS_victima$Sexo
+      pprDS_victima$Sexo
     )
   })
   
   observe({
-    inputId <- "checkGroup_npprDS_victimas_sexo"
-    buttonId <- "deselectAll_npprDS_victimas_sexo"
+    inputId <- "checkGroup_pprDS_victimas_sexo"
+    buttonId <- "deselectAll_pprDS_victimas_sexo"
     
-    all_choices <- levels(npprDS_victima$Sexo)
+    all_choices <- levels(pprDS_victima$Sexo)
     selected <- input[[inputId]]
     
     is_all_selected <- !is.null(selected) &&
@@ -2243,23 +2243,23 @@ server <- function(input, output, session) {
   
   ### COLORES DE LAS GRÁFICAS DE VÍCTIMAS ###
   
-  npprDS_totales_victimas_fill <- setColorFill(
-    npprDS_totales_victimas,
+  pprDS_totales_victimas_fill <- setColorFill(
+    pprDS_totales_victimas,
     "Sexo"
   )
   
-  npprDS_victima_fill <- setColorFill(
-    npprDS_victima,
+  pprDS_victima_fill <- setColorFill(
+    pprDS_victima,
     "Edad"
   )
   
   
   ### GRÁFICA DE BARRAS: TOTALES DE VÍCTIMAS ###
   
-  output$barPlot_npprDS_totales_victimas <- renderPlotly({
+  output$barPlot_pprDS_totales_victimas <- renderPlotly({
     
-    has_año <- length(input$checkGroup_npprDS_victimas_año) > 0
-    has_sexo <- length(input$checkGroup_npprDS_victimas_sexo) > 0
+    has_año <- length(input$checkGroup_pprDS_victimas_año) > 0
+    has_sexo <- length(input$checkGroup_pprDS_victimas_sexo) > 0
     
     if (!has_año || !has_sexo) {
       
@@ -2268,14 +2268,14 @@ server <- function(input, output, session) {
     } else {
       
       p <- renderBarPlot_facets(
-        npprDS_totales_victimas_filt,
+        pprDS_totales_victimas_filt,
         x = "Año",
         y = "Casos",
         fill = "Sexo",
         xlab = "Año",
         ylab = "Cantidad de víctimas",
         fillLab = "Sexo",
-        colorFill = npprDS_totales_victimas_fill,
+        colorFill = pprDS_totales_victimas_fill,
         emptyMessage = HTML(
           "Seleccione Sexo y Año(s) a visualizar"
         ),
@@ -2293,7 +2293,7 @@ server <- function(input, output, session) {
     }
     
     empty_plot <- create_empty_plot_with_message(
-      data = npprDS_totales_victimas_filt,
+      data = pprDS_totales_victimas_filt,
       x = "Año",
       y = "Casos",
       fill = "Sexo",
@@ -2307,7 +2307,7 @@ server <- function(input, output, session) {
   
   
   # Título de la gráfica de totales
-  output$plot_title_npprDS_totales_victimas <- renderUI({
+  output$plot_title_pprDS_totales_victimas <- renderUI({
     "Total de víctimas de delitos sexuales por sexo"
   })
   
@@ -2315,12 +2315,12 @@ server <- function(input, output, session) {
   
   ### Gráfica de barras: víctimas de delitos sexuales por sexo ###
   
-  output$barPlot_npprDS_victima <- renderPlotly({
+  output$barPlot_pprDS_victima <- renderPlotly({
     
     # Verificar si hay opciones seleccionadas
-    has_edad <- length(input$checkGroup_npprDS_victimas_edad) > 0
-    has_año  <- length(input$checkGroup_npprDS_victimas_año) > 0
-    has_sexo <- length(input$checkGroup_npprDS_victimas_sexo) > 0
+    has_edad <- length(input$checkGroup_pprDS_victimas_edad) > 0
+    has_año  <- length(input$checkGroup_pprDS_victimas_año) > 0
+    has_sexo <- length(input$checkGroup_pprDS_victimas_sexo) > 0
     
     # Crear mensaje si faltan opciones seleccionadas
     if (!has_edad || !has_año || !has_sexo) {
@@ -2333,14 +2333,14 @@ server <- function(input, output, session) {
       
       # Crear gráfica utilizando la función original
       p <- renderBarPlot_facets(
-        npprDS_victima_filt,
+        pprDS_victima_filt,
         x = "Año",
         y = "Casos",
         fill = "Edad",
         xlab = "Año",
         ylab = "Cantidad de víctimas",
         fillLab = "Edad",
-        colorFill = npprDS_victima_fill,
+        colorFill = pprDS_victima_fill,
         emptyMessage = HTML(
           "Seleccione Grupo(s) de Edad, Sexo y Año(s) a visualizar"
         ),
@@ -2350,7 +2350,7 @@ server <- function(input, output, session) {
       
       # Calcular altura según los sexos seleccionados
       plot_height <- 500
-      numPlots <- length(input$checkGroup_npprDS_victimas_sexo)
+      numPlots <- length(input$checkGroup_pprDS_victimas_sexo)
       total_height <- plotHeight(plot_height, numPlots)
       
       # Mantener las facetas por sexo del código original
@@ -2375,7 +2375,7 @@ server <- function(input, output, session) {
     
     # Crear gráfica vacía si faltan selecciones
     empty_plot <- create_empty_plot_with_message(
-      data = npprDS_victima_filt,
+      data = pprDS_victima_filt,
       x = "Año",
       y = "Casos",
       fill = "Edad",
@@ -2388,7 +2388,7 @@ server <- function(input, output, session) {
   })
   
   # Título de la gráfica
-  output$plot_title_npprDS_victima <- renderUI({
+  output$plot_title_pprDS_victima <- renderUI({
     title <- "Casos de delitos sexuales por grupo de edad y sexo de la víctima"
   })
   
@@ -2397,9 +2397,9 @@ server <- function(input, output, session) {
   
   ### TABLA DE DATOS DE VÍCTIMAS ###
   
-  output$dataTable_npprDS_victimas <- renderDT(server = FALSE, {
+  output$dataTable_pprDS_victimas <- renderDT(server = FALSE, {
     renderDataTable(
-      npprDS_victima_filt(),
+      pprDS_victima_filt(),
       "Datos: Víctimas de delitos sexuales"
     )
   })
@@ -2407,9 +2407,9 @@ server <- function(input, output, session) {
   
   ### TARJETA DE LA TABLA Y FUENTE ###
   
-  output$dataTableUI_npprDS_victimas <- renderUI({
+  output$dataTableUI_pprDS_victimas <- renderUI({
     
-    if (isTRUE(input$showTable_npprDS_victimas)) {
+    if (isTRUE(input$showTable_pprDS_victimas)) {
       
       tags$div(
         class = "card",
@@ -2437,7 +2437,7 @@ server <- function(input, output, session) {
               "overflow-x: auto;"
             ),
             
-            DTOutput("dataTable_npprDS_victimas")
+            DTOutput("dataTable_pprDS_victimas")
           )
         )
       )
@@ -2445,23 +2445,23 @@ server <- function(input, output, session) {
   })
 
   
-  #### Tab con datos de agresores de delitos sexuales por sexo (npprDS_totales_agresores y npprDS_ofensores) ####
+  #### Tab con datos de agresores de delitos sexuales por sexo (pprDS_totales_agresores y pprDS_ofensores) ####
   # Filtrar los totales de ofensores por año y sexo
-  npprDS_totales_ofensores_filt <- reactive({
+  pprDS_totales_ofensores_filt <- reactive({
     filter(
-      npprDS__totales_ofensores,
-      Año %in% input$checkGroup_npprDS_ofensores_año,
-      Sexo %in% input$checkGroup_npprDS_ofensores_sexo
+      pprDS__totales_ofensores,
+      Año %in% input$checkGroup_pprDS_ofensores_año,
+      Sexo %in% input$checkGroup_pprDS_ofensores_sexo
     )
   })
   
   # Filtrar los datos de ofensores por edad, año y sexo
-  npprDS_ofensores_filt <- reactive({
+  pprDS_ofensores_filt <- reactive({
     filter(
-      npprDS_ofensores,
-      Edad %in% input$checkGroup_npprDS_ofensores_edad,
-      Año %in% input$checkGroup_npprDS_ofensores_año,
-      Sexo %in% input$checkGroup_npprDS_ofensores_sexo
+      pprDS_ofensores,
+      Edad %in% input$checkGroup_pprDS_ofensores_edad,
+      Año %in% input$checkGroup_pprDS_ofensores_año,
+      Sexo %in% input$checkGroup_pprDS_ofensores_sexo
     )
   })
   
@@ -2469,20 +2469,20 @@ server <- function(input, output, session) {
   ### BOTONES PARA SELECCIONAR / DESELECCIONAR TODO ###
   
   # Grupo de edad
-  observeEvent(input$deselectAll_npprDS_ofensores_edad, {
+  observeEvent(input$deselectAll_pprDS_ofensores_edad, {
     updateCheckboxGroup(
       session,
-      "checkGroup_npprDS_ofensores_edad",
+      "checkGroup_pprDS_ofensores_edad",
       input,
-      npprDS_ofensores$Edad
+      pprDS_ofensores$Edad
     )
   })
   
   observe({
-    inputId <- "checkGroup_npprDS_ofensores_edad"
-    buttonId <- "deselectAll_npprDS_ofensores_edad"
+    inputId <- "checkGroup_pprDS_ofensores_edad"
+    buttonId <- "deselectAll_pprDS_ofensores_edad"
     
-    all_choices <- levels(npprDS_ofensores$Edad)
+    all_choices <- levels(pprDS_ofensores$Edad)
     selected <- input[[inputId]]
     
     is_all_selected <- !is.null(selected) &&
@@ -2500,20 +2500,20 @@ server <- function(input, output, session) {
   })
   
   # Año
-  observeEvent(input$deselectAll_npprDS_ofensores_año, {
+  observeEvent(input$deselectAll_pprDS_ofensores_año, {
     updateCheckboxGroup(
       session,
-      "checkGroup_npprDS_ofensores_año",
+      "checkGroup_pprDS_ofensores_año",
       input,
-      npprDS_ofensores$Año
+      pprDS_ofensores$Año
     )
   })
   
   observe({
-    inputId <- "checkGroup_npprDS_ofensores_año"
-    buttonId <- "deselectAll_npprDS_ofensores_año"
+    inputId <- "checkGroup_pprDS_ofensores_año"
+    buttonId <- "deselectAll_pprDS_ofensores_año"
     
-    all_choices <- levels(npprDS_ofensores$Año)
+    all_choices <- levels(pprDS_ofensores$Año)
     selected <- input[[inputId]]
     
     is_all_selected <- !is.null(selected) &&
@@ -2531,20 +2531,20 @@ server <- function(input, output, session) {
   })
   
   # Sexo
-  observeEvent(input$deselectAll_npprDS_ofensores_sexo, {
+  observeEvent(input$deselectAll_pprDS_ofensores_sexo, {
     updateCheckboxGroup(
       session,
-      "checkGroup_npprDS_ofensores_sexo",
+      "checkGroup_pprDS_ofensores_sexo",
       input,
-      npprDS_ofensores$Sexo
+      pprDS_ofensores$Sexo
     )
   })
   
   observe({
-    inputId <- "checkGroup_npprDS_ofensores_sexo"
-    buttonId <- "deselectAll_npprDS_ofensores_sexo"
+    inputId <- "checkGroup_pprDS_ofensores_sexo"
+    buttonId <- "deselectAll_pprDS_ofensores_sexo"
     
-    all_choices <- levels(npprDS_ofensores$Sexo)
+    all_choices <- levels(pprDS_ofensores$Sexo)
     selected <- input[[inputId]]
     
     is_all_selected <- !is.null(selected) &&
@@ -2562,23 +2562,23 @@ server <- function(input, output, session) {
   })
   
   
-  npprDS_totales_ofensores_fill <- setColorFill(
-    npprDS__totales_ofensores,
+  pprDS_totales_ofensores_fill <- setColorFill(
+    pprDS__totales_ofensores,
     "Sexo"
   )
   
-  npprDS_ofensores_fill <- setColorFill(
-    npprDS_ofensores,
+  pprDS_ofensores_fill <- setColorFill(
+    pprDS_ofensores,
     "Edad"
   )
   
   
   ### GRÁFICA DE BARRAS: TOTALES DE OFENSORES ###
   
-  output$barPlot_npprDS_totales_ofensores <- renderPlotly({
+  output$barPlot_pprDS_totales_ofensores <- renderPlotly({
     
-    has_año <- length(input$checkGroup_npprDS_ofensores_año) > 0
-    has_sexo <- length(input$checkGroup_npprDS_ofensores_sexo) > 0
+    has_año <- length(input$checkGroup_pprDS_ofensores_año) > 0
+    has_sexo <- length(input$checkGroup_pprDS_ofensores_sexo) > 0
     
     if (!has_año || !has_sexo) {
       
@@ -2587,14 +2587,14 @@ server <- function(input, output, session) {
     } else {
       
       p <- renderBarPlot_facets(
-        npprDS_totales_ofensores_filt,
+        pprDS_totales_ofensores_filt,
         x = "Año",
         y = "Casos",
         fill = "Sexo",
         xlab = "Año",
         ylab = "Cantidad de ofensores",
         fillLab = "Sexo",
-        colorFill = npprDS_totales_ofensores_fill,
+        colorFill = pprDS_totales_ofensores_fill,
         emptyMessage = HTML(
           "Seleccione Sexo y Año(s) a visualizar"
         ),
@@ -2612,7 +2612,7 @@ server <- function(input, output, session) {
     }
     
     empty_plot <- create_empty_plot_with_message(
-      data = npprDS_totales_ofensores_filt,
+      data = pprDS_totales_ofensores_filt,
       x = "Año",
       y = "Casos",
       fill = "Sexo",
@@ -2626,19 +2626,19 @@ server <- function(input, output, session) {
   
   
   # Título de la gráfica de totales
-  output$plot_title_npprDS_totales_ofensores <- renderUI({
+  output$plot_title_pprDS_totales_ofensores <- renderUI({
     "Total de ofensores de delitos sexuales por sexo"
   })
   
   
   ### GRÁFICA DE BARRAS: OFENSORES POR GRUPO DE EDAD ###
   
-  output$barPlot_npprDS_ofensores <- renderPlotly({
+  output$barPlot_pprDS_ofensores <- renderPlotly({
     
     # Verificar si hay opciones seleccionadas
-    has_edad <- length(input$checkGroup_npprDS_ofensores_edad) > 0
-    has_año  <- length(input$checkGroup_npprDS_ofensores_año) > 0
-    has_sexo <- length(input$checkGroup_npprDS_ofensores_sexo) > 0
+    has_edad <- length(input$checkGroup_pprDS_ofensores_edad) > 0
+    has_año  <- length(input$checkGroup_pprDS_ofensores_año) > 0
+    has_sexo <- length(input$checkGroup_pprDS_ofensores_sexo) > 0
     
     # Crear mensaje si faltan opciones seleccionadas
     if (!has_edad || !has_año || !has_sexo) {
@@ -2651,14 +2651,14 @@ server <- function(input, output, session) {
       
       # Crear gráfica utilizando la función original
       p <- renderBarPlot_facets(
-        npprDS_ofensores_filt,
+        pprDS_ofensores_filt,
         x = "Año",
         y = "Casos",
         fill = "Edad",
         xlab = "Año",
         ylab = "Cantidad de ofensores",
         fillLab = "Edad",
-        colorFill = npprDS_ofensores_fill,
+        colorFill = pprDS_ofensores_fill,
         emptyMessage = HTML(
           "Seleccione Grupo(s) de Edad, Sexo y Año(s) a visualizar"
         ),
@@ -2668,7 +2668,7 @@ server <- function(input, output, session) {
       
       # Calcular altura según los sexos seleccionados
       plot_height <- 500
-      numPlots <- length(input$checkGroup_npprDS_ofensores_sexo)
+      numPlots <- length(input$checkGroup_pprDS_ofensores_sexo)
       total_height <- plotHeight(plot_height, numPlots)
       
       # Mantener las facetas por sexo del código original
@@ -2693,7 +2693,7 @@ server <- function(input, output, session) {
     
     # Crear gráfica vacía si faltan selecciones
     empty_plot <- create_empty_plot_with_message(
-      data = npprDS_ofensores_filt,
+      data = pprDS_ofensores_filt,
       x = "Año",
       y = "Casos",
       fill = "Edad",
@@ -2706,7 +2706,7 @@ server <- function(input, output, session) {
   })
   
   # Título de la gráfica
-  output$plot_title_npprDS_ofensores <- renderUI({
+  output$plot_title_pprDS_ofensores <- renderUI({
     title <- "Casos de delitos sexuales por grupo de edad y sexo de los ofensores"
   })
   
@@ -2714,9 +2714,9 @@ server <- function(input, output, session) {
   
   ### TABLA DE DATOS DE OFENSORES ###
   
-  output$dataTable_npprDS_ofensores <- renderDT(server = FALSE, {
+  output$dataTable_pprDS_ofensores <- renderDT(server = FALSE, {
     renderDataTable(
-      npprDS_ofensores_filt(),
+      pprDS_ofensores_filt(),
       "Datos: Ofensores de delitos sexuales"
     )
   })
@@ -2724,9 +2724,9 @@ server <- function(input, output, session) {
   
   ### TARJETA DE LA TABLA Y FUENTE ###
   
-  output$dataTableUI_npprDS_ofensores <- renderUI({
+  output$dataTableUI_pprDS_ofensores <- renderUI({
     
-    if (isTRUE(input$showTable_npprDS_ofensores)) {
+    if (isTRUE(input$showTable_pprDS_ofensores)) {
       
       tags$div(
         class = "card",
@@ -2754,7 +2754,7 @@ server <- function(input, output, session) {
               "overflow-x: auto;"
             ),
             
-            DTOutput("dataTable_npprDS_ofensores")
+            DTOutput("dataTable_pprDS_ofensores")
           )
         )
       )
@@ -2763,38 +2763,38 @@ server <- function(input, output, session) {
   
   
   
-  #### Tab con datos de victimas y agresores de delitos sexuales por region (npprDS_region) ####
+  #### Tab con datos de victimas y agresores de delitos sexuales por region (pprDS_region) ####
   
-  mapa_npprDS_region_filt <- reactive({
-    filter(mapa_npprDS_region,
+  mapa_pprDS_region_filt <- reactive({
+    filter(mapa_pprDS_region,
            # Visualizacion %in% input$select_avp_mapaAvp_visualizacion,
-           Año %in% input$select_mapa_npprDS_region_año)
+           Año %in% input$select_mapa_pprDS_region_año)
   })
   
-  mapa_npprDS_victimas_mujeres_filt <- reactive({
-    filter(mapa_npprDS_victimas_mujeres, 
-           Año %in% input$select_mapa_npprDS_region_año)
+  mapa_pprDS_victimas_mujeres_filt <- reactive({
+    filter(mapa_pprDS_victimas_mujeres, 
+           Año %in% input$select_mapa_pprDS_region_año)
   })
   
-  mapa_npprDS_victimas_hombres_filt <- reactive({
-    filter(mapa_npprDS_victimas_hombres, 
-           Año %in% input$select_mapa_npprDS_region_año)
+  mapa_pprDS_victimas_hombres_filt <- reactive({
+    filter(mapa_pprDS_victimas_hombres, 
+           Año %in% input$select_mapa_pprDS_region_año)
   })
   
-  mapa_npprDS_ofensores_mujeres_filt <- reactive({
-    filter(mapa_npprDS_ofensores_mujeres, 
-           Año %in% input$select_mapa_npprDS_region_año)
+  mapa_pprDS_ofensores_mujeres_filt <- reactive({
+    filter(mapa_pprDS_ofensores_mujeres, 
+           Año %in% input$select_mapa_pprDS_region_año)
   })
   
-  mapa_npprDS_ofensores_hombres_filt <- reactive({
-    filter(mapa_npprDS_ofensores_hombres, 
-           Año %in% input$select_mapa_npprDS_region_año)
+  mapa_pprDS_ofensores_hombres_filt <- reactive({
+    filter(mapa_pprDS_ofensores_hombres, 
+           Año %in% input$select_mapa_pprDS_region_año)
   })
   
   
-  output$map_npprDS_victimas_mujeres<- renderLeaflet({
-    data <- mapa_npprDS_victimas_mujeres_filt()
-    renderMap_npprDS(data,
+  output$map_pprDS_victimas_mujeres<- renderLeaflet({
+    data <- mapa_pprDS_victimas_mujeres_filt()
+    renderMap_pprDS(data,
                        value_col = "Casos",
                        value_col_region = "Región",
                        map_zoom = 8,
@@ -2803,9 +2803,9 @@ server <- function(input, output, session) {
   })
   
   
-  output$map_npprDS_victimas_hombres <- renderLeaflet({
-    data <- mapa_npprDS_victimas_hombres_filt()
-    renderMap_npprDS(data,
+  output$map_pprDS_victimas_hombres <- renderLeaflet({
+    data <- mapa_pprDS_victimas_hombres_filt()
+    renderMap_pprDS(data,
                        value_col = "Casos",
                        value_col_region = "Región",
                        map_zoom = 8,
@@ -2813,9 +2813,9 @@ server <- function(input, output, session) {
                        municipios_geo = municipios_geo_sol)
   })
   
-  output$map_npprDS_ofensores_mujeres<- renderLeaflet({
-    data <- mapa_npprDS_ofensores_mujeres_filt()
-    renderMap_npprDS(data,
+  output$map_pprDS_ofensores_mujeres<- renderLeaflet({
+    data <- mapa_pprDS_ofensores_mujeres_filt()
+    renderMap_pprDS(data,
                        value_col = "Casos",
                        value_col_region = "Región",
                        map_zoom = 8,
@@ -2824,9 +2824,9 @@ server <- function(input, output, session) {
   })
   
   
-  output$map_npprDS_ofensores_hombres <- renderLeaflet({
-    data <- mapa_npprDS_ofensores_hombres_filt()
-    renderMap_npprDS  (data,
+  output$map_pprDS_ofensores_hombres <- renderLeaflet({
+    data <- mapa_pprDS_ofensores_hombres_filt()
+    renderMap_pprDS  (data,
                        value_col = "Casos",
                        value_col_region = "Región",
                        map_zoom = 8,
@@ -2837,25 +2837,25 @@ server <- function(input, output, session) {
   
   
   #Titulo de la Grafica
-  output$plot_title_npprDS_region <- renderUI({
-    title <- paste0("Total de casos de delitos sexuales \npor región en el año ", input$select_mapa_npprDS_region_año)
+  output$plot_title_pprDS_region <- renderUI({
+    title <- paste0("Total de casos de delitos sexuales \npor región en el año ", input$select_mapa_pprDS_region_año)
   })
   
   
-  mapa_npprDS_region_filt_rename <- reactive({
-      st_drop_geometry(mapa_npprDS_region_filt())%>% 
+  mapa_pprDS_region_filt_rename <- reactive({
+      st_drop_geometry(mapa_pprDS_region_filt())%>% 
       rename(`Región Policiaca` = Región)
   })
   
   # Data Table para la gráfica de barras de dfAvp
   # Con Server = FALSE, todos los datos se envían al cliente, mientras que solo los datos mostrados se envían al navegador con server = TRUE.
-  output$dataTable_npprDS_region <- renderDT(server = FALSE, { 
-    renderDataTable(mapa_npprDS_region_filt_rename(), "Datos: Total de casos de delitos sexuales")
+  output$dataTable_pprDS_region <- renderDT(server = FALSE, { 
+    renderDataTable(mapa_pprDS_region_filt_rename(), "Datos: Total de casos de delitos sexuales")
   })
   
   # Crear Card con Fuentes
-  output$dataTableUI_npprDS_region <- renderUI({
-    if (input$showTable_npprDS_region) {
+  output$dataTableUI_pprDS_region <- renderUI({
+    if (input$showTable_pprDS_region) {
       tags$div(
         class = "card",
         style = "padding: 10px; width: 98%; margin: 10px auto; border: 1px solid #ddd; border-radius: 5px; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);",  # Usar margin: 10px auto para centrar el card
@@ -2865,40 +2865,40 @@ server <- function(input, output, session) {
           style = "padding: 5px; width: 98%; display: flex; justify-content: center;", 
           div(
             style = "width: 98%; max-width: 800px; overflow-x: auto;",  
-            DTOutput("dataTable_npprDS_region")
+            DTOutput("dataTable_pprDS_region")
           )
         )
       )
     }
   })
   
-  #### Tab con datos de victimas y agresores de delitos sexuales por sexo (npprDS_victimas_agrupados) ####
+  #### Tab con datos de victimas y agresores de delitos sexuales por sexo (pprDS_victimas_agrupados) ####
   # Filtrar el conjunto de datos según los valores seleccionados del el grupo de edad y año 
-  npprDS_victimas_agrupados_filt <- reactive({
-    filter(npprDS_victimas_agrupados,
-           Edad %in% input$checkGroup_npprDS_victimas_agrupados_edad,
-           Año %in% input$checkGroup_npprDS_victimas_agrupados_año,
-           Sexo %in% input$checkGroup_npprDS_victimas_agrupados_sexo)
+  pprDS_victimas_agrupados_filt <- reactive({
+    filter(pprDS_victimas_agrupados,
+           Edad %in% input$checkGroup_pprDS_victimas_agrupados_edad,
+           Año %in% input$checkGroup_pprDS_victimas_agrupados_año,
+           Sexo %in% input$checkGroup_pprDS_victimas_agrupados_sexo)
   })
   
-  npprDS_ofensores_agrupados_filt <- reactive({
-    filter(npprDS_ofensores_agrupados,
-           Edad %in% input$checkGroup_npprDS_victimas_agrupados_edad,
-           Año %in% input$checkGroup_npprDS_victimas_agrupados_año,
-           Sexo %in% input$checkGroup_npprDS_victimas_agrupados_sexo)
+  pprDS_ofensores_agrupados_filt <- reactive({
+    filter(pprDS_ofensores_agrupados,
+           Edad %in% input$checkGroup_pprDS_victimas_agrupados_edad,
+           Año %in% input$checkGroup_pprDS_victimas_agrupados_año,
+           Sexo %in% input$checkGroup_pprDS_victimas_agrupados_sexo)
   })
   
   
   
   ### funcion para el boton de deseleccionar/seleccionar el grupo de edad
-  observeEvent(input$deselectAll_npprDS_victimas_agrupados_edad, {
-    updateCheckboxGroup(session, "checkGroup_npprDS_victimas_agrupados_edad", input, npprDS_victimas_agrupados$Edad)
+  observeEvent(input$deselectAll_pprDS_victimas_agrupados_edad, {
+    updateCheckboxGroup(session, "checkGroup_pprDS_victimas_agrupados_edad", input, pprDS_victimas_agrupados$Edad)
   })
   
   observe({
-    inputId <- "checkGroup_npprDS_victimas_agrupados_edad"
-    buttonId <- "deselectAll_npprDS_victimas_agrupados_edad"
-    all_choices <- levels(npprDS_victimas_agrupados$Edad)
+    inputId <- "checkGroup_pprDS_victimas_agrupados_edad"
+    buttonId <- "deselectAll_pprDS_victimas_agrupados_edad"
+    all_choices <- levels(pprDS_victimas_agrupados$Edad)
     selected <- input[[inputId]]
     
     is_all_selected <- !is.null(selected) && setequal(selected, all_choices)
@@ -2911,14 +2911,14 @@ server <- function(input, output, session) {
   })
   
   ### funcion para el boton de deseleccionar/seleccionar del botón de año
-  observeEvent(input$deselectAll_npprDS_victimas_agrupados_año, {
-    updateCheckboxGroup(session, "checkGroup_npprDS_victimas_agrupados_año", input, npprDS_victimas_agrupados$Año)
+  observeEvent(input$deselectAll_pprDS_victimas_agrupados_año, {
+    updateCheckboxGroup(session, "checkGroup_pprDS_victimas_agrupados_año", input, pprDS_victimas_agrupados$Año)
   })
   
   observe({
-    inputId <- "checkGroup_npprDS_victimas_agrupados_año"
-    buttonId <- "deselectAll_npprDS_victimas_agrupados_año"
-    all_choices <- levels(npprDS_victimas_agrupados$Año)
+    inputId <- "checkGroup_pprDS_victimas_agrupados_año"
+    buttonId <- "deselectAll_pprDS_victimas_agrupados_año"
+    all_choices <- levels(pprDS_victimas_agrupados$Año)
     selected <- input[[inputId]]
     
     is_all_selected <- !is.null(selected) && setequal(selected, all_choices)
@@ -2931,14 +2931,14 @@ server <- function(input, output, session) {
   })
   
   ### funcion para el boton de deseleccionar/seleccionar el sexo
-  observeEvent(input$deselectAll_npprDS_victimas_agrupados_sexo, {
-    updateCheckboxGroup(session, "checkGroup_npprDS_victimas_agrupados_sexo", input, npprDS_victimas_agrupados$Sexo)
+  observeEvent(input$deselectAll_pprDS_victimas_agrupados_sexo, {
+    updateCheckboxGroup(session, "checkGroup_pprDS_victimas_agrupados_sexo", input, pprDS_victimas_agrupados$Sexo)
   })
   
   observe({
-    inputId <- "checkGroup_npprDS_victimas_agrupados_sexo"
-    buttonId <- "deselectAll_npprDS_victimas_agrupados_sexo"
-    all_choices <- levels(npprDS_victimas_agrupados$Sexo)
+    inputId <- "checkGroup_pprDS_victimas_agrupados_sexo"
+    buttonId <- "deselectAll_pprDS_victimas_agrupados_sexo"
+    all_choices <- levels(pprDS_victimas_agrupados$Sexo)
     selected <- input[[inputId]]
     
     is_all_selected <- !is.null(selected) && setequal(selected, all_choices)
@@ -2950,15 +2950,15 @@ server <- function(input, output, session) {
     )
   })
   
-  npprDS_victimas_agrupados_fill <- setColorFill(npprDS_victimas_agrupados, "Edad")
+  pprDS_victimas_agrupados_fill <- setColorFill(pprDS_victimas_agrupados, "Edad")
   
   # Grafico de linea
-  output$barPlot_npprDS_victimas_agrupados <- renderPlotly({
+  output$barPlot_pprDS_victimas_agrupados <- renderPlotly({
     # Verificar si hay opciones seleccionadas en cada grupo
     # Verificar si hay opciones seleccionadas en cada grupo
-    has_edad <- length(input$checkGroup_npprDS_victimas_agrupados_edad) > 0
-    has_año <- length(input$checkGroup_npprDS_victimas_agrupados_año) > 0
-    has_sexo <- length(input$checkGroup_npprDS_victimas_agrupados_sexo) > 0
+    has_edad <- length(input$checkGroup_pprDS_victimas_agrupados_edad) > 0
+    has_año <- length(input$checkGroup_pprDS_victimas_agrupados_año) > 0
+    has_sexo <- length(input$checkGroup_pprDS_victimas_agrupados_sexo) > 0
     
     # Crear mensaje si faltan opciones seleccionadas
     if (!has_edad || !has_año || !has_sexo) {
@@ -2966,13 +2966,13 @@ server <- function(input, output, session) {
     } else {
       # Si todas las opciones están seleccionadas, crear la gráfica
       
-      p <- renderBarPlot_facets(npprDS_victimas_agrupados_filt, x = "Año", y = "Casos", fill = "Edad",
+      p <- renderBarPlot_facets(pprDS_victimas_agrupados_filt, x = "Año", y = "Casos", fill = "Edad",
                                 xlab = "Año", ylab = "Cantidad de víctimas", fillLab = "Edad",
-                                colorFill = npprDS_victimas_agrupados_fill,
+                                colorFill = pprDS_victimas_agrupados_fill,
                                 emptyMessage = HTML("Seleccione Grupo(s) de Edad, Sexo y Año(s) que desea visualizar"),barWidth = 0, xGap = 0)
       #Altura predeterminada para la grafica.
       plot_height = 500
-      numPlots = length(input$checkGroup_npprDS_victimas_agrupados_sexo)
+      numPlots = length(input$checkGroup_pprDS_victimas_agrupados_sexo)
       #Altura predeterminada para la grafica.
       total_height = plotHeight(plot_height, numPlots)
       p <- p + facet_wrap(~Sexo, ncol = 2)+
@@ -2984,24 +2984,24 @@ server <- function(input, output, session) {
     }
 
     # Crear la gráfica vacía con mensaje
-    empty_plot <- create_empty_plot_with_message(data = npprDS_victimas_agrupados_filt, x = "Año", y = "Casos", fill = " ",
+    empty_plot <- create_empty_plot_with_message(data = pprDS_victimas_agrupados_filt, x = "Año", y = "Casos", fill = " ",
                                                  xlab = "Año", ylab = "Número de Casos", message)
     convert_to_plotly(empty_plot, tooltip = "text")
   })
   
   
   #Titulo de la Grafica
-  output$plot_title_npprDS_victimas_agrupados <- renderUI({
+  output$plot_title_pprDS_victimas_agrupados <- renderUI({
     title <- "Total de casos de delitos sexuales por sexo de las VICTIMAS y categoría de edad"
   })
   
   
   # Grafico de linea
-  output$barPlot_npprDS_ofensores_agrupados <- renderPlotly({
+  output$barPlot_pprDS_ofensores_agrupados <- renderPlotly({
     # Verificar si hay opciones seleccionadas en cada grupo
-    has_edad <- length(input$checkGroup_npprDS_victimas_agrupados_edad) > 0
-    has_año <- length(input$checkGroup_npprDS_victimas_agrupados_año) > 0
-    has_sexo <- length(input$checkGroup_npprDS_victimas_agrupados_sexo) > 0
+    has_edad <- length(input$checkGroup_pprDS_victimas_agrupados_edad) > 0
+    has_año <- length(input$checkGroup_pprDS_victimas_agrupados_año) > 0
+    has_sexo <- length(input$checkGroup_pprDS_victimas_agrupados_sexo) > 0
     
     # Crear mensaje si faltan opciones seleccionadas
     if (!has_edad || !has_año || !has_sexo) {
@@ -3009,13 +3009,13 @@ server <- function(input, output, session) {
     } else {
       # Si todas las opciones están seleccionadas, crear la gráfica
       
-      p <- renderBarPlot_facets(npprDS_ofensores_agrupados_filt, x = "Año", y = "Casos", fill = "Edad",
+      p <- renderBarPlot_facets(pprDS_ofensores_agrupados_filt, x = "Año", y = "Casos", fill = "Edad",
                                 xlab = "Año", ylab = "Cantidad de ofensores", fillLab = "Edad",
-                                colorFill = npprDS_victimas_agrupados_fill,
+                                colorFill = pprDS_victimas_agrupados_fill,
                                 emptyMessage = HTML("Seleccione Grupo(s) de Edad, Sexo y Año(s) que desea visualizar"),barWidth = 0, xGap = 0)
       #Altura predeterminada para la grafica.
       plot_height = 500
-      numPlots = length(input$checkGroup_npprDS_victimas_agrupados_sexo)
+      numPlots = length(input$checkGroup_pprDS_victimas_agrupados_sexo)
       #Altura predeterminada para la grafica.
       total_height = plotHeight(plot_height, numPlots)
       p <- p + facet_wrap(~Sexo, ncol = 2)+
@@ -3027,26 +3027,26 @@ server <- function(input, output, session) {
     }
     
     # Crear la gráfica vacía con mensaje
-    empty_plot <- create_empty_plot_with_message(data = npprDS_ofensores_agrupados_filt, x = "Año", y = "Casos", fill = " ",
+    empty_plot <- create_empty_plot_with_message(data = pprDS_ofensores_agrupados_filt, x = "Año", y = "Casos", fill = " ",
                                                  xlab = "Año", ylab = "Número de Casos", message)
     convert_to_plotly(empty_plot, tooltip = "text")
   })
   
   
   #Titulo de la Grafica
-  output$plot_title_npprDS_ofensores_agrupados <- renderUI({
+  output$plot_title_pprDS_ofensores_agrupados <- renderUI({
     title <- "Total de casos de delitos sexuales por sexo de los OFENSORES y categoría de edad"
   })
   
   # Data Table 
   # Con Server = FALSE, todos los datos se envían al cliente, mientras que solo los datos mostrados se envían al navegador con server = TRUE.
-  output$dataTable_npprDS_victimas_agrupados <- renderDT(server = FALSE, {
-    renderDataTable(npprDS_victimas_agrupados_filt(), "Datos: Delitos Sexuales")
+  output$dataTable_pprDS_victimas_agrupados <- renderDT(server = FALSE, {
+    renderDataTable(pprDS_victimas_agrupados_filt(), "Datos: Delitos Sexuales")
   })
   
   # Crear Card con Fuentes
-  output$dataTableUI_npprDS_victimas_agrupados  <- renderUI({
-    if (input$showTable_npprDS_victimas_agrupados) {
+  output$dataTableUI_pprDS_victimas_agrupados  <- renderUI({
+    if (input$showTable_pprDS_victimas_agrupados) {
       tags$div(
         class = "card",
         style = "padding: 10px; width: 98%; margin: 10px auto; border: 1px solid #ddd; border-radius: 5px; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);",  # Usar margin: 10px auto para centrar el card
@@ -3056,7 +3056,7 @@ server <- function(input, output, session) {
           style = "padding: 5px; width: 98%; display: flex; justify-content: center;", 
           div(
             style = "width: 98%; max-width: 800px; overflow-x: auto;",  
-            DTOutput("dataTable_npprDS_victimas_agrupados")
+            DTOutput("dataTable_pprDS_victimas_agrupados")
           )
         )
       )
@@ -3064,37 +3064,37 @@ server <- function(input, output, session) {
   })
   
   
-  #### Tab con datos de victimas y agresores de delitos sexuales por sexo (npprDS_relacion) ####
+  #### Tab con datos de victimas y agresores de delitos sexuales por sexo (pprDS_relacion) ####
   # Filtrar el conjunto de datos según los valores seleccionados de region, tipo de relacion y año 
-  npprDS_relacion_filt <- reactive({
-    filter(npprDS_relacion,
-           Año %in% input$checkGroup_npprDS_relacion_año,
-           Relación %in% input$checkGroup_npprDS_relacion_relacion,
-           Región %in% input$checkGroup_npprDS_relacion_region)
+  pprDS_relacion_filt <- reactive({
+    filter(pprDS_relacion,
+           Año %in% input$checkGroup_pprDS_relacion_año,
+           Relación %in% input$checkGroup_pprDS_relacion_relacion,
+           Región %in% input$checkGroup_pprDS_relacion_region)
   })
   
-  npprDS_relacion_total <- npprDS_relacion %>%
+  pprDS_relacion_total <- pprDS_relacion %>%
     group_by(Año, Relación) %>%
     summarise(Casos = sum(Casos, na.rm = TRUE)) %>%
     ungroup()
   
-  npprDS_relacion_filt_total <- reactive({
-    filter(npprDS_relacion_total,
-           Año %in% input$checkGroup_npprDS_relacion_año,
-           Relación %in% input$checkGroup_npprDS_relacion_relacion
+  pprDS_relacion_filt_total <- reactive({
+    filter(pprDS_relacion_total,
+           Año %in% input$checkGroup_pprDS_relacion_año,
+           Relación %in% input$checkGroup_pprDS_relacion_relacion
     )
   })
   
   
   ### funcion para el boton de deseleccionar/seleccionar el grupo de edad
-  observeEvent(input$deselectAll_npprDS_relacion_relacion, {
-    updateCheckboxGroup(session, "checkGroup_npprDS_relacion_relacion", input, npprDS_relacion$Relación)
+  observeEvent(input$deselectAll_pprDS_relacion_relacion, {
+    updateCheckboxGroup(session, "checkGroup_pprDS_relacion_relacion", input, pprDS_relacion$Relación)
   })
   
   observe({
-    inputId <- "checkGroup_npprDS_relacion_relacion"
-    buttonId <- "deselectAll_npprDS_relacion_relacion"
-    all_choices <- levels(npprDS_relacion$Relación)
+    inputId <- "checkGroup_pprDS_relacion_relacion"
+    buttonId <- "deselectAll_pprDS_relacion_relacion"
+    all_choices <- levels(pprDS_relacion$Relación)
     selected <- input[[inputId]]
     
     is_all_selected <- !is.null(selected) && setequal(selected, all_choices)
@@ -3107,14 +3107,14 @@ server <- function(input, output, session) {
   })
   
   ### funcion para el boton de deseleccionar/seleccionar del botón de año
-  observeEvent(input$deselectAll_npprDS_relacion_año, {
-    updateCheckboxGroup(session, "checkGroup_npprDS_relacion_año", input, npprDS_relacion$Año)
+  observeEvent(input$deselectAll_pprDS_relacion_año, {
+    updateCheckboxGroup(session, "checkGroup_pprDS_relacion_año", input, pprDS_relacion$Año)
   })
   
   observe({
-    inputId <- "checkGroup_npprDS_relacion_año"
-    buttonId <- "deselectAll_npprDS_relacion_año"
-    all_choices <- levels(npprDS_relacion$Año)
+    inputId <- "checkGroup_pprDS_relacion_año"
+    buttonId <- "deselectAll_pprDS_relacion_año"
+    all_choices <- levels(pprDS_relacion$Año)
     selected <- input[[inputId]]
     
     is_all_selected <- !is.null(selected) && setequal(selected, all_choices)
@@ -3127,14 +3127,14 @@ server <- function(input, output, session) {
   })
   
   ### funcion para el boton de deseleccionar/seleccionar el sexo 
-  observeEvent(input$deselectAll_npprDS_relacion_region, {
-    updateCheckboxGroup(session, "checkGroup_npprDS_relacion_region", input, npprDS_relacion$Región)
+  observeEvent(input$deselectAll_pprDS_relacion_region, {
+    updateCheckboxGroup(session, "checkGroup_pprDS_relacion_region", input, pprDS_relacion$Región)
   })
   
   observe({
-    inputId <- "checkGroup_npprDS_relacion_region"
-    buttonId <- "deselectAll_npprDS_relacion_region"
-    all_choices <- levels(npprDS_relacion$Región)
+    inputId <- "checkGroup_pprDS_relacion_region"
+    buttonId <- "deselectAll_pprDS_relacion_region"
+    all_choices <- levels(pprDS_relacion$Región)
     selected <- input[[inputId]]
     
     is_all_selected <- !is.null(selected) && setequal(selected, all_choices)
@@ -3147,23 +3147,23 @@ server <- function(input, output, session) {
   })
   
   # Colores del status
-  npprDS_relacion_fill <- setColorFill(npprDS_relacion, "Relación")
+  pprDS_relacion_fill <- setColorFill(pprDS_relacion, "Relación")
   
   # Grafico de barras
-  output$barPlot_npprDS_relacion <- renderPlotly({
+  output$barPlot_pprDS_relacion <- renderPlotly({
     # Verificar si hay opciones seleccionadas en cada grupo
-    has_año <- length(input$checkGroup_npprDS_relacion_año) > 0
-    has_relacion <- length(input$checkGroup_npprDS_relacion_relacion) > 0
-    has_region <- length(input$checkGroup_npprDS_relacion_region) > 0
+    has_año <- length(input$checkGroup_pprDS_relacion_año) > 0
+    has_relacion <- length(input$checkGroup_pprDS_relacion_relacion) > 0
+    has_region <- length(input$checkGroup_pprDS_relacion_region) > 0
     
     
     # Si faltan selecciones necesarias
     if (!has_año || !has_relacion) {
       message <- HTML("Seleccione Tipo(s) de Relación \n y Año(s) a visualizar")
-      empty_plot <- create_empty_plot_with_message(npprDS_relacion_filt, x = "Año", y = "Casos", fill = "Relación",
+      empty_plot <- create_empty_plot_with_message(pprDS_relacion_filt, x = "Año", y = "Casos", fill = "Relación",
                                                    xlab = "Año", ylab = "Casos", message)
       #Titulo de la Grafica
-      output$plot_title_npprDS_relacion <- renderUI({
+      output$plot_title_pprDS_relacion <- renderUI({
         title <- "Total de casos de delitos sexuales por tipo de relación ofensor/víctima"
       })
       
@@ -3172,37 +3172,37 @@ server <- function(input, output, session) {
     
     # Si NO hay región seleccionada, usar el dataset agregado
     if (!has_region) {
-      p <- renderBarPlot_facets(npprDS_relacion_filt_total, x = "Año", y = "Casos", fill = "Relación",
+      p <- renderBarPlot_facets(pprDS_relacion_filt_total, x = "Año", y = "Casos", fill = "Relación",
                                 xlab = "Año", ylab = "Casos", fillLab = "Relación",
-                                colorFill = npprDS_relacion_fill,
+                                colorFill = pprDS_relacion_fill,
                                 emptyMessage = HTML("Seleccione Región, Tipo(s) de Relación \n y Año(s) a visualizar"))
       
       #Titulo de la Grafica
-      output$plot_title_npprDS_relacion <- renderUI({
+      output$plot_title_pprDS_relacion <- renderUI({
         title <- "Total de casos de delitos sexuales según tipo de relación ofensor/víctima"
       })
       
       # Data Table
       # Con Server = FALSE, todos los datos se envían al cliente, mientras que solo los datos mostrados se envían al navegador con server = TRUE.
-      output$dataTable_npprDS_relacion <- renderDT(server = FALSE, {
-        renderDataTable(npprDS_relacion_filt_total(), "Datos: Delitos Sexuales según tipo de relación ofensor/víctima")
+      output$dataTable_pprDS_relacion <- renderDT(server = FALSE, {
+        renderDataTable(pprDS_relacion_filt_total(), "Datos: Delitos Sexuales según tipo de relación ofensor/víctima")
       })
       
       return(convert_to_plotly(p, tooltip = "text")%>% layout(height = 450))
     }
     
     #Titulo de la Grafica
-    output$plot_title_npprDS_relacion <- renderUI({
+    output$plot_title_pprDS_relacion <- renderUI({
       title <- "Total de casos de delitos sexuales según región y tipo de relación ofensor/víctima"
     })
     
-    p <- renderBarPlot_facets(npprDS_relacion_filt, x = "Año", y = "Casos", fill = "Relación",
+    p <- renderBarPlot_facets(pprDS_relacion_filt, x = "Año", y = "Casos", fill = "Relación",
                               xlab = "Año", ylab = "Casos", fillLab = "Relación",
-                              colorFill = npprDS_relacion_fill,
+                              colorFill = pprDS_relacion_fill,
                               emptyMessage = HTML("Seleccione Región, Tipo(s) de Relación \n y Año(s) a visualizar"))
     #Altura predeterminada para la grafica.
     plot_height = 500
-    numPlots = length(input$checkGroup_npprDS_relacion_region)
+    numPlots = length(input$checkGroup_pprDS_relacion_region)
     #Llamado a la funcion calcPlotHeight para calcular la altura basado en el numero de filas.
     total_height = plotHeight(plot_height, numPlots)
     p <- p + facet_wrap(~Región, ncol = 2) +
@@ -3212,8 +3212,8 @@ server <- function(input, output, session) {
     
     # Data Table
     # Con Server = FALSE, todos los datos se envían al cliente, mientras que solo los datos mostrados se envían al navegador con server = TRUE.
-    output$dataTable_npprDS_relacion <- renderDT(server = FALSE, {
-      renderDataTable(npprDS_relacion_filt(), "Datos: Delitos Sexuales según tipo de relación ofensor/víctima")
+    output$dataTable_pprDS_relacion <- renderDT(server = FALSE, {
+      renderDataTable(pprDS_relacion_filt(), "Datos: Delitos Sexuales según tipo de relación ofensor/víctima")
     })
     
     return(p)
@@ -3222,8 +3222,8 @@ server <- function(input, output, session) {
   
   
   # Texto explicativo dinámico
-  output$texto_npprDS_relacion <- renderUI({
-    regiones <- input$checkGroup_npprDS_relacion_region
+  output$texto_pprDS_relacion <- renderUI({
+    regiones <- input$checkGroup_pprDS_relacion_region
     if (is.null(regiones) || length(regiones) == 0) {
       HTML(
         "<p style='font-size: 16px;padding: 0px;'>
@@ -3248,8 +3248,8 @@ server <- function(input, output, session) {
   
   
   # Crear Card con Fuentes
-  output$dataTableUI_npprDS_relacion  <- renderUI({
-    if (input$showTable_npprDS_relacion) {
+  output$dataTableUI_pprDS_relacion  <- renderUI({
+    if (input$showTable_pprDS_relacion) {
       tags$div(
         class = "card",
         style = "padding: 10px; width: 98%; margin: 10px auto; border: 1px solid #ddd; border-radius: 5px; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);",  # Usar margin: 10px auto para centrar el card
@@ -3259,7 +3259,7 @@ server <- function(input, output, session) {
           style = "padding: 5px; width: 98%; display: flex; justify-content: center;", 
           div(
             style = "width: 98%; max-width: 800px; overflow-x: auto;",  
-            DTOutput("dataTable_npprDS_relacion")
+            DTOutput("dataTable_pprDS_relacion")
           )
         )
       )
@@ -3268,24 +3268,24 @@ server <- function(input, output, session) {
   
   
   
-  #### Tab con datos de victimas de delitos sexuales por sexo y tipo de delito (npprDS_tiposdelitos) ####
+  #### Tab con datos de victimas de delitos sexuales por sexo y tipo de delito (pprDS_tiposdelitos) ####
   # Filtrar el conjunto de datos según los valores seleccionados de sexo, tipo de delito y año 
-  npprDS_tiposdelitos_filt <- reactive({
-    filter(npprDS_tiposdelitos,
-           Año %in% input$checkGroup_npprDS_tiposdelitos_año,
-           Delitos %in% input$checkGroup_npprDS_tiposdelitos_delito,
-           Sexo %in% input$checkGroup_npprDS_tiposdelitos_sexo)
+  pprDS_tiposdelitos_filt <- reactive({
+    filter(pprDS_tiposdelitos,
+           Año %in% input$checkGroup_pprDS_tiposdelitos_año,
+           Delitos %in% input$checkGroup_pprDS_tiposdelitos_delito,
+           Sexo %in% input$checkGroup_pprDS_tiposdelitos_sexo)
   })
   
   ### funcion para el boton de deseleccionar/seleccionar el tipo de delito
-  observeEvent(input$deselectAll_npprDS_tiposdelitos_delito, {
-    updateCheckboxGroup(session, "checkGroup_npprDS_tiposdelitos_delito", input, npprDS_tiposdelitos$Delitos)
+  observeEvent(input$deselectAll_pprDS_tiposdelitos_delito, {
+    updateCheckboxGroup(session, "checkGroup_pprDS_tiposdelitos_delito", input, pprDS_tiposdelitos$Delitos)
   })
   
   observe({
-    inputId <- "checkGroup_npprDS_tiposdelitos_delito"
-    buttonId <- "deselectAll_npprDS_tiposdelitos_delito"
-    all_choices <- levels(npprDS_tiposdelitos$Delitos)
+    inputId <- "checkGroup_pprDS_tiposdelitos_delito"
+    buttonId <- "deselectAll_pprDS_tiposdelitos_delito"
+    all_choices <- levels(pprDS_tiposdelitos$Delitos)
     selected <- input[[inputId]]
     
     is_all_selected <- !is.null(selected) && setequal(selected, all_choices)
@@ -3298,14 +3298,14 @@ server <- function(input, output, session) {
   })
   
   ### funcion para el boton de deseleccionar/seleccionar del botón de año
-  observeEvent(input$deselectAll_npprDS_tiposdelitos_año, {
-    updateCheckboxGroup(session, "checkGroup_npprDS_tiposdelitos_año", input, npprDS_tiposdelitos$Año)
+  observeEvent(input$deselectAll_pprDS_tiposdelitos_año, {
+    updateCheckboxGroup(session, "checkGroup_pprDS_tiposdelitos_año", input, pprDS_tiposdelitos$Año)
   })
   
   observe({
-    inputId <- "checkGroup_npprDS_tiposdelitos_año"
-    buttonId <- "deselectAll_npprDS_tiposdelitos_año"
-    all_choices <- levels(npprDS_tiposdelitos$Año)
+    inputId <- "checkGroup_pprDS_tiposdelitos_año"
+    buttonId <- "deselectAll_pprDS_tiposdelitos_año"
+    all_choices <- levels(pprDS_tiposdelitos$Año)
     selected <- input[[inputId]]
     
     is_all_selected <- !is.null(selected) && setequal(selected, all_choices)
@@ -3318,14 +3318,14 @@ server <- function(input, output, session) {
   })
   
   ### funcion para el boton de deseleccionar/seleccionar el sexo
-  observeEvent(input$deselectAll_npprDS_tiposdelitos_sexo, {
-    updateCheckboxGroup(session, "checkGroup_npprDS_tiposdelitos_sexo", input, npprDS_tiposdelitos$Sexo)
+  observeEvent(input$deselectAll_pprDS_tiposdelitos_sexo, {
+    updateCheckboxGroup(session, "checkGroup_pprDS_tiposdelitos_sexo", input, pprDS_tiposdelitos$Sexo)
   })
   
   observe({
-    inputId <- "checkGroup_npprDS_tiposdelitos_sexo"
-    buttonId <- "deselectAll_npprDS_tiposdelitos_sexo"
-    all_choices <- levels(npprDS_tiposdelitos$Sexo)
+    inputId <- "checkGroup_pprDS_tiposdelitos_sexo"
+    buttonId <- "deselectAll_pprDS_tiposdelitos_sexo"
+    all_choices <- levels(pprDS_tiposdelitos$Sexo)
     selected <- input[[inputId]]
     
     is_all_selected <- !is.null(selected) && setequal(selected, all_choices)
@@ -3338,27 +3338,27 @@ server <- function(input, output, session) {
   })
   
   # Colores del status
-  npprDS_tiposdelitos_fill <- setColorFill(npprDS_tiposdelitos, "Delitos")
+  pprDS_tiposdelitos_fill <- setColorFill(pprDS_tiposdelitos, "Delitos")
   
   # Grafico de barras totales
-  output$barPlot_npprDS_tiposdelitos <- renderPlotly({
+  output$barPlot_pprDS_tiposdelitos <- renderPlotly({
     # Verificar si hay opciones seleccionadas en cada grupo
-    has_año <- length(input$checkGroup_npprDS_tiposdelitos_año) > 0
-    has_sexo <- length(input$checkGroup_npprDS_tiposdelitos_sexo) > 0
-    has_delito <- length(input$checkGroup_npprDS_tiposdelitos_delito) > 0
+    has_año <- length(input$checkGroup_pprDS_tiposdelitos_año) > 0
+    has_sexo <- length(input$checkGroup_pprDS_tiposdelitos_sexo) > 0
+    has_delito <- length(input$checkGroup_pprDS_tiposdelitos_delito) > 0
     
     # Crear mensaje si faltan opciones seleccionadas
     if (!has_año || !has_sexo || !has_delito) {
       message <- HTML("Seleccione Sexo, Delito(s) y Año(s) a visualizar")
     } else {
       # Si todas las opciones están seleccionadas, crear la gráfica
-      p <- renderBarPlot_facets(npprDS_tiposdelitos_filt, x = "Año", y = "Casos", fill = "Delitos",
+      p <- renderBarPlot_facets(pprDS_tiposdelitos_filt, x = "Año", y = "Casos", fill = "Delitos",
                                 xlab = "Año", ylab = "Casos", fillLab = "Delitos",
-                                colorFill = npprDS_tiposdelitos_fill,
+                                colorFill = pprDS_tiposdelitos_fill,
                                 emptyMessage = HTML("Seleccione Sexo, Delito(s) y Año(s) a visualizar"),barWidth = 0, xGap = 0)
       #Altura predeterminada para la grafica.
       plot_height = 500
-      numPlots = length(input$checkGroup_npprDS_sexo)
+      numPlots = length(input$checkGroup_pprDS_sexo)
       #Altura predeterminada para la grafica.
       total_height = plotHeight(plot_height, numPlots)
       p <- p + facet_wrap(~Sexo, ncol = 2)+
@@ -3370,26 +3370,26 @@ server <- function(input, output, session) {
     }
     
     # Crear la gráfica vacía con mensaje
-    empty_plot <- create_empty_plot_with_message(data = npprDS_tiposdelitos_filt, x = "Año", y = "Casos", fill = "Delitos",
+    empty_plot <- create_empty_plot_with_message(data = pprDS_tiposdelitos_filt, x = "Año", y = "Casos", fill = "Delitos",
                                                  xlab = "Año", ylab = "Casos", message)
     convert_to_plotly(empty_plot, tooltip = "text")
   })
   
   #Titulo de la Grafica
-  output$plot_title_npprDS_tiposdelitos <- renderUI({
+  output$plot_title_pprDS_tiposdelitos <- renderUI({
     title <- "Total de casos de delitos sexuales por sexo de las victimas y tipo de delito"
   })
   
   
   # Data Table 
   # Con Server = FALSE, todos los datos se envían al cliente, mientras que solo los datos mostrados se envían al navegador con server = TRUE.
-  output$dataTable_npprDS_tiposdelitos <- renderDT(server = FALSE, {
-    renderDataTable(npprDS_tiposdelitos_filt(), "Datos: Delitos Sexuales")
+  output$dataTable_pprDS_tiposdelitos <- renderDT(server = FALSE, {
+    renderDataTable(pprDS_tiposdelitos_filt(), "Datos: Delitos Sexuales")
   })
   
   # Crear Card con Fuentes
-  output$dataTableUI_npprDS_tiposdelitos  <- renderUI({
-    if (input$showTable_npprDS_tiposdelitos) {
+  output$dataTableUI_pprDS_tiposdelitos  <- renderUI({
+    if (input$showTable_pprDS_tiposdelitos) {
       tags$div(
         class = "card",
         style = "padding: 10px; width: 98%; margin: 10px auto; border: 1px solid #ddd; border-radius: 5px; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);",  # Usar margin: 10px auto para centrar el card
@@ -3399,7 +3399,7 @@ server <- function(input, output, session) {
           style = "padding: 5px; width: 98%; display: flex; justify-content: center;", 
           div(
             style = "width: 98%; max-width: 800px; overflow-x: auto;",  
-            DTOutput("dataTable_npprDS_tiposdelitos")
+            DTOutput("dataTable_pprDS_tiposdelitos")
           )
         )
       )
@@ -6627,26 +6627,26 @@ server <- function(input, output, session) {
   
   
   #####################################################################
-  ########## Tab del Centro de Ayuda a Víctimas de Violación ##########
+  ########## Tab del Instituto de Ciencias Forenses ##########
   #####################################################################
   #### (safekitsDF) ####
   
   # Filtrar el conjunto de datos según los valores seleccionados del año y el estado de la querella
   safekitsDF_filt <- reactive({
     filter(safekitsDF,
-           Año %in% input$checkGroup_cavv_safekitsDF_Año,
-           Kits %in% input$checkGroup_cavv_safekitsDF_Kits
+           Año %in% input$checkGroup_icf_safekitsDF_Año,
+           Kits %in% input$checkGroup_icf_safekitsDF_Kits
     )
   })
   
   ### funcion para el botón de deseleccionar/seleccionar el año
-  observeEvent(input$deselectAll_cavv_safekitsDF_Año, {
-    updateCheckboxGroup(session, "checkGroup_cavv_safekitsDF_Año", input, safekitsDF$Año)
+  observeEvent(input$deselectAll_icf_safekitsDF_Año, {
+    updateCheckboxGroup(session, "checkGroup_icf_safekitsDF_Año", input, safekitsDF$Año)
   })
   
   observe({
-    inputId <- "checkGroup_cavv_safekitsDF_Año"
-    buttonId <- "deselectAll_cavv_safekitsDF_Año"
+    inputId <- "checkGroup_icf_safekitsDF_Año"
+    buttonId <- "deselectAll_icf_safekitsDF_Año"
     all_choices <- levels(safekitsDF$Año)
     selected <- input[[inputId]]
     
@@ -6660,13 +6660,13 @@ server <- function(input, output, session) {
   })
   
   ### funcion para el botón de deseleccionar/seleccionar el estado de querella
-  observeEvent(input$deselectAll_cavv_safekitsDF_Kits, {
-    updateCheckboxGroup(session, "checkGroup_cavv_safekitsDF_Kits", input, safekitsDF$Kits)
+  observeEvent(input$deselectAll_icf_safekitsDF_Kits, {
+    updateCheckboxGroup(session, "checkGroup_icf_safekitsDF_Kits", input, safekitsDF$Kits)
   })
   
   observe({
-    inputId <- "checkGroup_cavv_safekitsDF_Kits"
-    buttonId <- "deselectAll_cavv_safekitsDF_Kits"
+    inputId <- "checkGroup_icf_safekitsDF_Kits"
+    buttonId <- "deselectAll_icf_safekitsDF_Kits"
     all_choices <- levels(safekitsDF$Kits)
     selected <- input[[inputId]]
     
@@ -6692,8 +6692,8 @@ server <- function(input, output, session) {
   # Grafico de barras
   output$barPlot_safekitsDF <- renderPlotly({
     # Verificar si hay opciones seleccionadas en cada grupo
-    has_año <- length(input$checkGroup_cavv_safekitsDF_Año) > 0
-    has_kits <- length(input$checkGroup_cavv_safekitsDF_Kits) > 0
+    has_año <- length(input$checkGroup_icf_safekitsDF_Año) > 0
+    has_kits <- length(input$checkGroup_icf_safekitsDF_Kits) > 0
 
     
     # Crear mensaje si faltan opciones seleccionadas
@@ -6760,19 +6760,19 @@ server <- function(input, output, session) {
   # Filtrar el conjunto de datos según los valores seleccionados del año y el estado de la querella
   safekitsDF_edades_filt <- reactive({
     filter(safekitsDF_edades,
-           Año %in% input$checkGroup_cavv_safekitsDF_edades_Año,
-           Categoria %in% input$checkGroup_cavv_safekitsDF_edades_Categoria
+           Año %in% input$checkGroup_icf_safekitsDF_edades_Año,
+           Categoria %in% input$checkGroup_icf_safekitsDF_edades_Categoria
     )
   })
   
   ### funcion para el botón de deseleccionar/seleccionar el año
-  observeEvent(input$deselectAll_cavv_safekitsDF_edades_Año, {
-    updateCheckboxGroup(session, "checkGroup_cavv_safekitsDF_edades_Año", input, safekitsDF_edades$Año)
+  observeEvent(input$deselectAll_icf_safekitsDF_edades_Año, {
+    updateCheckboxGroup(session, "checkGroup_icf_safekitsDF_edades_Año", input, safekitsDF_edades$Año)
   })
   
   observe({
-    inputId <- "checkGroup_cavv_safekitsDF_edades_Año"
-    buttonId <- "deselectAll_cavv_safekitsDF_edades_Año"
+    inputId <- "checkGroup_icf_safekitsDF_edades_Año"
+    buttonId <- "deselectAll_icf_safekitsDF_edades_Año"
     all_choices <- levels(safekitsDF_edades$Año)
     selected <- input[[inputId]]
     
@@ -6786,13 +6786,13 @@ server <- function(input, output, session) {
   })
   
   ### funcion para el botón de deseleccionar/seleccionar el estado de querella
-  observeEvent(input$deselectAll_cavv_safekitsDF_edades_Categoria, {
-    updateCheckboxGroup(session, "checkGroup_cavv_safekitsDF_edades_Categoria", input, safekitsDF_edades$Categoria)
+  observeEvent(input$deselectAll_icf_safekitsDF_edades_Categoria, {
+    updateCheckboxGroup(session, "checkGroup_icf_safekitsDF_edades_Categoria", input, safekitsDF_edades$Categoria)
   })
   
   observe({
-    inputId <- "checkGroup_cavv_safekitsDF_edades_Categoria"
-    buttonId <- "deselectAll_cavv_safekitsDF_edades_Categoria"
+    inputId <- "checkGroup_icf_safekitsDF_edades_Categoria"
+    buttonId <- "deselectAll_icf_safekitsDF_edades_Categoria"
     all_choices <- levels(safekitsDF_edades$Categoria)
     selected <- input[[inputId]]
     
@@ -6818,8 +6818,8 @@ server <- function(input, output, session) {
   # Grafico de barras
   output$barPlot_safekitsDF_edades <- renderPlotly({
     # Verificar si hay opciones seleccionadas en cada grupo
-    has_año <- length(input$checkGroup_cavv_safekitsDF_edades_Año) > 0
-    has_categoria <- length(input$checkGroup_cavv_safekitsDF_edades_Categoria) > 0
+    has_año <- length(input$checkGroup_icf_safekitsDF_edades_Año) > 0
+    has_categoria <- length(input$checkGroup_icf_safekitsDF_edades_Categoria) > 0
     
     
     # Crear mensaje si faltan opciones seleccionadas
@@ -6887,19 +6887,19 @@ server <- function(input, output, session) {
   # Filtrar el conjunto de datos según los valores seleccionados del año y el estado de la querella
   safekitsDF_analizados_filt <- reactive({
     filter(safekitsDF_analizados,
-           Año %in% input$checkGroup_cavv_safekitsDF_analizados_Año,
-           Laboratorio %in% input$checkGroup_cavv_safekitsDF_analizados_Laboratorio
+           Año %in% input$checkGroup_icf_safekitsDF_analizados_Año,
+           Laboratorio %in% input$checkGroup_icf_safekitsDF_analizados_Laboratorio
     )
   })
   
   ### funcion para el botón de deseleccionar/seleccionar el año
-  observeEvent(input$deselectAll_cavv_safekitsDF_analizados_Año, {
-    updateCheckboxGroup(session, "checkGroup_cavv_safekitsDF_analizados_Año", input, safekitsDF_analizados$Año)
+  observeEvent(input$deselectAll_icf_safekitsDF_analizados_Año, {
+    updateCheckboxGroup(session, "checkGroup_icf_safekitsDF_analizados_Año", input, safekitsDF_analizados$Año)
   })
   
   observe({
-    inputId <- "checkGroup_cavv_safekitsDF_analizados_Año"
-    buttonId <- "deselectAll_cavv_safekitsDF_analizados_Año"
+    inputId <- "checkGroup_icf_safekitsDF_analizados_Año"
+    buttonId <- "deselectAll_icf_safekitsDF_analizados_Año"
     all_choices <- levels(safekitsDF_analizados$Año)
     selected <- input[[inputId]]
     
@@ -6913,13 +6913,13 @@ server <- function(input, output, session) {
   })
   
   ### funcion para el botón de deseleccionar/seleccionar el estado de querella
-  observeEvent(input$deselectAll_cavv_safekitsDF_analizados_Laboratorio, {
-    updateCheckboxGroup(session, "checkGroup_cavv_safekitsDF_analizados_Laboratorio", input, safekitsDF_analizados$Laboratorio)
+  observeEvent(input$deselectAll_icf_safekitsDF_analizados_Laboratorio, {
+    updateCheckboxGroup(session, "checkGroup_icf_safekitsDF_analizados_Laboratorio", input, safekitsDF_analizados$Laboratorio)
   })
   
   observe({
-    inputId <- "checkGroup_cavv_safekitsDF_analizados_Laboratorio"
-    buttonId <- "deselectAll_cavv_safekitsDF_analizados_Laboratorio"
+    inputId <- "checkGroup_icf_safekitsDF_analizados_Laboratorio"
+    buttonId <- "deselectAll_icf_safekitsDF_analizados_Laboratorio"
     all_choices <- levels(safekitsDF_analizados$Laboratorio)
     selected <- input[[inputId]]
     
@@ -6939,8 +6939,8 @@ server <- function(input, output, session) {
   # Grafico de barras
   output$barPlot_safekitsDF_analizados <- renderPlotly({
     # Verificar si hay opciones seleccionadas en cada grupo
-    has_año <- length(input$checkGroup_cavv_safekitsDF_analizados_Año) > 0
-    has_lab <- length(input$checkGroup_cavv_safekitsDF_analizados_Laboratorio) > 0
+    has_año <- length(input$checkGroup_icf_safekitsDF_analizados_Año) > 0
+    has_lab <- length(input$checkGroup_icf_safekitsDF_analizados_Laboratorio) > 0
     
     
     # Crear mensaje si faltan opciones seleccionadas
@@ -6999,47 +6999,47 @@ server <- function(input, output, session) {
     }
   })
   
-  #### Tab del Mapa de SAFE Kits recibidos por region policiaca (mapa_cavv) ####
+  #### Tab del Mapa de SAFE Kits recibidos por region policiaca (mapa_icf) ####
   
   # Filtrar el conjunto de datos según el año, delito o distrito seleccionado
-  mapaCAVV_filt <- reactive({
-    filter(mapa_cavv, 
-           Año %in% input$select_mapaCAVV_año)
+  mapaICF_filt <- reactive({
+    filter(mapa_icf, 
+           Año %in% input$select_mapaICF_año)
   })
   
   # funcion para el boton de deseleccionar/seleccionar el año
-  observeEvent(input$deselectAll_mapaCAVV_año, {
-    updateCheckboxGroup(session, "checkGroup_mapaCAVV_año", input, mapa_cavv$Año)
+  observeEvent(input$deselectAll_mapaICF_año, {
+    updateCheckboxGroup(session, "checkGroup_mapaICF_año", input, mapa_icf$Año)
   })
   
 
   # Renderizar el mapa con Leaflet
-  output$map_mapaCAVV <- renderLeaflet({
-    data <- mapaCAVV_filt()
+  output$map_mapaICF <- renderLeaflet({
+    data <- mapaICF_filt()
     renderMap_ICF(data, value_col = "Cantidad",
               value_col_region = "Región",
               map_zoom = 7)
   })
   
   #Titulo de la Grafica
-  output$plot_title_mapaCAVV <- renderUI({
+  output$plot_title_mapaICF <- renderUI({
     title <- HTML("<i>SAKs Kits</i> recibidos por región policiaca")
   })
     
-  mapaCAVV_filt_rename <- reactive({
-    st_drop_geometry(mapaCAVV_filt())%>%
+  mapaICF_filt_rename <- reactive({
+    st_drop_geometry(mapaICF_filt())%>%
       rename(`Cantidad de Kits recibidos` = Cantidad)
   })
   
   # Data Table
   # Con Server = FALSE, todos los datos se envían al cliente, mientras que solo los datos mostrados se envían al navegador con server = TRUE.
-  output$dataTable_mapaCAVV <- renderDT(server = FALSE, {
-    renderDataTable(mapaCAVV_filt_rename(), "Datos: Cantidad de kits recibidos por region policiaca")
+  output$dataTable_mapaICF <- renderDT(server = FALSE, {
+    renderDataTable(mapaICF_filt_rename(), "Datos: Cantidad de kits recibidos por region policiaca")
   })
   
   # Crear Card con Fuentes
-  output$dataTableUI_mapaCAVV  <- renderUI({
-    if (input$showTable_mapaCAVV) {
+  output$dataTableUI_mapaICF  <- renderUI({
+    if (input$showTable_mapaICF) {
       tags$div(
         class = "card",
         style = "padding: 10px; width: 98%; margin: 10px auto; border: 1px solid #ddd; border-radius: 5px; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);",  # Usar margin: 10px auto para centrar el card
@@ -7049,7 +7049,7 @@ server <- function(input, output, session) {
           style = "padding: 5px; width: 98%; display: flex; justify-content: center;",  
           div(
             style = "width: 98%; max-width: 800px; overflow-x: auto;", 
-            DTOutput("dataTable_mapaCAVV")
+            DTOutput("dataTable_mapaICF")
           )
         )
       )
@@ -7057,41 +7057,41 @@ server <- function(input, output, session) {
   })
   
   #### Tab de Publicaciones ####
-  # PDF 1
-  publicationCardPDFServer("cavv_pdf1", "cavv/boletinVS2023.pdf")
-  # # PDF 2
-  # publicationCardPDFServer("pdf2", "snmv/reporte2022.pdf")
-  # 
-  output$cavv_view_content <- renderUI({
-    if (input$cavv_view_option == "Publicaciones") {
-      tagList(
-        tags$ul(
-          style = "list-style-type: none; text-align: center;",
-          sectionTitle("Publicaciones y Recursos", "24px")
-        ),
-        fluidRow(
-          column(12, publicationCardPDF("cavv_pdf1", "Boletín Estadístico de Violencia Sexual, Año 2023", "cavv/boletinVS2023.pdf"))
-        )
-        # ,
-        # fluidRow(
-        #   column(12, publicationCardPDF("pdf2", "Reporte Estadístico 2022", "snmv/reporte2022.pdf"))
-        # )
-      )
-    } else {
-      # Dashboard de la Agencia (embed link)
-      tags$div(
-        fluidRow(
-          column(12, publicationCardWeb("Dashboard de la Agencia:", 
-                                        "https://safekits.pr.gov/?fbclid=IwAR3ooo0EgJS_8MEVB3Z5IettOyplWfi3sYQU18AZlC5yieAIMhIYOuHjHZs"))
-        )
-      )
-    }
-  })
+  # # PDF 1
+  # publicationCardPDFServer("cavv_pdf1", "cavv/boletinVS2023.pdf")
+  # # # PDF 2
+  # # publicationCardPDFServer("pdf2", "snmv/reporte2022.pdf")
+  # # 
+  # output$cavv_view_content <- renderUI({
+  #   if (input$cavv_view_option == "Publicaciones") {
+  #     tagList(
+  #       tags$ul(
+  #         style = "list-style-type: none; text-align: center;",
+  #         sectionTitle("Publicaciones y Recursos", "24px")
+  #       ),
+  #       fluidRow(
+  #         column(12, publicationCardPDF("cavv_pdf1", "Boletín Estadístico de Violencia Sexual, Año 2023", "cavv/boletinVS2023.pdf"))
+  #       )
+  #       # ,
+  #       # fluidRow(
+  #       #   column(12, publicationCardPDF("pdf2", "Reporte Estadístico 2022", "snmv/reporte2022.pdf"))
+  #       # )
+  #     )
+  #   } else {
+  #     # Dashboard de la Agencia (embed link)
+  #     tags$div(
+  #       fluidRow(
+  #         column(12, publicationCardWeb("Dashboard de la Agencia:", 
+  #                                       "https://safekits.pr.gov/?fbclid=IwAR3ooo0EgJS_8MEVB3Z5IettOyplWfi3sYQU18AZlC5yieAIMhIYOuHjHZs"))
+  #       )
+  #     )
+  #   }
+  # })
   
   
   
   #### Tab de Definiciones ####
-  definitions_cavv <- list(
+  definitions_icf <- list(
     list(word = "Actos Lascivos", definition = "El Código Penal de Puerto Rico define el delito de actos lascivos como aquel en el cual, sin intentar consumar el delito de agresión sexual, se someta a otra persona a un acto que tienda a despertar, excitar o satisfacer la pasión o deseos sexuales de la persona imputada."),
     list(word = "Agresión Sexual", definition = HTML("El Código Penal de Puerto Rico define el delito de agresión sexual como llevar a cabo, o provocar que otra persona lleve a cabo, un acto orogenital o una penetración sexual (vaginal o anal, ya sea esta genital, digital o instrumental) en cualquiera de estas circunstancias:
           <ul>      
@@ -7105,8 +7105,8 @@ server <- function(input, output, session) {
           </ul>")),
     list(word = "Evidencia", definition = "Se refiere a cualquier información, datos, pruebas o testimonios que respaldan una afirmación, teoría o argumento. En diferentes contextos, la evidencia puede ser utilizada para respaldar conclusiones científicas, legales, filosóficas o incluso personales. La calidad y fiabilidad de la evidencia pueden variar según la fuente, el método de recopilación y el contexto en el que se utilice. En general, se busca que la evidencia sea objetiva, verificable y relevante para el tema en cuestión."),
     list(word = "Kits", definition = "Equipo utilizado por profesionales de la salud para la recuperación de evidencia forense en casos de violencia sexual. Consiste en una caja que contiene instrucciones y materiales que facilitan la recolección de evidencia. También conocido como <i>Sexual Assault Kit</i> o, por sus siglas en inglés, <i>SAK</i>."),
-    list(word = "Kit con Querella", definition = "Kit de recolección de evidencia forense que se acompaña con la querella radicada por la víctima sobreviviente de violencia sexual. Cuenta con un número otorgado por el NPPR."),
-    list(word = "Kit sin Querella", definition = "Kit de recolección de evidencia forense que no se acompaña con una querella, pues la víctima sobreviviente de violencia sexual no ha radicado querella en el NPPR."),
+    list(word = "Kit con Querella", definition = "Kit de recolección de evidencia forense que se acompaña con la querella radicada por la víctima sobreviviente de violencia sexual. Cuenta con un número otorgado por el ppr."),
+    list(word = "Kit sin Querella", definition = "Kit de recolección de evidencia forense que no se acompaña con una querella, pues la víctima sobreviviente de violencia sexual no ha radicado querella en el ppr."),
     list(word = "Mayor de Edad", definition = "Toda persona con 18 años o más."),
     list(word = "Menor de Edad", definition = "Toda persona entre las edades de 0 a 18 años."),
     list(word = "Querella", definition = "Mecanismo que tiene disponible una persona para reportar a la policía un incidente que entiende debe ser investigado por ésta. El incidente puede tratarse de uno que involucre un delito, una infracción, una persona desaparecida, entre otros."),
@@ -7115,49 +7115,49 @@ server <- function(input, output, session) {
   )
   
   # Convertir lista a dataframe
-  definitions_df_cavv <- do.call(rbind, lapply(definitions_cavv, as.data.frame))
+  definitions_df_icf <- do.call(rbind, lapply(definitions_icf, as.data.frame))
   
   # Renombrar columnas
-  colnames(definitions_df_cavv) <- c("Concepto", "Definición")
+  colnames(definitions_df_icf) <- c("Concepto", "Definición")
   
   # Usar funcion para presentar tabla con definiciones
-  output$dataTable_Def_cavv <- renderDT({
-    renderDataTable_Definitions(definitions_df_cavv, "Centro de Ayuda a Víctimas de Violación")
+  output$dataTable_Def_icf <- renderDT({
+    renderDataTable_Definitions(definitions_df_icf, "Instituto de Ciencias Forenses")
   })
   
   
   
   #### Tab de Publicaciones ####
-  # PDF 1
-  publicationCardPDFServer("cavv_pdf1", "cavv/boletinVS2023.pdf")
-  # # PDF 2
-  # publicationCardPDFServer("pdf2", "snmv/reporte2022.pdf")
-  # 
-  output$cavv_view_content <- renderUI({
-    if (input$cavv_view_option == "Publicaciones") {
-      tagList(
-        tags$ul(
-          style = "list-style-type: none; text-align: center;",
-          sectionTitle("Publicaciones y Recursos", "24px")
-        ),
-        fluidRow(
-          column(12, publicationCardPDF("cavv_pdf1", "Boletín Estadístico de Violencia Sexual, Año 2023", "cavv/boletinVS2023.pdf"))
-        )
-        # ,
-        # fluidRow(
-        #   column(12, publicationCardPDF("pdf2", "Reporte Estadístico 2022", "snmv/reporte2022.pdf"))
-        # )
-      )
-    } else {
-      # Dashboard de la Agencia (embed link)
-      tags$div(
-        fluidRow(
-          column(12, publicationCardWeb("Dashboard de la Agencia:", 
-                                        "https://safekits.pr.gov/?fbclid=IwAR3ooo0EgJS_8MEVB3Z5IettOyplWfi3sYQU18AZlC5yieAIMhIYOuHjHZs"))
-        )
-      )
-    }
-  })
+  # # PDF 1
+  # publicationCardPDFServer("cavv_pdf1", "cavv/boletinVS2023.pdf")
+  # # # PDF 2
+  # # publicationCardPDFServer("pdf2", "snmv/reporte2022.pdf")
+  # # 
+  # output$cavv_view_content <- renderUI({
+  #   if (input$cavv_view_option == "Publicaciones") {
+  #     tagList(
+  #       tags$ul(
+  #         style = "list-style-type: none; text-align: center;",
+  #         sectionTitle("Publicaciones y Recursos", "24px")
+  #       ),
+  #       fluidRow(
+  #         column(12, publicationCardPDF("cavv_pdf1", "Boletín Estadístico de Violencia Sexual, Año 2023", "cavv/boletinVS2023.pdf"))
+  #       )
+  #       # ,
+  #       # fluidRow(
+  #       #   column(12, publicationCardPDF("pdf2", "Reporte Estadístico 2022", "snmv/reporte2022.pdf"))
+  #       # )
+  #     )
+  #   } else {
+  #     # Dashboard de la Agencia (embed link)
+  #     tags$div(
+  #       fluidRow(
+  #         column(12, publicationCardWeb("Dashboard de la Agencia:", 
+  #                                       "https://safekits.pr.gov/?fbclid=IwAR3ooo0EgJS_8MEVB3Z5IettOyplWfi3sYQU18AZlC5yieAIMhIYOuHjHZs"))
+  #       )
+  #     )
+  #   }
+  # })
   
   ##############################
   #### Tab de Publicaciones Generales ####
