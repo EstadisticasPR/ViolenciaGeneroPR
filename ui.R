@@ -524,7 +524,7 @@ ui <-
                   p(
                     "Los datos representados en esta gráfica corresponden a los
                 homicidios de mujeres por grupo de edad desde el año natural
-                2017 al 2024. Los datos del año 2024 al 2026 son preliminares."
+                2017 al 2026. Los datos del año 2026 son preliminares."
                   )
                 ),
                 # FUENTE
@@ -651,8 +651,7 @@ ui <-
                   p(
                     "Los datos representados en esta gráfica corresponden a la
                 cantidad de incidentes violentos, según su tipo, desde el año
-                natural 2017 al 2024. Los datos del año 2024 al 2026 son
-                preliminares."
+                natural 2017 al 2026. Los datos del año 2026 son preliminares."
                   )
                 ),
                 
@@ -849,7 +848,13 @@ ui <-
                   ),
                   
                   p(
-                    "Las cantidades podrían representar conteos duplicados del o la menor. Esto es, debido a que el menor se cuenta cada vez que él o ella son parte de uno o múltiples referidos. Este conteo es conocido por el Departamento de la Familia como el pareo de menores-reportado. Estos datos están en proceso de revisión por el Instituto de Estadísticas de Puerto Rico."
+                    "Las cantidades podrían representar conteos duplicados de
+                    las victimas de maltrato menores de edad .
+                    Esto es, debido a que el menor se cuenta cada vez que él o ella son
+                    parte de uno o múltiples referidos. Este conteo es conocido por el 
+                    Departamento de la Familia como el pareo de menores-reportado. 
+                    Estos datos están en proceso de revisión por el Instituto de 
+                    Estadísticas de Puerto Rico."
                   )
                 ),
                 
@@ -1114,7 +1119,7 @@ ui <-
                     "select_just_mapaDeli_año",
                     "Seleccione Año:",
                     choices = levels(mapaDeli$Año),
-                    selected = 1
+                    selected = "2026"
                   )
                 )
               )
@@ -1520,7 +1525,7 @@ ui <-
                 
                 div(
                   class = "map-title",
-                  "Viviendas Solicitadas"
+                  "Viviendas solicitadas"
                 ),
                 
                 leafletOutput(
@@ -1535,7 +1540,7 @@ ui <-
                 
                 div(
                   class = "map-title",
-                  "Viviendas Asignadas"
+                  "Viviendas asignadas"
                 ),
                 
                 leafletOutput(
@@ -1574,7 +1579,7 @@ ui <-
                     "select_avp_mapaAvp_año",
                     "Seleccione Año:",
                     choices = levels(mapaAvp$Año),
-                    selected = 1
+                    selected = "2026"
                   )
                 ),
                 
@@ -1612,7 +1617,7 @@ ui <-
                     "Los datos representados en este mapa corresponden al
             total de viviendas públicas solicitadas y asignadas por
             violencia doméstica por región de la Administración de
-            Vivienda Pública desde el año natural 2017 al 2025."
+            Vivienda Pública desde el año natural 2017 al 2026."
                   )
                 ),
                 
@@ -1853,7 +1858,9 @@ ui <-
                   ),
                   
                   p(
-                    "Los datos representados en estas gráficas corresponden a la cantidad de mujeres desaparecidas y localizadas (adultas y menores) desde el año natural 2020 al 2026. Los datos para el año 2026 son preliminares."
+                    "Los datos representados en estas gráficas corresponden a la 
+                    cantidad de mujeres desaparecidas y localizadas (adultas y menores)
+                    desde el año natural 2020 al 2026. Los datos para el año 2026 son preliminares."
                   )
                 ),
                 
@@ -2701,7 +2708,7 @@ ui <-
                     "select_mapa_pprDS_region_año",
                     "Seleccione Año:",
                     choices = levels(mapa_pprDS_region$Año),
-                    selected = 1
+                    selected = "2026"
                   )
                 )
               )
@@ -5960,7 +5967,7 @@ ui <-
                   "select_mapaICF_año",
                   "Seleccione Año:",
                   choices = levels(mapa_icf$Año),
-                  selected = 1
+                  selected = "2026"
                 )
               ),
               

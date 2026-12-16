@@ -73,7 +73,7 @@ server <- function(input, output, session) {
     } else {
       # Si todas las opciones están seleccionadas, crear la gráfica
       p <- renderBarPlot_facets(homiEdad_filt, "Año", "Casos", "Edad",
-                         "Año", "Cantidad de víctimas", fillLab = "Grupo de Edad", colorFill = homiEdad_fill_edad, 
+                         "Año", "Cantidad de víctimas", fillLab = "Grupo de edad", colorFill = homiEdad_fill_edad, 
                          emptyMessage = "Seleccione Grupo de Edad y Año(s) a visualizar",barWidth = 0, xGap = 0)
  
       p <- convert_to_plotly(p, tooltip = "text") %>% layout(height = 450)
@@ -193,7 +193,7 @@ server <- function(input, output, session) {
     } else {
       # Si todas las opciones están seleccionadas, crear la gráfica
       p <- renderBarPlot_facets(inci_filt, x = "Año", y = "Casos", fill = "Incidente",
-                         xlab = "Año", ylab = "Número de casos", fillLab = "Tipo de Incidente",
+                         xlab = "Año", ylab = "Número de casos", fillLab = "Tipo de incidente",
                          colorFill = inci_fill_sexo, 
                          emptyMessage = "Seleccione Tipo(s) de Incidente y Año(s) a visualizar")
       p <- convert_to_plotly(p, tooltip = "text") %>% layout(height = 450)
@@ -310,7 +310,7 @@ server <- function(input, output, session) {
          su siglas en inglés) define una muerte violenta como: Suicidio (incluyendo terrorismo), Homicidio (incluyendo terrorismo),
          Intervención legal (excluyendo terrorismo, ejecuciones por pena de muerte, o actos de guerra), Eventos con intención 
          no determinada, Heridas por arma de fuego no intencional."),
-    list(word = "Suicidio Único", definition = "Se refiere a un acto en el cual una persona termina deliberadamente con 
+    list(word = "Suicidio único", definition = "Se refiere a un acto en el cual una persona termina deliberadamente con 
          su propia vida, sin la participación o implicación de otras personas en el proceso. Este término implica que el 
          individuo toma la decisión y ejecuta el acto suicida de manera independiente, sin ningún intento de causar la 
          muerte de otras personas o de involucrar a terceros en el evento."),
@@ -517,7 +517,7 @@ server <- function(input, output, session) {
   # })
   #### Tab de Definiciones ####
   definitions_fam <- list(
-    list(word = "Abuso Sexual", definition = "Incurrir en conducta sexual en presencia de un o una menor
+    list(word = "Abuso sexual", definition = "Incurrir en conducta sexual en presencia de un o una menor
          o que se utilice, voluntaria o involuntariamente, para ejecutar conducta sexual dirigida a 
          satisfacer los deseos sexuales. También se considera cualquier acto que, de procesarse por la vía
          criminal, configuraría cualesquiera de varios delitos de índole sexual, tales como agresión sexual,
@@ -527,10 +527,10 @@ server <- function(input, output, session) {
          ejecutar conducta obscena. Explotación de una persona menor de edad o que se permita que otra persona 
          lo explote, incluyendo –pero sin limitarse– a utilizarla para ejecutar conducta obscena, con el fin de 
          lucrarse o de recibir algún otro beneficio."),
-    list(word = "Maltrato a Menores", definition = "Toda acción u omisión intencional del padre, de la madre o 
+    list(word = "Maltrato a menores", definition = "Toda acción u omisión intencional del padre, de la madre o 
          persona responsable del o de la menor que ocasione o ponga en riesgo de sufrir un daño o perjuicio a su 
          salud e integridad física, mental o emocional."),
-    list(word = "Maltrato Físico", definition = "Se refiere a cualquier trauma, lesión o condición no accidental, 
+    list(word = "Maltrato físico", definition = "Se refiere a cualquier trauma, lesión o condición no accidental, 
          causada en un episodio o varios, incluyendo la falta de alimentos que, de no ser atendida, pone en riesgo 
          la vida y salud de la persona menor de edad."),
     list(word = "Menores", definition = "Individuos que se encuentran bajo la edad legal de mayoría de edad en un 
@@ -541,7 +541,7 @@ server <- function(input, output, session) {
          a su salud, poca supervisión, no visitar, ni mantener contacto con el o la menor o incurrir en alguna de las 
          razones reconocidas en el Código Civil de Puerto Rico para que una persona sea privada de patria potestad 
          entre otros."),
-    list(word = "Negligencia Educativa", definition = HTML("La negligencia educativa es cuando a una persona 
+    list(word = "Negligencia educativa", definition = HTML("La negligencia educativa es cuando a una persona 
     menor de edad, que está en un hogar de crianza, centro de cuidado sustituto o en una institución pública o privada,
     de cuido, educación, tratamiento o detención, se le cause daño o se ponga en riesgo de sufrir daño a su salud e 
     integridad física, mental o emocional, incluyendo –pero sin limitarse– a abuso sexual. La negligencia institucional,
@@ -552,15 +552,15 @@ server <- function(input, output, session) {
             <li> Cualquier empleado, empleada, funcionario o funcionaria que ofrezca servicios de cuido o que tenga bajo
             su control o custodia a una persona menor de edad para su cuido, educación, tratamiento o detención.
             </ul>")),
-    list(word = "Negligencia Emocional", definition = "Se define como causar menoscabo o afectar la capacidad intelectual
+    list(word = "Negligencia emocional", definition = "Se define como causar menoscabo o afectar la capacidad intelectual
          o emocional de la persona menor de edad dentro de lo que se considera normal para su edad y entorno cultural."),
-    list(word = "Negligencia Médica", definition = "Situaciones en que la salud de un/una menor se ve comprometida debido 
+    list(word = "Negligencia médica", definition = "Situaciones en que la salud de un/una menor se ve comprometida debido 
          a que los proveedores de atención médica, como médicos, enfermeras u otros profesionales de la salud, no brindan 
          el nivel adecuado de atención y cuidado a pacientes menores de edad, lo que resulta en daños físicos, emocionales 
          o psicológicos para el paciente. Esto puede incluir errores en el diagnóstico, tratamiento inapropiado, falta de 
          seguimiento adecuado, o cualquier otro acto u omisión que pueda considerarse una violación del estándar de cuidado
          aceptado en la práctica médica. "),
-    list(word = "Trata Humana", definition = "Se define como la captación, traslado, transporte, acogida o recepción de 
+    list(word = "Trata humana", definition = "Se define como la captación, traslado, transporte, acogida o recepción de 
          una persona utilizando la violencia, amenaza, engaño, rapto, fuerza, abuso de poder, abuso de una situación de 
          vulnerabilidad u otros elementos de coacción, con el fin de someterla a explotación y lucrarse con su actividad.")
   )
@@ -749,23 +749,23 @@ server <- function(input, output, session) {
   output$texto_Deli <- renderUI({
     regiones <- input$checkGroup_just_dfDeli_distrito
     if (is.null(regiones) || length(regiones) == 0) {
-      HTML(
-        "<p style='font-size: 16px;padding: 0px;'>
-        Los datos representados en esta gráfica corresponden al
-        total de casos radicados por Artículo
-        de la Ley 54 desde el año natural 2020 al 2026.
-        Los datos para el año 2026 son preliminares.
-      </p>"
+      
+      tags$p(
+        "Los datos representados en esta gráfica corresponden al
+      total de casos radicados por Artículo
+      de la Ley 54 desde el año natural 2020 al 2026.
+      Los datos para el año 2026 son preliminares."
       )
+      
     } else {
-      HTML(
-        "<p style='font-size: 16px;padding: 0px;'>
-        Los datos representados en esta gráfica corresponden al
-        número de casos radicados por distrito fiscal y Artículo
-        de la Ley 54 desde el año natural 2020 al 2026.
-        Los datos para el año 2026 son preliminares.
-      </p>"
+      
+      tags$p(
+        "Los datos representados en esta gráfica corresponden al
+      número de casos radicados por distrito fiscal y Artículo
+      de la Ley 54 desde el año natural 2020 al 2026.
+      Los datos para el año 2026 son preliminares."
       )
+      
     }
   })
   
@@ -869,7 +869,7 @@ server <- function(input, output, session) {
   # })
   #### Tab de Definiciones ####
   definitions_just <- list(
-    list(word = "Agresión Sexual Conyugal (Artículo 3.5)", definition = HTML("Se impondrá pena de reclusión,
+    list(word = "Agresión sexual conyugal (Artículo 3.5)", definition = HTML("Se impondrá pena de reclusión,
     según se dispone más adelante, a toda persona que incurra en una relación sexual no consentida 
     con su cónyuge o ex cónyuge, o con la persona con quien cohabite o haya cohabitado, o con quien sostuviera
     o haya sostenido una relación consensual, o la persona con quien 
@@ -888,7 +888,7 @@ server <- function(input, output, session) {
                 <li> Si se le obliga o induce mediante maltrato, violencia física o psicológica a participar o 
                 involucrarse en una relación sexual no deseada con terceras personas.
               </ul>")),
-    list(word = "Incumplimiento de Órdenes de Protección (Artículo 2.8)", definition = "Cualquier violación a sabiendas 
+    list(word = "Incumplimiento de órdenes de protección (Artículo 2.8)", definition = "Cualquier violación a sabiendas 
          de una orden de protección expedida."),
     list(word = "Maltrato (Artículo 3.1)", definition = "Toda persona que empleare fuerza física o violencia psicológica,
          intimidación o persecución en la persona de su cónyuge, ex cónyuge, o la persona con quien cohabita o haya cohabitado,
@@ -897,7 +897,7 @@ server <- function(input, output, session) {
          migratorio de cualquiera de las personas involucradas en la relación, para causarle daño físico a su persona, 
          a los bienes apreciados por ésta, excepto aquéllos que pertenecen privativamente al ofensor, o a la persona de otro
          o para causarle grave daño emocional, incurrirá en delito grave de cuarto grado en su mitad superior."),
-    list(word = "Maltrato Agravado (Artículo 3.2)", definition = HTML("Se impondrá pena correspondiente a delito grave de
+    list(word = "Maltrato agravado (Artículo 3.2)", definition = HTML("Se impondrá pena correspondiente a delito grave de
     tercer grado en su mitad inferior cuando en la persona del cónyuge, ex cónyuge o de la persona con quien se cohabita 
     o se haya cohabitado, o con quien se sostiene o haya sostenido una relación consensual, o con quien se haya procreado 
     un hijo o hija, independientemente del sexo, estado civil, orientación sexual, identidad de género o estatus migratorio
@@ -924,14 +924,14 @@ server <- function(input, output, session) {
       <li> Cuando se cometiere contra una persona menor de dieciséis (16) años y la persona agresora sea de dieciocho (18) 
       años o más.</li>
     </ul>")),
-    list(word = "Maltrato Mediante Restricción de la Libertad (Artículo 3.4)", definition = "Toda persona que utilice violencia
+    list(word = "Maltrato mediante restricción de la libertad (Artículo 3.4)", definition = "Toda persona que utilice violencia
          o intimidación en la persona de su cónyuge, ex cónyuge, de la persona con quien cohabita o haya cohabitado, o con quien
          sostiene o haya sostenido una relación consensual, o la persona con quien haya procreado un hijo o hija, independientemente
          del sexo, estado civil, orientación sexual, identidad de género o estatus migratorio de cualquiera de las personas involucradas
          en la relación, o que utilice pretexto de que padece o de que una de las personas antes mencionadas padece de enfermedad o 
          defecto mental, para restringir su libertad con el conocimiento de la víctima, incurrirá en delito grave de tercer grado en su
          mitad inferior."),
-    list(word = "Maltrato Por Amenaza (Artículo 3.3)", definition = "Toda persona que amenaza con causarle daño a su cónyuge, ex cónyuge,
+    list(word = "Maltrato por amenaza (Artículo 3.3)", definition = "Toda persona que amenaza con causarle daño a su cónyuge, ex cónyuge,
          a la persona con quien cohabita o con quien haya cohabitado o con quien sostiene o haya sostenido una relación consensual, 
          o la persona con quien haya procreado un hijo o hija, independientemente del sexo, estado civil, orientación sexual, identidad
          de género o estatus migratorio de cualquiera de las personas involucradas en la relación, a los bienes apreciados por ésta, 
@@ -1049,7 +1049,7 @@ server <- function(input, output, session) {
     # Si NO hay región seleccionada, usar el dataset agregado
     if (!has_region) {
       p <- renderBarPlot_facets(dfAvp_region_soli_filt_total, x = "Año", y = "Cantidad", fill = "Estado",
-                                xlab = "Año", ylab = "Cantidad de viviendas públicas solicitadas", fillLab = "Estado de la Vivienda",
+                                xlab = "Año", ylab = "Cantidad de viviendas públicas solicitadas", fillLab = "Estado de la vivienda",
                                 colorFill = dfAvp_fill_status,
                                 emptyMessage = "Seleccione Región de Vivienda y Año(s) a visualizar")
    
@@ -1074,7 +1074,7 @@ server <- function(input, output, session) {
     })
     
     p <- renderBarPlot_facets(dfAvp_region_soli_filt, x = "Año", y = "Cantidad", fill = "Estado",
-                              xlab = "Año", ylab = "Cantidad de viviendas públicas solicitadas", fillLab = "Estado de la Vivienda",
+                              xlab = "Año", ylab = "Cantidad de viviendas públicas solicitadas", fillLab = "Estado de la vivienda",
                               colorFill = dfAvp_fill_status,
                               emptyMessage = "Seleccione Región de Vivienda y Año(s) a visualizar")
     #Altura predeterminada para la grafica.
@@ -1107,24 +1107,24 @@ server <- function(input, output, session) {
   # Texto explicativo dinámico
   output$texto_dfAvp_region_soli <- renderUI({
     regiones <- input$checkGroup_avp_dfAvp_soli_región
-    if (is.null(regiones) || length(regiones) == 0) {
-      HTML(
-        "<p style='font-size: 16px;padding: 0px;'>
-        Los datos representados en esta gráfica corresponden al
-        total de viviendas públicas solicitadas por
-        violencia de la Administración de Vivienda Pública
-        desde el año natural 2017 al 2025.
-      </p>"
+    if (is.null(regiones) || length(regiones) == 0)  {
+      
+      tags$p(
+        "Los datos representados en esta gráfica corresponden al
+      total de viviendas públicas solicitadas por
+      violencia de la Administración de Vivienda Pública
+      desde el año natural 2017 al 2026."
       )
+      
     } else {
-      HTML(
-        "<p style='font-size: 16px;padding: 0px;'>
-        Los datos representados en esta gráfica corresponden al
-        total de viviendas públicas solicitadas por
-        violencia doméstica por región de la Administración de Vivienda Pública
-        desde el año natural 2017 al 2025.
-      </p>"
+      
+      tags$p(
+        "Los datos representados en esta gráfica corresponden al
+      total de viviendas públicas solicitadas por
+      violencia doméstica por región de la Administración de Vivienda Pública
+      desde el año natural 2017 al 2026."
       )
+      
     }
   })
   
@@ -1237,7 +1237,7 @@ server <- function(input, output, session) {
     # Si NO hay región seleccionada, usar el dataset agregado
     if (!has_region) {
       p <- renderBarPlot_facets(dfAvp_region_asig_filt_total, x = "Año", y = "Cantidad", fill = "Estado",
-                                xlab = "Año", ylab = "Cantidad de viviendas públicas asignadas", fillLab = "Estado de la Vivienda",
+                                xlab = "Año", ylab = "Cantidad de viviendas públicas asignadas", fillLab = "Estado de la vivienda",
                                 colorFill = dfAvp_fill_status,
                                 emptyMessage = "Seleccione Región de Vivienda y Año(s) a visualizar")
       
@@ -1262,7 +1262,7 @@ server <- function(input, output, session) {
     })
     
     p <- renderBarPlot_facets(dfAvp_region_asig_filt, x = "Año", y = "Cantidad", fill = "Estado",
-                              xlab = "Año", ylab = "Cantidad de viviendas públicas asignadas", fillLab = "Estado de la Vivienda",
+                              xlab = "Año", ylab = "Cantidad de viviendas públicas asignadas", fillLab = "Estado de la vivienda",
                               colorFill = dfAvp_fill_status,
                               emptyMessage = "Seleccione Región de Vivienda y Año(s) a visualizar")
     #Altura predeterminada para la grafica.
@@ -1296,23 +1296,23 @@ server <- function(input, output, session) {
   output$texto_dfAvp_region_asig <- renderUI({
     regiones <- input$checkGroup_avp_dfAvp_asig_región
     if (is.null(regiones) || length(regiones) == 0) {
-      HTML(
-        "<p style='font-size: 16px;padding: 0px;'>
-        Los datos representados en esta gráfica corresponden al
-        total de viviendas públicas asignadas por
-        violencia de la Administración de Vivienda Pública
-        desde el año natural 2017 al 2025.
-      </p>"
+      
+      tags$p(
+        "Los datos representados en esta gráfica corresponden al
+      total de viviendas públicas asignadas por
+      violencia de la Administración de Vivienda Pública
+      desde el año natural 2017 al 2026."
       )
+      
     } else {
-      HTML(
-        "<p style='font-size: 16px;padding: 0px;'>
-        Los datos representados en esta gráfica corresponden al
-        total de viviendas públicas asignadas por
-        violencia doméstica por región de la Administración de Vivienda Pública
-        desde el año natural 2017 al 2025.
-      </p>"
+      
+      tags$p(
+        "Los datos representados en esta gráfica corresponden al
+      total de viviendas públicas asignadas por
+      violencia doméstica por región de la Administración de Vivienda Pública
+      desde el año natural 2017 al 2026."
       )
+      
     }
   })
   
@@ -1487,12 +1487,12 @@ server <- function(input, output, session) {
     #list(word = "Región", definition = "Se refiere a una división geográfica o área delimitada que comparte características similares, ya sea geográficas, culturales, económicas, políticas o administrativas. Subdivisión territorial establecida por las autoridades gubernamentales para propósitos de administración y gestión local. Estas divisiones pueden variar en tamaño y alcance dependiendo del país y su estructura administrativa."),
     list(word = "Región", definition = "Subdivisión territorial establecida por las autoridades gubernamentales 
          para propósitos de administración y gestión local."),
-    list(word = "Vivienda Pública", definition = "Vivienda que es proporcionada, administrada o subsidiada 
+    list(word = "Vivienda pública", definition = "Vivienda que es proporcionada, administrada o subsidiada 
          por el gobierno o entidades gubernamentales con el objetivo de brindar alojamiento a personas o familias
          que tienen dificultades para acceder a una vivienda adecuada en el mercado privado debido a limitaciones 
          económicas o sociales. Estas viviendas suelen estar dirigidas a personas de bajos ingresos, familias en situación 
          de pobreza, personas sin hogar, o aquellos que enfrentan otras formas de vulnerabilidad social."),
-    list(word = "Violencia Doméstica", definition = "Definición que ofrece la Ley Núm. 54 de 1989, según enmendada, que sigue vigente
+    list(word = "Violencia doméstica", definition = "Definición que ofrece la Ley Núm. 54 de 1989, según enmendada, que sigue vigente
          en Puerto Rico. Violencia doméstica significa un patrón constante de empleo de fuerza física o violencia psicológica,
          intimidación o persecución contra una persona por parte de su cónyuge, excónyuge, una persona con quien cohabita o 
          haya cohabitado, con quien sostiene o haya sostenido una relación consensual o una persona con quien se haya procreado
@@ -1638,7 +1638,7 @@ server <- function(input, output, session) {
       # Si todas las opciones están seleccionadas, crear la gráfica
       p <- renderBarPlot_stack(despDF_filt_Adultas, x = "Año", y = "Casos", fill = "Estado",
                                title = HTML(""),
-                               xlab = "Año", ylab = "Cantidad de víctimas", fillLab = "Estado de la Víctima",
+                               xlab = "Año", ylab = "Cantidad de víctimas", fillLab = "Estado de la víctima",
                                colorFill = despDF_fill_categoria_adultas,
                                emptyMessage = "Seleccione Estado de la Víctima y Año(s) a visualizar")
       
@@ -1680,7 +1680,7 @@ server <- function(input, output, session) {
       # Si todas las opciones están seleccionadas, crear la gráfica
       p <- renderBarPlot_stack(despDF_filt_Menores, x = "Año", y = "Casos", fill = "Estado",
                                title = HTML(""),
-                               xlab = "Año", ylab = "Cantidad de víctimas", fillLab = "Estado de la Víctima",
+                               xlab = "Año", ylab = "Cantidad de víctimas", fillLab = "Estado de la víctima",
                                colorFill = despDF_fill_categoria_menores,
                                emptyMessage = "Seleccione Estado de la Víctima y Año(s) a visualizar")
       
@@ -1816,7 +1816,7 @@ server <- function(input, output, session) {
     } else {
       # Si todas las opciones están seleccionadas, crear la gráfica
       p <- renderBarPlot_facets(vEdad_filt, x = "Año", y = "Casos", fill = "Edad",
-                         xlab = "Año", ylab = "Cantidad de víctimas", fillLab = "Grupo de Edad",
+                         xlab = "Año", ylab = "Cantidad de víctimas", fillLab = "Grupo de edad",
                          colorFill = vEdad_fill_edad,
                          emptyMessage = HTML("Seleccione Grupo(s) de Edad, Sexo de \n la Víctima y Año(s) a visualizar"),barWidth = 0, xGap = 0)
       #Altura predeterminada para la grafica.
@@ -1874,7 +1874,7 @@ server <- function(input, output, session) {
       facet = "Sexo",
       xlab  = "Edad",
       ylab  = "Número de casos",
-      fillLab = "Grupo de Edad",
+      fillLab = "Grupo de edad",
       emptyMessage = "Seleccione Grupo(s) de Edad, Sexo de \n la Víctima y Año(s) a visualizar",
       lowColor = "white", highColor = "#3b4175"
     )
@@ -1930,7 +1930,7 @@ server <- function(input, output, session) {
   
   # Categorías mayoritarias y minoritarias
   mayoritarias <- c("Hombres", "Mujeres")  # Ajusta los nombres exactos como aparecen en maltPoli$Sexo
-  minoritarias <- c("Mujer Trans", "Hombre Trans", "No Binario", "Desconocido")  # Igual aquí
+  minoritarias <- c("Mujer trans", "Hombre trans", "No binario", "Desconocido")  # Igual aquí
   
   # Fuera del observeEvent, al inicio del server
   sexo_previo <- reactiveVal(levels(maltPoli$Sexo)[1:2])  # valor inicial
@@ -2992,7 +2992,13 @@ server <- function(input, output, session) {
   
   #Titulo de la Grafica
   output$plot_title_pprDS_victimas_agrupados <- renderUI({
-    title <- "Total de casos de delitos sexuales por sexo de las VICTIMAS y categoría de edad"
+    title <- tagList(
+      "Total de casos de delitos sexuales por sexo de las ",
+      tags$strong("víctimas"),
+      " y categoría de edad"
+    )
+    
+    title
   })
   
   
@@ -3035,7 +3041,13 @@ server <- function(input, output, session) {
   
   #Titulo de la Grafica
   output$plot_title_pprDS_ofensores_agrupados <- renderUI({
-    title <- "Total de casos de delitos sexuales por sexo de los OFENSORES y categoría de edad"
+    title <- tagList(
+      "Total de casos de delitos sexuales por sexo de los ",
+      tags$strong("ofensores"),
+      " y categoría de edad"
+    )
+    
+    title
   })
   
   # Data Table 
@@ -3466,29 +3478,29 @@ server <- function(input, output, session) {
   
   #### Tab de Definiciones ####
   definitions_poli <- list(
-    list(word = "Adultas Desaparecidas", definition = "Mujeres adultas cuya ubicación y paradero son desconocidos y no pueden 
+    list(word = "Adultas desaparecidas", definition = "Mujeres adultas cuya ubicación y paradero son desconocidos y no pueden 
          ser determinados por familiares, amigos, o autoridades competentes. Esto puede surgir por razones como accidentes, 
          secuestros, desastres naturales, o decisiones voluntarias de abandonar su entorno sin dejar rastro."),
-    list(word = "Adultas Localizadas", definition = "Mujeres adultas cuyo paradero ha sido identificado y confirmado después
+    list(word = "Adultas localizadas", definition = "Mujeres adultas cuyo paradero ha sido identificado y confirmado después
          de haber sido reportadas como desaparecidas."),
-    list(word = "Adultas Sin Localizar", definition = "Mujeres adultas cuyo paradero no ha sido identificado ni confirmado 
+    list(word = "Adultas sin localizar", definition = "Mujeres adultas cuyo paradero no ha sido identificado ni confirmado 
          tras haber sido reportadas como desaparecidas. Pueden haber sido vistas por última vez en circunstancias desconocidas,
          y su ubicación actual sigue siendo un misterio."),
     list(word = "Incidencia", definition = "Número de incidentes o delitos reportados o registrados por las fuerzas policiales
          durante un período específico en una determinada área geográfica. Usada por autoridades para medir y analizar la 
          cantidad y tipo de delitos en una comunidad."),
-    list(word = "Menores Desaparecidas", definition = "Menores femeninas cuya ubicación y paradero son desconocidos y no pueden
+    list(word = "Menores desaparecidas", definition = "Menores femeninas cuya ubicación y paradero son desconocidos y no pueden
          ser determinados por familiares, amigos, o autoridades competentes. Esto puede surgir por razones como accidentes, 
          secuestros, desastres naturales, o decisiones voluntarias de abandonar su entorno sin dejar rastro."),
-    list(word = "Menores Localizadas", definition = "Menores femeninas cuyo paradero ha sido identificado y confirmado después
+    list(word = "Menores localizadas", definition = "Menores femeninas cuyo paradero ha sido identificado y confirmado después
          de haber sido reportadas como desaparecidas."),
-    list(word = "Menores Sin Localizar", definition = "Menores femeninas cuyo paradero no ha sido identificado ni confirmado 
+    list(word = "Menores sin localizar", definition = "Menores femeninas cuyo paradero no ha sido identificado ni confirmado 
          tras haber sido reportadas como desaparecidas. Pueden haber sido vistas por última vez en circunstancias desconocidas,
          y su ubicación actual sigue siendo un misterio."),
-    list(word = "Región Policiaca", definition = "Zona geográfica específica asignada a un cuerpo de policía para llevar a cabo
+    list(word = "Región policiaca", definition = "Zona geográfica específica asignada a un cuerpo de policía para llevar a cabo
          funciones de vigilancia, patrullaje y protección del orden público. Delimitada por autoridades para organizar y 
          distribuir eficazmente recursos policiales."),
-    list(word = "Violencia Doméstica", definition = "Definición que ofrece la Ley Núm. 54 de 1989, según enmendada, que sigue vigente
+    list(word = "Violencia doméstica", definition = "Definición que ofrece la Ley Núm. 54 de 1989, según enmendada, que sigue vigente
          en Puerto Rico. Violencia doméstica significa un patrón constante de empleo de fuerza física o violencia psicológica,
          intimidación o persecución contra una persona por parte de su cónyuge, excónyuge, una persona con quien cohabita o 
          haya cohabitado, con quien sostiene o haya sostenido una relación consensual o una persona con quien se haya procreado
@@ -3572,7 +3584,7 @@ server <- function(input, output, session) {
   
   #Titulo de la Grafica
   output$plot_title_opmFemiVD <- renderUI({
-    title <- "Tasa anual de asesinatos de mujeres por violencia doméstica del año 1990 al 2024"
+    title <- "Tasa anual de asesinatos de mujeres por violencia doméstica del año 1990 al 2025"
   })
 
   # Data Table para el mapa de despDF
@@ -3667,7 +3679,7 @@ server <- function(input, output, session) {
     } else {
       # Si todas las opciones están seleccionadas, crear la gráfica
       p <- renderBarPlot_facets(opmAgresores_filt, x = "Año", y = "Cantidad", fill = "Razón",
-                                xlab = "Año", ylab = "Cantidad de Agresores", fillLab = "Tipo de situación",
+                                xlab = "Año", ylab = "Cantidad de agresores", fillLab = "Tipo de situación",
                                 colorFill = opm_fill_tipo,
                                 emptyMessage = "Seleccione Tipo de Situación y Año(s) a visualizar")
       p <- convert_to_plotly(p, tooltip = "text") %>% layout(height = 450)
@@ -3677,7 +3689,7 @@ server <- function(input, output, session) {
     
     # Crear la gráfica vacía con mensaje
     empty_plot <- create_empty_plot_with_message(data = opmAgresores_filt, x = "Año", y = "Cantidad", fill = "Razón",
-                                                 xlab = "Año", ylab = "Cantidad de Agresores", message)
+                                                 xlab = "Año", ylab = "Cantidad de agresores", message)
     convert_to_plotly(empty_plot, tooltip = "text")
   })
   
@@ -3786,7 +3798,7 @@ server <- function(input, output, session) {
     } else {
       # Si todas las opciones están seleccionadas, crear la gráfica
       p <- renderBarPlot_facets(opmCasos_filt, x = "Año", y = "Cantidad", fill = "Razón",
-                         xlab = "Año", ylab = "Cantidad de Personas Atendidas", fillLab = "Razón para Consulta",
+                         xlab = "Año", ylab = "Cantidad de personas atendidas", fillLab = "Razón para consulta",
                          colorFill = opm_fill_tipo,
                          emptyMessage = "Seleccione Razón de la consulta y Año(s) a visualizar")
       p <- convert_to_plotly(p, tooltip = "text") %>% layout(height = 450)
@@ -3796,7 +3808,7 @@ server <- function(input, output, session) {
     
     # Crear la gráfica vacía con mensaje
     empty_plot <- create_empty_plot_with_message(data = opmCasos_filt, x = "Año", y = "Cantidad", fill = "Razón",
-                                                 xlab = "Año", ylab = "Cantidad de Personas Atendidas", message)
+                                                 xlab = "Año", ylab = "Cantidad de personas atendidas", message)
     convert_to_plotly(empty_plot, tooltip = "text")
   })
   
@@ -3807,8 +3819,8 @@ server <- function(input, output, session) {
 
   opmCasos_filt_rename <- reactive({
     opmCasos_filt() %>% 
-      rename(`Razón para Consulta` = Razón) %>% 
-      rename(`Personas Atendidas` = Cantidad)
+      rename(`Razón para consulta` = Razón) %>% 
+      rename(`Personas atendidas` = Cantidad)
   })
   
   # Data Table para el mapa de despDF
@@ -3899,7 +3911,7 @@ server <- function(input, output, session) {
       message <- "Seleccione Género y Año(s) a visualizar"
     } else {
       p <- renderBarPlot_facets(opmVic_filt, x = "Año", y = "Víctimas", fill = "Género",
-                         xlab = "Año", ylab = "Cantidad de Víctimas", fillLab = "Género de la Víctima",
+                         xlab = "Año", ylab = "Cantidad de víctimas", fillLab = "Género de la víctima",
                          colorFill = opmVic_fill_género,
                          emptyMessage = "Seleccione Género y Año(s) a visualizar")
       p <- convert_to_plotly(p, tooltip = "text") %>% layout(height = 450)
@@ -3909,7 +3921,7 @@ server <- function(input, output, session) {
     
     # Crear la gráfica vacía con mensaje
     empty_plot <- create_empty_plot_with_message(data = opmVic_filt, x = "Año", y = "Víctimas", fill = "Género",
-                                                 xlab = "Año", ylab = "Cantidad de Víctimas", message)
+                                                 xlab = "Año", ylab = "Cantidad de víctimas", message)
     convert_to_plotly(empty_plot, tooltip = "text")
   })
   
@@ -4007,7 +4019,7 @@ server <- function(input, output, session) {
       message <- "Seleccione Medio de Orientación y Año(s) a visualizar"
     } else {
       p <- renderBarPlot_facets(opmMedio_filt, x = "Año", y = "Cantidad", fill = "Orientación",
-                         xlab = "Año", ylab = "Cantidad de Personas Orientadas", fillLab = "Medio de Orientación",
+                         xlab = "Año", ylab = "Cantidad de personas orientadas", fillLab = "Medio de orientación",
                          colorFill = opmMedio_fill_medio,
                          emptyMessage = "Seleccione Medio de Orientación y Año(s) a visualizar")
       p <- convert_to_plotly(p, tooltip = "text") %>% layout(height = 450)
@@ -4017,7 +4029,7 @@ server <- function(input, output, session) {
     
     # Crear la gráfica vacía con mensaje
     empty_plot <- create_empty_plot_with_message(data = opmMedio_filt, x = "Año", y = "Cantidad", fill = "Orientación",
-                                                 xlab = "Año", ylab = "Cantidad de Personas Orientadas", message)
+                                                 xlab = "Año", ylab = "Cantidad de personas orientadas", message)
     convert_to_plotly(empty_plot, tooltip = "text")
   })
   
@@ -4121,7 +4133,7 @@ server <- function(input, output, session) {
       message <- "Seleccione Tipo de servicio y Año(s) a visualizar"
     } else {
       p <- renderBarPlot_facets(opmServiciosMes_filt, x = "Año", y = "Cantidad", fill = "Servicio",
-                         xlab = "Año", ylab = "Cantidad de Servicios Ofrecidos", fillLab = "Tipo de Servicio",
+                         xlab = "Año", ylab = "Cantidad de servicios ofrecidos", fillLab = "Tipo de servicio",
                          colorFill = opmServiciosMes_fill_tipo,
                          emptyMessage = "Seleccione Tipo de servicio y Año(s) a visualizar")
       p <- convert_to_plotly(p, tooltip = "text") %>% layout(height = 450)
@@ -4131,7 +4143,7 @@ server <- function(input, output, session) {
     
     # Crear la gráfica vacía con mensaje
     empty_plot <- create_empty_plot_with_message(data = opmServiciosMes_filt, x = "Año", y = "Cantidad", fill = "Servicio",
-                                                 xlab = "Año", ylab = "Cantidad de Servicios Ofrecidos", message)
+                                                 xlab = "Año", ylab = "Cantidad de servicios ofrecidos", message)
     convert_to_plotly(empty_plot, tooltip = "text")
   })
   
@@ -4383,7 +4395,7 @@ server <- function(input, output, session) {
     } else {
       # Si todas las opciones están seleccionadas, crear la gráfica
       p <- renderBarPlot_facets(dcrAlternos_filt, x = "Año", y = "Promedio", fill = "Tipo",
-                                xlab = "Año", ylab = "Promedio anual", fillLab = "Tipo de Supervisión",
+                                xlab = "Año", ylab = "Promedio anual", fillLab = "Tipo de supervisión",
                                 colorFill = dcrAlternos_fill_tipo,
                                 emptyMessage = HTML("Seleccione Tipo de supervisión, \n Sexo y Año(s) a visualizar"))
       #Altura predeterminada para la grafica.
@@ -4531,7 +4543,7 @@ server <- function(input, output, session) {
     } else {
       # Si todas las opciones están seleccionadas, crear la gráfica
       p <- renderBarPlot_facets(dcrPSAJ_filt, x = "Año", y = "Promedio", fill = "Tipo",
-                                xlab = "Año", ylab = "Promedio anual", fillLab = "Tipo de Supervisión",
+                                xlab = "Año", ylab = "Promedio anual", fillLab = "Tipo de supervisión",
                                 colorFill = dcrPSAJ_fill_tipo,
                                 emptyMessage = HTML("Seleccione Tipo de supervisión, \n Sexo y Año(s) a visualizar"))
       #Altura predeterminada para la grafica.
@@ -5207,7 +5219,7 @@ server <- function(input, output, session) {
     if (!has_año || !has_edad) {
       message <- HTML("Seleccione Grupo de Edad y Año(s) a visualizar")
       empty_plot <- create_empty_plot_with_message(data = OP_148_SoliGrupEdad_filt, x = "AñoFiscal", y = "Solicitudes", fill = "Edad",
-                                                   xlab = "Año Fiscal", ylab = "Órdenes de Protección Solicitadas", message)
+                                                   xlab = "Año fiscal", ylab = "Órdenes de protección solicitadas", message)
      
       #Titulo de la Grafica
       output$plot_title_OP_148_SoliGrupEdad <- renderUI({
@@ -5220,7 +5232,7 @@ server <- function(input, output, session) {
     # Si NO hay región seleccionada, usar el dataset agregado
     if (!has_region) {
       p <- renderBarPlot_facets(OP_148_SoliGrupEdad_filt_total, x = "AñoFiscal", y = "Solicitudes", fill = "Edad",
-                                xlab = "Año Fiscal", ylab = "Órdenes de Protección Solicitadas", fillLab = "Grupo de Edad",
+                                xlab = "Año fiscal", ylab = "Órdenes de protección solicitadas", fillLab = "Grupo de edad",
                                 colorFill = OP_148_SoliGrupEdad_fill_edad,
                                 emptyMessage = HTML("Seleccione Grupo(s) de Edad y Año(s) a visualizar"))
       #Titulo de la Grafica
@@ -5249,7 +5261,7 @@ server <- function(input, output, session) {
     })
     
     p <- renderBarPlot_facets(OP_148_SoliGrupEdad_filt, x = "AñoFiscal", y = "Solicitudes", fill = "Edad",
-                              xlab = "Año Fiscal", ylab = "Órdenes de Protección Solicitadas", fillLab = "Grupo de Edad",
+                              xlab = "Año fiscal", ylab = "Órdenes de protección solicitadas", fillLab = "Grupo de edad",
                               colorFill = OP_148_SoliGrupEdad_fill_edad,
                               emptyMessage = HTML("Seleccione Grupo(s) de Edad, Región Judicial \n y Año(s) a visualizar"))
     #Altura predeterminada para la grafica.
@@ -5282,30 +5294,30 @@ server <- function(input, output, session) {
   output$texto_Solicitadas <- renderUI({
     regiones <- input$checkGroup_trib_OP_148_SoliGrupEdad_Región
     if (is.null(regiones) || length(regiones) == 0) {
-      HTML(
-        "<p style='font-size: 16px;padding: 0px;'>
-        Los datos representados en esta gráfica corresponden a
-        las órdenes de protección solicitadas por violencia sexual
-        bajo la Ley 148, según grupo de edad y año 
-        fiscal para todas las regiones judiciales de Puerto Rico.
-        Los datos para cada año fiscal se identifican con el
-        año en que finaliza el mismo, por ejemplo, para los datos
-        del año fiscal 2020-2021, los datos son presentados como 
-        año fiscal 2021. Los datos del 2026 son preliminares.
-      </p>"
+      
+      tags$p(
+        "Los datos representados en esta gráfica corresponden a
+    las órdenes de protección solicitadas por violencia sexual
+    bajo la Ley 148, según grupo de edad y año
+    fiscal para todas las regiones judiciales de Puerto Rico.
+    Los datos para cada año fiscal se identifican con el
+    año en que finaliza el mismo, por ejemplo, para los datos
+    del año fiscal 2020-2021, los datos son presentados como
+    año fiscal 2021. Los datos del 2026 son preliminares."
       )
+      
     } else {
-      HTML(
-        "<p style='font-size: 16px;padding: 0px;'>
-        Los datos representados en esta gráfica corresponden a
-        las órdenes de protección solicitadas por violencia sexual
-        bajo la Ley 148, según grupo de edad, región judicial y año fiscal.
-        Los datos para cada año fiscal se identifican con el
-        año en que finaliza el mismo, por ejemplo, para los datos
-        del año fiscal 2020-2021, los datos son presentados como 
-        año fiscal 2021. Los datos del 2026 son preliminares.
-      </p>"
+      
+      tags$p(
+        "Los datos representados en esta gráfica corresponden a
+    las órdenes de protección solicitadas por violencia sexual
+    bajo la Ley 148, según grupo de edad, región judicial y año fiscal.
+    Los datos para cada año fiscal se identifican con el
+    año en que finaliza el mismo, por ejemplo, para los datos
+    del año fiscal 2020-2021, los datos son presentados como
+    año fiscal 2021. Los datos del 2026 son preliminares."
       )
+      
     }
   })
   
@@ -5436,7 +5448,7 @@ server <- function(input, output, session) {
     if (!has_año || !has_delito) {
       message <- HTML("Seleccione Delito y Año(s) a visualizar")
       empty_plot <- create_empty_plot_with_message(OP_Ley148_ex_parteEmitidas_filt, x = "AñoFiscal", y = "ÓrdenesEmitidas", fill = "Delito",
-                                                   xlab = "Año fiscal", ylab = "Órdenes de Protección Emitidas", message)
+                                                   xlab = "Año fiscal", ylab = "Órdenes de protección emitidas", message)
       #Titulo de la Grafica
       output$plot_title_OP_Ley148_ex_parteEmitidas <- renderUI({
         title <- "Órdenes de protección ex parte emitidas bajo Ley 148"
@@ -5448,7 +5460,7 @@ server <- function(input, output, session) {
     # Si NO hay región seleccionada, usar el dataset agregado
     if (!has_region) {
       p <- renderBarPlot_facets(OP_Ley148_ex_parteEmitidas_filt_total, x = "AñoFiscal", y = "ÓrdenesEmitidas", fill = "Delito",
-                                xlab = "Año fiscal", ylab = "Órdenes de Protección Emitidas", fillLab = "Delito Cometido",
+                                xlab = "Año fiscal", ylab = "Órdenes de protección emitidas", fillLab = "Delito cometido",
                                 colorFill = OP_Ley148_ex_parteEmitidas_fill_delito,
                                 emptyMessage = HTML("Seleccione Delito(s), Región Judicial \n y Año(s) a visualizar"))
       #Titulo de la Grafica
@@ -5479,7 +5491,7 @@ server <- function(input, output, session) {
     })
     
     p <- renderBarPlot_facets(OP_Ley148_ex_parteEmitidas_filt, x = "AñoFiscal", y = "ÓrdenesEmitidas", fill = "Delito",
-                              xlab = "Año fiscal", ylab = "Órdenes de Protección Emitidas", fillLab = "Delito Cometido",
+                              xlab = "Año fiscal", ylab = "Órdenes de protección emitidas", fillLab = "Delito cometido",
                               colorFill = OP_Ley148_ex_parteEmitidas_fill_delito,
                               emptyMessage = HTML("Seleccione Delito(s), Región Judicial \n y Año(s) a visualizar"))
     #Altura predeterminada para la grafica.
@@ -5517,29 +5529,25 @@ server <- function(input, output, session) {
   output$texto_exparteEmitidas <- renderUI({
     regiones <- input$checkGroup_trib_OP_Ley148_ex_parteEmitidas_Región
     if (is.null(regiones) || length(regiones) == 0) {
-      HTML(
-        "<p style='font-size: 16px;padding: 0px;'>
-        Los datos representados en esta gráfica corresponden a
+      tags$p(
+        "Los datos representados en esta gráfica corresponden a
         las órdenes de protección ex parte emitidas bajo la Ley 148
         según delito cometido y año fiscal para todas las regiones
         judiciales de Puerto Rico.
         Los datos para cada año fiscal se identifican con el
         año en que finaliza el mismo, por ejemplo, para los datos
         del año fiscal 2020-2021, los datos son presentados como 
-        año fiscal 2021. 
-      </p>"
+        año fiscal 2021."
       )
     } else {
-      HTML(
-        "<p style='font-size: 16px;padding: 0px;'>
-        Los datos representados en esta gráfica corresponden a
+      tags$p(
+        "Los datos representados en esta gráfica corresponden a
         las órdenes de protección ex parte emitidas bajo la Ley 148
         según delito cometido, region judicial y año fiscal.
         Los datos para cada año fiscal se identifican con el
         año en que finaliza el mismo, por ejemplo, para los datos
         del año fiscal 2020-2021, los datos son presentados como 
-        año fiscal 2021. 
-      </p>"
+        año fiscal 2021. "
       )
     }
   })
@@ -5661,7 +5669,7 @@ server <- function(input, output, session) {
     if (!has_año || !has_razon) {
       message <- HTML("Seleccione Razón y Año(s) a visualizar")
       empty_plot <- create_empty_plot_with_message(OP_LEY148Archivadas_filt, x = "AñoFiscal", y = "ÓrdenesArchivadas", fill = "Razón",
-                                                   xlab = "Año fiscal", ylab = "Órdenes de Protección Archivadas", message)
+                                                   xlab = "Año fiscal", ylab = "Órdenes de protección archivadas", message)
       #Titulo de la Grafica
       output$plot_title_OP_LEY148Archivadas <- renderUI({
         title <- "Órdenes de protección ex parte archivadas bajo Ley 148"
@@ -5673,7 +5681,7 @@ server <- function(input, output, session) {
     # Si NO hay región seleccionada, usar el dataset agregado
     if (!has_region) {
       p <- renderBarPlot_facets(OP_LEY148Archivadas_filt_total, x = "AñoFiscal", y = "ÓrdenesArchivadas", fill = "Razón",
-                           xlab = "Año Fiscal", ylab = "Órdenes de Protección Archivadas", fillLab = "Razón de Archivo",
+                           xlab = "Año fiscal", ylab = "Órdenes de protección archivadas", fillLab = "Razón de archivo",
                            colorFill = OP_LEY148Archivadas_fill_Razón,
                            emptyMessage = HTML("Seleccione Razón y Año(s) a visualizar"))
       
@@ -5705,7 +5713,7 @@ server <- function(input, output, session) {
     
     # Si hay selección en todos los filtros, usar dataset completo con facetas
     p <- p <- renderBarPlot_facets(OP_LEY148Archivadas_filt, x = "AñoFiscal", y = "ÓrdenesArchivadas", fill = "Razón",
-                                   xlab = "Año Fiscal", ylab = "Órdenes de Protección Archivadas", fillLab = "Razón de Archivo",
+                                   xlab = "Año fiscal", ylab = "Órdenes de protección archivadas", fillLab = "Razón de archivo",
                                    colorFill = OP_LEY148Archivadas_fill_Razón,
                                    emptyMessage = HTML("Seleccione Razón y Año(s) a visualizar"))
     #Altura predeterminada para la grafica.
@@ -5740,28 +5748,24 @@ server <- function(input, output, session) {
   output$texto_exparteArchivadas <- renderUI({
     regiones <- input$checkGroup_trib_OP_LEY148Archivadas_Región
     if (is.null(regiones) || length(regiones) == 0) {
-      HTML(
-        "<p style='font-size: 16px;padding: 0px;'>
-        Los datos representados en esta gráfica corresponden a
+      tags$p(
+      "Los datos representados en esta gráfica corresponden a
         las órdenes de protección ex parte bajo la Ley 148 archivadas
         por razón y año fiscal para todas las regiones judiciales
         a nivel de Puerto Rico. Los datos para cada año fiscal se
         identifican con el año en que finaliza el mismo, por 
         ejemplo, para los datos del año fiscal 2020-2021, los datos
-        son presentados como año fiscal 2021.
-      </p>"
+        son presentados como año fiscal 2021."
       )
     } else {
-      HTML(
-        "<p style='font-size: 16px;padding: 0px;'>
-        Los datos representados en esta gráfica corresponden a
+      tags$p(
+        "Los datos representados en esta gráfica corresponden a
         las órdenes de protección ex parte bajo la Ley 148 archivadas
         por razón, región judicial y año fiscal.
         Los datos para cada año fiscal se identifican con el
         año en que finaliza el mismo, por ejemplo, para los datos
         del año fiscal 2020-2021, los datos son presentados como 
-        año fiscal 2021.
-      </p>"
+        año fiscal 2021."
       )
     }
   })
@@ -5885,7 +5889,7 @@ server <- function(input, output, session) {
     if (!has_año || !has_razon) {
       message <- HTML("Seleccione Razón y Año(s) a visualizar")
       empty_plot <- create_empty_plot_with_message(OP_LEY148Denegadas_filt, x = "AñoFiscal", y = "ÓrdenesDenegadas", fill = "Razón",
-                                                   xlab = "Año fiscal", ylab = "Órdenes de Protección Denegadas", message)
+                                                   xlab = "Año fiscal", ylab = "Órdenes de protección denegadas", message)
       #Titulo de la Grafica
       output$plot_title_OP_LEY148Denegadas <- renderUI({
         title <- "Órdenes de protección denegadas bajo Ley 148 por razón de denegación"
@@ -5897,7 +5901,7 @@ server <- function(input, output, session) {
     # Si NO hay región seleccionada, usar el dataset agregado
     if (!has_region) {
       p <- renderBarPlot_facets(OP_LEY148Denegadas_filt_total, x = "AñoFiscal", y = "ÓrdenesDenegadas", fill = "Razón",
-                                xlab = "Año Fiscal", ylab = "Órdenes de Protección Denegadas", fillLab = "Razón de Denegación",
+                                xlab = "Año fiscal", ylab = "Órdenes de protección denegadas", fillLab = "Razón de denegación",
                                 colorFill = OP_LEY148Denegadas_fill_Razón,
                                 emptyMessage = HTML("Seleccione Razón y Año(s) a visualizar"))
       
@@ -5930,7 +5934,7 @@ server <- function(input, output, session) {
     
     # Si hay selección en todos los filtros, usar dataset completo con facetas
     p <- renderBarPlot_facets(OP_LEY148Denegadas_filt, x = "AñoFiscal", y = "ÓrdenesDenegadas", fill = "Razón",
-                              xlab = "Año Fiscal", ylab = "Órdenes de Protección Denegadas", fillLab = "Razón de Denegación",
+                              xlab = "Año fiscal", ylab = "Órdenes de protección denegadas", fillLab = "Razón de denegación",
                               colorFill = OP_LEY148Denegadas_fill_Razón,
                               emptyMessage = HTML("Seleccione Razón y Año(s) a visualizar"))
   
@@ -5968,29 +5972,25 @@ server <- function(input, output, session) {
   output$texto_Denegadas <- renderUI({
     regiones <- input$checkGroup_trib_OP_LEY148Denegadas_Región
     if (is.null(regiones) || length(regiones) == 0) {
-      HTML(
-        "<p style='font-size: 16px;padding: 0px;'>
-        Los datos representados en esta gráfica corresponden a
+      tags$p(
+      "Los datos representados en esta gráfica corresponden a
         las órdenes de protección por violencia sexual denegadas
         bajo la Ley 148 por razón de denegación y año fiscal para todas
         las regiones judiciales de Puerto Rico.
         Los datos para cada año fiscal se identifican con el
         año en que finaliza el mismo, por ejemplo, para los datos
         del año fiscal 2020-2021, los datos son presentados como 
-        año fiscal 2021.
-      </p>"
+        año fiscal 2021."
       )
     } else {
-      HTML(
-        "<p style='font-size: 16px;padding: 0px;'>
-        Los datos representados en esta gráfica corresponden a
+      tags$p(
+        "Los datos representados en esta gráfica corresponden a
         las órdenes de protección por violencia sexual denegadas
         bajo la Ley 148 por razón de denegación, región judicial y año
         fiscal. Los datos para cada año fiscal se identifican con el
         año en que finaliza el mismo, por ejemplo, para los datos
         del año fiscal 2020-2021, los datos son presentados como 
-        año fiscal 2021. 
-      </p>"
+        año fiscal 2021."
       )
     }
   })
@@ -6117,7 +6117,7 @@ server <- function(input, output, session) {
     if (!has_año || !has_delito) {
       message <- HTML("Seleccione Delito y Año(s) a visualizar")
       empty_plot <- create_empty_plot_with_message(OP_LEY148FinalEmitidas_filt, x = "AñoFiscal", y = "ÓrdenesEmitidas", fill = "Delito",
-                                                   xlab = "Año fiscal", ylab = "Órdenes de Protección Emitidas", message)
+                                                   xlab = "Año fiscal", ylab = "Órdenes de protección emitidas", message)
       #Titulo de la Grafica
       output$plot_title_OP_LEY148FinalEmitidas <- renderUI({
         title <- "Órdenes de protección emitidas bajo Ley 148"
@@ -6129,7 +6129,7 @@ server <- function(input, output, session) {
     # Si NO hay región seleccionada, usar el dataset agregado
     if (!has_region) {
       p <- renderBarPlot_facets(OP_LEY148FinalEmitidas_filt_total, x = "AñoFiscal", y = "ÓrdenesEmitidas", fill = "Delito",
-                                xlab = "Año Fiscal", ylab = "Órdenes de Protección Emitidas", fillLab = "Delito Cometido",
+                                xlab = "Año fiscal", ylab = "Órdenes de protección emitidas", fillLab = "Delito cometido",
                                 colorFill = OP_LEY148FinalEmitidas_fill_Delito,
                                 emptyMessage = HTML("Seleccione Delito(s), Región Judicial \n y Año(s) a visualizar"))
       
@@ -6161,7 +6161,7 @@ server <- function(input, output, session) {
     })
     
     p <- renderBarPlot_facets(OP_LEY148FinalEmitidas_filt, x = "AñoFiscal", y = "ÓrdenesEmitidas", fill = "Delito",
-                              xlab = "Año Fiscal", ylab = "Órdenes de Protección Emitidas", fillLab = "Delito Cometido",
+                              xlab = "Año fiscal", ylab = "Órdenes de protección emitidas", fillLab = "Delito cometido",
                               colorFill = OP_LEY148FinalEmitidas_fill_Delito,
                               emptyMessage = HTML("Seleccione Delito(s), Región Judicial \n y Año(s) a visualizar"))
     #Altura predeterminada para la grafica.
@@ -6198,27 +6198,23 @@ server <- function(input, output, session) {
   output$texto_FinalEmitidas <- renderUI({
     regiones <- input$checkGroup_trib_OP_LEY148FinalEmitidas_Región
     if (is.null(regiones) || length(regiones) == 0) {
-      HTML(
-        "<p style='font-size: 16px;padding: 0px;'>
-        Los datos representados en esta gráfica corresponden a
+      tags$p(
+        "Los datos representados en esta gráfica corresponden a
         las órdenes de protección emitidas bajo la Ley 148 por delito
         cometido y año fiscal para todas las regiones judiciales
         de Puerto Rico. Los datos para cada
         año fiscal se identifican con el año en que finaliza
         el mismo, por ejemplo, para los datos del año fiscal 2020-2021,
-        los datos son presentados como año fiscal 2021.
-      </p>"
+        los datos son presentados como año fiscal 2021."
       )
     } else {
-      HTML(
-        "<p style='font-size: 16px;padding: 0px;'>
-        Los datos representados en esta gráfica corresponden a
+      tags$p(
+        "Los datos representados en esta gráfica corresponden a
         las órdenes de protección emitidas bajo la Ley 148 por delito
         cometido, región judicial y año fiscal. Los datos para cada
         año fiscal se identifican con el año en que finaliza
         el mismo, por ejemplo, para los datos del año fiscal 2020-2021,
-        los datos son presentados como año fiscal 2021. 
-      </p>"
+        los datos son presentados como año fiscal 2021."
       )
     }
   })
@@ -6334,7 +6330,7 @@ server <- function(input, output, session) {
     } else {
       # Si todas las opciones están seleccionadas, crear la gráfica
       p <- renderBarPlot_facets(OP_LEY148Genero_filt, x = "AñoFiscal", y = "Solicitudes", fill = "Parte",
-                         xlab = "Año fiscal", ylab = "Solicitudes de Ordenes de Protección", fillLab = "Parte",
+                         xlab = "Año fiscal", ylab = "Solicitudes de órdenes de protección", fillLab = "Parte",
                          colorFill = OP_LEY148Genero_fill_Parte,
                          emptyMessage = "Seleccione Parte(s), Sexo y Año(s) a visualizar")
       #Altura predeterminada para la grafica.
@@ -6354,7 +6350,7 @@ server <- function(input, output, session) {
     
     # Crear la gráfica vacía con mensaje
     empty_plot <- create_empty_plot_with_message(OP_LEY148Genero_filt, x = "AñoFiscal", y = "Solicitudes", fill = "Parte",
-                                                 xlab = "Año fiscal", ylab = "Solicitudes de Ordenes de Protección", message)
+                                                 xlab = "Año fiscal", ylab = "Solicitudes de órdenes de protección", message)
     convert_to_plotly(empty_plot, tooltip = "text")
   })
   
@@ -6479,7 +6475,7 @@ server <- function(input, output, session) {
     } else {
       # Si todas las opciones están seleccionadas, crear la gráfica
       p <- renderBarPlot_facets(tribCasosCrim_filt, x = "AñoFiscal", y = "Cantidad", fill = "Delito",
-                                xlab = "Año Fiscal", ylab = "Casos", fillLab = "Delito Cometido",
+                                xlab = "Año fiscal", ylab = "Casos", fillLab = "Delito cometido",
                                 colorFill = tribCasosCrim_fill_Delito,
                                 emptyMessage = HTML("Seleccione Delito(s), Estado del caso \n y Año(s) a visualizar"), barWidth = 0, xGap = 0)
       #Altura predeterminada para la grafica.
@@ -6500,7 +6496,7 @@ server <- function(input, output, session) {
     
     # Crear la gráfica vacía con mensaje
     empty_plot <- create_empty_plot_with_message(tribCasosCrim_filt, x = "AñoFiscal", y = "Cantidad", fill = "Delito",
-                                                 xlab = "Año Fiscal", ylab = "Casos", message)
+                                                 xlab = "Año fiscal", ylab = "Casos", message)
     convert_to_plotly(empty_plot, tooltip = "text")
   })
   
@@ -6574,7 +6570,7 @@ server <- function(input, output, session) {
   # })
   #### Tab de Definiciones ####
   definitions_trib <- list(
-    list(word = "Año Fiscal", definition = "Período de 12 meses comprendido entre el 1ro de julio de un año y el 30
+    list(word = "Año fiscal", definition = "Período de 12 meses comprendido entre el 1ro de julio de un año y el 30
          de junio del año siguiente, y que se usa como el calendario presupuestario de las agencias públicas. Los datos 
          para cada año fiscal se identifican con el año en que finaliza el mismo, por ejemplo, para los datos del año 
          fiscal 2020-2021, los datos son presentados como año fiscal 2021."),
@@ -6592,10 +6588,10 @@ server <- function(input, output, session) {
          ),
     list(word = "Organización", definition = "Poder Judicial de Puerto Rico, Oficina de Administración de los Tribunales,
          Directoria de Operaciones, Oficina de Estadísticas."),
-    list(word = "Orden de Protección", definition = "Es un remedio civil expedido por escrito bajo el sello de un Tribunal,
+    list(word = "Orden de protección", definition = "Es un remedio civil expedido por escrito bajo el sello de un Tribunal,
          en la cual se dictan las medidas a una persona agresora para que ésta se abstenga de incurrir o llevar a cabo 
          determinados actos o conducta constitutivos de violencia doméstica."),
-    list(word = "Órdenes de protección ex parte", definition = "Es una orden emitida por el Tribunal de Primera Instancia 
+    list(word = "Ordenes de protección ex parte", definition = "Es una orden emitida por el Tribunal de Primera Instancia 
          luego de escuchar a la parte peticionaria (persona que solicita la orden) y hacer una determinación provisional 
          sobre los hechos."),
     list(word = "Peticionaria", definition = "Persona que solicita una orden de protección."),
@@ -6606,7 +6602,7 @@ server <- function(input, output, session) {
          interés en la región judicial especificada, se identifica como hombre o mujer."),
     list(word = "Solicitudes de órdenes de protección", definition = "Se define como todas las peticiones de orden de protección
          realizadas en el periodo de tiempo de interés en la región judicial especificada."),
-    list(word = "Violencia Sexual", definition = "Cualquier acto que degrada o daña el cuerpo y/o la sexualidad de la víctima
+    list(word = "Violencia sexual", definition = "Cualquier acto que degrada o daña el cuerpo y/o la sexualidad de la víctima
          y que por tanto atenta contra su libertad, dignidad e integridad física. Es una expresión de abuso de poder que implica
          la supremacía masculina sobre la mujer, al denigrar y concebirla como objeto.")
   )
@@ -6703,7 +6699,7 @@ server <- function(input, output, session) {
       # Si todas las opciones están seleccionadas, crear la gráfica
       p <- renderBarPlot_stack(safekitsDF_filt, x = "Año", y = "Total", fill = "Kits",
                                title = HTML(""),
-                               xlab = "Año", ylab = "Total de kits distribuidos", fillLab = "Estado de Querella",
+                               xlab = "Año", ylab = "Total de kits distribuidos", fillLab = "Estado de querella",
                                colorFill = safekitsDF_fill_Kits,
                                emptyMessage = "Seleccione Estado de querella y Año(s) a visualizar")
       
@@ -6949,7 +6945,7 @@ server <- function(input, output, session) {
     } else {
       # Si todas las opciones están seleccionadas, crear la gráfica
       p <- renderBarPlot_facets(safekitsDF_analizados_filt, "Año", "Total", "Laboratorio",
-                                "Año", "Total de Kits Analizados", fillLab = "Laboratorio", colorFill = safekitsDF_analizados_fill_Laboratorio, 
+                                "Año", "Total de kits analizados", fillLab = "Laboratorio", colorFill = safekitsDF_analizados_fill_Laboratorio, 
                                 emptyMessage = "Seleccione Laboratorio(s) y Año(s) a visualizar",barWidth = 0, xGap = 0)
       
       p <- convert_to_plotly(p, tooltip = "text") %>% layout(height = 450)
@@ -6958,7 +6954,7 @@ server <- function(input, output, session) {
     }
     # Crear la gráfica vacía con mensaje
     empty_plot <- create_empty_plot_with_message(safekitsDF_analizados_filt, x = "Año", y = "Total", fill = "Laboratorio", 
-                                                 xlab = "Año", ylab = "Total de Kits Analizados", message)
+                                                 xlab = "Año", ylab = "Total de kits analizados", message)
     
     convert_to_plotly(empty_plot, tooltip = "text")
   })
@@ -7092,8 +7088,8 @@ server <- function(input, output, session) {
   
   #### Tab de Definiciones ####
   definitions_icf <- list(
-    list(word = "Actos Lascivos", definition = "El Código Penal de Puerto Rico define el delito de actos lascivos como aquel en el cual, sin intentar consumar el delito de agresión sexual, se someta a otra persona a un acto que tienda a despertar, excitar o satisfacer la pasión o deseos sexuales de la persona imputada."),
-    list(word = "Agresión Sexual", definition = HTML("El Código Penal de Puerto Rico define el delito de agresión sexual como llevar a cabo, o provocar que otra persona lleve a cabo, un acto orogenital o una penetración sexual (vaginal o anal, ya sea esta genital, digital o instrumental) en cualquiera de estas circunstancias:
+    list(word = "Actos lascivos", definition = "El Código Penal de Puerto Rico define el delito de actos lascivos como aquel en el cual, sin intentar consumar el delito de agresión sexual, se someta a otra persona a un acto que tienda a despertar, excitar o satisfacer la pasión o deseos sexuales de la persona imputada."),
+    list(word = "Agresión sexual", definition = HTML("El Código Penal de Puerto Rico define el delito de agresión sexual como llevar a cabo, o provocar que otra persona lleve a cabo, un acto orogenital o una penetración sexual (vaginal o anal, ya sea esta genital, digital o instrumental) en cualquiera de estas circunstancias:
           <ul>      
           <br>
           <li> Si a la víctima se le disminuyó, sin esta consentir o sin saberlo, su capacidad de consentir mediante algún medio hipnótico, narcótico, deprimente o estimulante.; 
@@ -7105,13 +7101,13 @@ server <- function(input, output, session) {
           </ul>")),
     list(word = "Evidencia", definition = "Se refiere a cualquier información, datos, pruebas o testimonios que respaldan una afirmación, teoría o argumento. En diferentes contextos, la evidencia puede ser utilizada para respaldar conclusiones científicas, legales, filosóficas o incluso personales. La calidad y fiabilidad de la evidencia pueden variar según la fuente, el método de recopilación y el contexto en el que se utilice. En general, se busca que la evidencia sea objetiva, verificable y relevante para el tema en cuestión."),
     list(word = "Kits", definition = "Equipo utilizado por profesionales de la salud para la recuperación de evidencia forense en casos de violencia sexual. Consiste en una caja que contiene instrucciones y materiales que facilitan la recolección de evidencia. También conocido como <i>Sexual Assault Kit</i> o, por sus siglas en inglés, <i>SAK</i>."),
-    list(word = "Kit con Querella", definition = "Kit de recolección de evidencia forense que se acompaña con la querella radicada por la víctima sobreviviente de violencia sexual. Cuenta con un número otorgado por el ppr."),
-    list(word = "Kit sin Querella", definition = "Kit de recolección de evidencia forense que no se acompaña con una querella, pues la víctima sobreviviente de violencia sexual no ha radicado querella en el ppr."),
-    list(word = "Mayor de Edad", definition = "Toda persona con 18 años o más."),
-    list(word = "Menor de Edad", definition = "Toda persona entre las edades de 0 a 18 años."),
+    list(word = "Kit con querella", definition = "Kit de recolección de evidencia forense que se acompaña con la querella radicada por la víctima sobreviviente de violencia sexual. Cuenta con un número otorgado por el ppr."),
+    list(word = "Kit sin querella", definition = "Kit de recolección de evidencia forense que no se acompaña con una querella, pues la víctima sobreviviente de violencia sexual no ha radicado querella en el ppr."),
+    list(word = "Mayor de edad", definition = "Toda persona con 18 años o más."),
+    list(word = "Menor de edad", definition = "Toda persona entre las edades de 0 a 18 años."),
     list(word = "Querella", definition = "Mecanismo que tiene disponible una persona para reportar a la policía un incidente que entiende debe ser investigado por ésta. El incidente puede tratarse de uno que involucre un delito, una infracción, una persona desaparecida, entre otros."),
     list(word = "Tendencia", definition = "Dirección o patrón observado en datos o eventos que muestra una inclinación hacia cierto resultado o comportamiento a lo largo del tiempo."),
-    list(word = "Violencia Sexual", definition = "Cualquier acto que degrada o daña el cuerpo y/o la sexualidad de la víctima y que por tanto atenta contra su libertad, dignidad e integridad física. Es una expresión de abuso de poder que implica la supremacía masculina sobre la mujer, al denigrar y concebirla como objeto.")
+    list(word = "Violencia sexual", definition = "Cualquier acto que degrada o daña el cuerpo y/o la sexualidad de la víctima y que por tanto atenta contra su libertad, dignidad e integridad física. Es una expresión de abuso de poder que implica la supremacía masculina sobre la mujer, al denigrar y concebirla como objeto.")
   )
   
   # Convertir lista a dataframe

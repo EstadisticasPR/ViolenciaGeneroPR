@@ -51,7 +51,7 @@ cleanSheet_homiEdad <- function(data) {
     ) %>%
     replace_na(list(Casos = 0)) %>%
     mutate(
-      Edad = str_replace(Edad, "^Menos de 15 años$", "menos de 15 años"),
+      Edad = str_replace(Edad, "^Menos de 15 años$", "Menos de 15 años"),
       Edad = factor(Edad, levels = unique(Edad)),
       Año = factor(Año)
     ) %>%
@@ -104,7 +104,7 @@ cleanSheet_dfMalt <- function(data, years) {
       Femenino = `Cantidad Femenino`
     ) %>%
     mutate(
-      `Ambos Sexos` = Masculino + Femenino
+      `Ambos sexos` = Masculino + Femenino
     ) %>%
     pivot_longer(
       !c(`Tipo de Maltrato`, Año),
@@ -114,9 +114,9 @@ cleanSheet_dfMalt <- function(data, years) {
     mutate(
       `Tipo de Maltrato` = factor(`Tipo de Maltrato`,
                                   levels = c(
-                                    "Abuso Sexual", "Explotación", "Maltrato Físico",
-                                    "Negligencia", "Negligencia Educativa", "Negligencia Emocional",
-                                    "Negligencia Médica", "Trata Humana", "Otro"
+                                    "Abuso sexual", "Explotación", "Maltrato físico",
+                                    "Negligencia", "Negligencia educativa", "Negligencia emocional",
+                                    "Negligencia médica", "Trata humana", "Otro"
                                   ),
                                   ordered = TRUE
       ),
@@ -144,8 +144,8 @@ cleanSheet_dfMalt <- function(data, years) {
       Maltrato = factor(
         Maltrato,
         levels = c(
-          "Abuso Sexual", "Explotación", "Maltrato Físico",
-          "Trata Humana", "Negligencia", "Otro"
+          "Abuso sexual", "Explotación", "Maltrato físico",
+          "Trata humana", "Negligencia", "Otro"
         ),
         ordered = TRUE
       )
@@ -180,12 +180,12 @@ cleanSheet_dfDeli <- function(file_path, years) {
       Delito = factor(Delito),
       Distrito = factor(str_to_title(tolower(`FISCALIA DISTRITO`))),
       Delito = recode(Delito,
-                      "Art3.5" = "Agresión Sexual Conyugal",
-                      "Art3.2" = "Maltrato Agravado",
+                      "Art3.5" = "Agresión sexual conyugal",
+                      "Art3.2" = "Maltrato agravado",
                       "Art3.1" = "Maltrato",
-                      "Art3.3" = "Maltrato por Amenaza",
-                      "Art3.4" = "Maltrato por Restricción de Libertad",
-                      "Art2.8" = "Incumplimiento de la Órden de Protección"
+                      "Art3.3" = "Maltrato por amenaza",
+                      "Art3.4" = "Maltrato por restricción de libertad",
+                      "Art2.8" = "Incumplimiento de la órden de protección"
       )
     ) %>%
     replace_na(list(Casos = 0)) %>%
@@ -362,17 +362,17 @@ cleanSheet_despDF <- function(file, tipo = c("Adultas", "Menores")) {
   # ---- Filtros según tipo ----
   if (tipo == "Adultas") {
     df <- df %>%
-      filter(!grepl("Adultas Desaparecidas", Estado, ignore.case = TRUE)) %>%
-      filter(!grepl("Menores Desaparecidas", Estado, ignore.case = TRUE)) %>%
-      filter(!grepl("Menores Localizadas", Estado, ignore.case = TRUE)) %>%
-      filter(!grepl("Menores sin Localizar", Estado, ignore.case = TRUE))
+      filter(!grepl("Adultas desaparecidas", Estado, ignore.case = TRUE)) %>%
+      filter(!grepl("Menores desaparecidas", Estado, ignore.case = TRUE)) %>%
+      filter(!grepl("Menores localizadas", Estado, ignore.case = TRUE)) %>%
+      filter(!grepl("Menores sin localizar", Estado, ignore.case = TRUE))
     
   } else if (tipo == "Menores") {
     df <- df %>%
-      filter(!grepl("Adultas Desaparecidas", Estado, ignore.case = TRUE)) %>%
-      filter(!grepl("Menores Desaparecidas", Estado, ignore.case = TRUE)) %>%
-      filter(!grepl("Adultas Localizadas", Estado, ignore.case = TRUE)) %>%
-      filter(!grepl("Adultas Sin Localizar", Estado, ignore.case = TRUE))
+      filter(!grepl("Adultas desaparecidas", Estado, ignore.case = TRUE)) %>%
+      filter(!grepl("Menores desaparecidas", Estado, ignore.case = TRUE)) %>%
+      filter(!grepl("Adultas localizadas", Estado, ignore.case = TRUE)) %>%
+      filter(!grepl("Adultas sin localizar", Estado, ignore.case = TRUE))
   }
   
   # ---- Limpieza final ----
@@ -411,13 +411,13 @@ cleanSheet_vEdad <- function(file, years = 2021:2026) {
     ) %>%
     mutate(
       Edad = str_replace_all(Edad, c(
-        "^< 16$" = "menos de 16 años",
+        "^< 16$" = "Menos de 16 años",
         ">60$" = "60 años o más"
       )),
       Edad = factor(
         Edad,
         levels = c(
-          "menos de 16 años", "16-29 años", "30-44 años", 
+          "Menos de 16 años", "16-29 años", "30-44 años", 
           "45-59 años","60 años o más", "Desconocida"
         ),
         ordered = TRUE
@@ -425,7 +425,7 @@ cleanSheet_vEdad <- function(file, years = 2021:2026) {
       Año = factor(Año),
       Sexo = factor(
         Sexo,
-        levels = c("Hombres", "Mujeres", "Ambos Sexos", "Desconocido"),
+        levels = c("Hombres", "Mujeres", "Ambos sexos", "Desconocido"),
         ordered = TRUE
       )
     ) %>%
@@ -438,16 +438,14 @@ cleanSheet_vEdad <- function(file, years = 2021:2026) {
 
 #### cleanSheet_pprMalt ####
 cleanSheet_maltPoli <- function(file, years = 2021:2025) {
-  
-  # ---- Leer y añadir año por hoja ----
+
   malt_list <- lapply(as.character(years), function(sheet_name) {
     read_excel(file, sheet = sheet_name) %>%
       mutate(Año = sheet_name)
   })
-  
-  # ---- Unir y transformar ----
+
   df <- malt_list %>%
-    bind_rows() %>%   # mejor que full_join en este caso
+    bind_rows() %>%   
     rename(
       Maltrato = `Tipo de Maltrato`,
       Mujeres = Femenino,
@@ -462,7 +460,7 @@ cleanSheet_maltPoli <- function(file, years = 2021:2025) {
       Maltrato = factor(
         Maltrato,
         levels = c(
-          "Violación Orden de Protección", "Sexual", "Restricción de libertad",
+          "Violación orden de protección", "Sexual", "Restricción de libertad",
           "Psicológico o emocional", "Físico", "Amenaza", "Otro"
         ),
         ordered = TRUE
@@ -471,8 +469,8 @@ cleanSheet_maltPoli <- function(file, years = 2021:2025) {
       Sexo = factor(
         Sexo,
         levels = c(
-          "Hombres", "Mujeres", "Mujer Trans", "Hombre Trans",
-          "No Binario", "Desconocido"
+          "Hombres", "Mujeres", "Mujer trans", "Hombre trans",
+          "No binario", "Desconocido"
         ),
         ordered = TRUE
       )
@@ -486,15 +484,13 @@ cleanSheet_maltPoli <- function(file, years = 2021:2025) {
 #### cleanSheet_pprDS_totales ####
 cleanSheet_pprDS_totales <- function(file, sheets = c("Victimas", "Ofensores")) {
   
-  # ---- Leer y añadir Rol por hoja ----
   ds_list <- lapply(sheets, function(sheet_name) {
     read_excel(file, sheet = sheet_name) %>%
       mutate(Rol = sheet_name)
   })
   
-  # ---- Unir y transformar ----
   df <- ds_list %>%
-    bind_rows() %>%   # mejor que full_join
+    bind_rows() %>%   
     pivot_longer(
       cols = c(Mujeres, Hombres),
       names_to = "Sexo",
@@ -514,15 +510,13 @@ cleanSheet_pprDS_totales <- function(file, sheets = c("Victimas", "Ofensores")) 
 #### cleanSheet_pprDS_victima ####
 cleanSheet_pprDS_victima <- function(file, years = 2019:2026) {
   
-  # ---- Leer y añadir Año por hoja ----
   vict_list <- lapply(as.character(years), function(sheet_name) {
     read_excel(file, sheet = sheet_name) %>%
       mutate(Año = sheet_name)
   })
   
-  # ---- Unir y transformar ----
   df <- vict_list %>%
-    bind_rows() %>%   # apilar todas las hojas
+    bind_rows() %>%   
     rename(Edad = `Grupos de Edad`) %>%
     pivot_longer(
       !c(Edad, Año),
@@ -530,7 +524,7 @@ cleanSheet_pprDS_victima <- function(file, years = 2019:2026) {
       values_to = "Casos"
     ) %>%
     mutate(
-      Edad = str_replace(Edad, "^15 años o menos$", "menos de 15 años"),
+      Edad = str_replace(Edad, "^15 años o menos$", "Menos de 15 años"),
       Edad = factor(Edad, levels = unique(Edad)),
       Año = factor(Año),
       Sexo = factor(Sexo),
@@ -545,13 +539,11 @@ cleanSheet_pprDS_victima <- function(file, years = 2019:2026) {
 #### cleanSheet_pprDS_ofensores ####
 cleanSheet_pprDS_ofensores <- function(file, years = 2019:2026) {
   
-  # ---- Leer y añadir Año por hoja ----
   ofens_list <- lapply(as.character(years), function(sheet_name) {
     read_excel(file, sheet = sheet_name) %>%
       mutate(Año = sheet_name)
   })
   
-  # ---- Unir y transformar ----
   df <- ofens_list %>%
     bind_rows() %>%
     rename(Edad = `Grupos de Edad`) %>%
@@ -561,7 +553,7 @@ cleanSheet_pprDS_ofensores <- function(file, years = 2019:2026) {
       values_to = "Casos"
     ) %>%
     mutate(
-      Edad = str_replace(Edad, "^15 años o menos$", "menos de 15 años"),
+      Edad = str_replace(Edad, "^15 años o menos$", "Menos de 15 años"),
       Edad = factor(Edad, levels = unique(Edad)),
       Año = factor(Año),
       Sexo = factor(Sexo),
@@ -576,13 +568,11 @@ cleanSheet_pprDS_ofensores <- function(file, years = 2019:2026) {
 #### cleanSheet_pprDS_region ####
 cleanSheet_pprDS_region <- function(file, years = 2019:2026) {
   
-  # ---- Leer y añadir Año por hoja ----
   region_list <- lapply(as.character(years), function(sheet_name) {
     read_excel(file, sheet = sheet_name) %>%
       mutate(Año = sheet_name)
   })
   
-  # ---- Unir y transformar ----
   df <- region_list %>%
     bind_rows() %>%
     pivot_longer(
@@ -608,15 +598,13 @@ cleanSheet_pprDS_region <- function(file, years = 2019:2026) {
 #### cleanSheet_pprDS_victimas_agrupados ####
 cleanSheet_pprDS_victimas_agrupados <- function(file, years = 2019:2026) {
   
-  # ---- Leer y añadir Año por hoja ----
   vict_list <- lapply(as.character(years), function(sheet_name) {
     read_excel(file, sheet = sheet_name) %>%
       mutate(Año = sheet_name)
   })
   
-  # ---- Unir y transformar ----
   df <- vict_list %>%
-    bind_rows() %>%   # apilar hojas por año
+    bind_rows() %>%   
     rename(Edad = `Grupos de Edad`) %>%
     pivot_longer(
       !c(Edad, Año),
@@ -637,15 +625,13 @@ cleanSheet_pprDS_victimas_agrupados <- function(file, years = 2019:2026) {
 #### cleanSheet_pprDS_ofensores_agrupados ####
 cleanSheet_pprDS_ofensores_agrupados <- function(file, years = 2019:2026) {
   
-  # ---- Leer y añadir Año por hoja ----
   ofens_list <- lapply(as.character(years), function(sheet_name) {
     read_excel(file, sheet = sheet_name) %>%
       mutate(Año = sheet_name)
   })
   
-  # ---- Unir y transformar ----
   df <- ofens_list %>%
-    bind_rows() %>%   # apilar hojas por año
+    bind_rows() %>%  
     rename(Edad = `Grupos de Edad`) %>%
     pivot_longer(
       !c(Edad, Año),
@@ -666,13 +652,11 @@ cleanSheet_pprDS_ofensores_agrupados <- function(file, years = 2019:2026) {
 #### cleanSheet_pprDS_relacion ####
 cleanSheet_pprDS_relacion <- function(file, years = 2019:2026) {
   
-  # ---- Leer y añadir Año por hoja ----
   relacion_list <- lapply(as.character(years), function(sheet_name) {
     read_excel(file, sheet = sheet_name) %>%
       mutate(Año = sheet_name)
   })
-  
-  # ---- Unir y transformar ----
+ 
   df <- relacion_list %>%
     bind_rows() %>%
     pivot_longer(
@@ -694,13 +678,11 @@ cleanSheet_pprDS_relacion <- function(file, years = 2019:2026) {
 #### cleanSheet_pprDS_tiposdelitos ####
 cleanSheet_pprDS_tiposdelitos <- function(file, years = 2019:2026) {
   
-  # ---- Leer y añadir Año por hoja ----
   delitos_list <- lapply(as.character(years), function(sheet_name) {
     read_excel(file, sheet = sheet_name) %>%
       mutate(Año = sheet_name)
   })
-  
-  # ---- Unir y transformar ----
+
   df <- delitos_list %>%
     bind_rows() %>%
     pivot_longer(
@@ -712,9 +694,9 @@ cleanSheet_pprDS_tiposdelitos <- function(file, years = 2019:2026) {
       Delitos = factor(
         Delitos,
         levels = c(
-          "Violación", "Sodomia", "Actos Lascivos", "Incesto", "Violación Técnica",
-          "Ley 54 (3.5)", "Agresión Sexual", "Maltrato", "Pornografia infantil",
-          "Hostigamiento Sexual", "Maltrato Institucional", "Trata Humana", "Agresión",
+          "Violación", "Sodomia", "Actos lascivos", "Incesto", "Violación técnica",
+          "Ley 54 (3.5)", "Agresión sexual", "Maltrato", "Pornografia infantil",
+          "Hostigamiento sexual", "Maltrato institucional", "Trata humana", "Agresión",
           "Maltrato a menores"
         ),
         ordered = TRUE
@@ -815,7 +797,7 @@ cleansheet_opmAgresores <- function(file){
           "Discrimen de género",
           "Violencia doméstica",
           "Violencia en cita",
-          "Trata Humana",
+          "Trata humana",
           "Otras"
         )
       )
@@ -831,9 +813,9 @@ cleanSheet_OPM <- function(df, hoja, niveles) {
   df %>%
     mutate(
       Año = factor(Año),
-      `Razón para Consulta` = factor(`Razón para Consulta`, levels = niveles)
+      `Razón para consulta` = factor(`Razón para consulta`, levels = niveles)
     ) %>%
-    rename(Año = Año, Razón = `Razón para Consulta`, Cantidad = `Personas Atendidas`) %>%
+    rename(Año = Año, Razón = `Razón para consulta`, Cantidad = `Personas atendidas`) %>%
     replace_na(list(Cantidad = 0)) %>%
     relocate(Año, Razón, Cantidad)
 }
@@ -848,7 +830,7 @@ cleansheet_opmCasos <- function(file){
     "Discrimen de género",
     "Violencia doméstica",
     "Violencia en cita",
-    "Trata Humana",
+    "Trata humana",
     "Otras"
   )
   
@@ -1129,9 +1111,9 @@ cleansheet_dcrAAVSV <- function(file){
                         "Asesinato",
                         "Delitos graves con arma",
                         "Maltrato de menores",
-                        "Ofensores Sexuales",
+                        "Ofensores sexuales",
                         "Secuestro",
-                        "Violencia de genero",
+                        "Violencia de género",
                         "Otros delitos"
                       ),
                       ordered = TRUE
@@ -1168,8 +1150,8 @@ cleansheet_dcrCSVC <- function(file){
                         "Asesinato",
                         "Delitos con armas",
                         "Maltrato de menores",
-                        "Ofensores Sexuales",
-                        "Violencia de Genero",
+                        "Ofensores sexuales",
+                        "Violencia de género",
                         "Otros delitos"
                       ),
                       ordered = TRUE
@@ -1197,7 +1179,8 @@ cleansheet_dcrCSVC <- function(file){
 
 #### Administración de Tribunales ####
 #### cleanSheet_casosCrimLey148 ####
-cleanSheet_casosCrimLey148 <- function(file, sheets = c("2020-2021", "2021-2022", "2022-2023", "2023-2024", "2024-2025")) {
+cleanSheet_casosCrimLey148 <- function(file, sheets = c("2020-2021", "2021-2022", 
+                                                        "2022-2023", "2023-2024", "2024-2025")) {
   
   df_list <- lapply(sheets, function(sheet_name) {
     
@@ -1235,7 +1218,7 @@ cleanSheet_OP_148_SoliGrupEdad <- function(file,
                                            sheets = c("2020-2021", "2021-2022", "2022-2023", 
                                                       "2023-2024", "2024-2025", "2025-2026"),
                                            new_names = c("Total", "20 años o menos", "21-39 años",
-                                                         "40-59 años","60 años o más", "No Indica")) {
+                                                         "40-59 años","60 años o más", "No indica")) {
   
   df_list <- lapply(sheets, function(sheet_name) {
     
@@ -1283,8 +1266,8 @@ cleanSheet_OP_148_SoliGrupEdad <- function(file,
 cleanSheet_OP_Ley148_ex_parteEmitidas <- function(file, 
                                                   sheets = c("2020-2021", "2021-2022", "2022-2023", 
                                                              "2023-2024", "2024-2025"),
-                                                  new_names = c("Total", "Agresión Sexual", "Acoso Sexual",
-                                                                "Actos Lascivos", "Incesto") ) {
+                                                  new_names = c("Total", "Agresión sexual", "Acoso sexual",
+                                                                "Actos lascivos", "Incesto") ) {
   
   df_list <- lapply(sheets, function(sheet_name) {
     
@@ -1334,8 +1317,8 @@ cleanSheet_OP_Ley148_ex_parteEmitidas <- function(file,
 cleanSheet_OP_LEY148Archivadas <- function(file, 
                                            sheets = c("2020-2021", "2021-2022", "2022-2023",
                                                       "2023-2024", "2024-2025", "2025-2026"),
-                                           new_names = c("Total", "Solicitud Peticionaria",
-                                                         "Otra Razón")) {
+                                           new_names = c("Total", "Solicitud peticionaria",
+                                                         "Otra razón")) {
   
   df_list <- lapply(sheets, function(sheet_name) {
     
@@ -1363,7 +1346,7 @@ cleanSheet_OP_LEY148Archivadas <- function(file,
   df <- df_list %>%
     bind_rows() %>%
     mutate(
-      Razón = factor(Razón, levels = c("Solicitud Peticionaria", "Otra Razón")),
+      Razón = factor(Razón, levels = c("Solicitud peticionaria", "Otra razón")),
       Región = factor(Región),
       AñoFiscal = factor(case_when(
         AñoFiscal == "2020-2021" ~ "2021",
@@ -1386,9 +1369,9 @@ cleanSheet_OP_LEY148Archivadas <- function(file,
 cleanSheet_OP_LEY148Denegadas <- function(file, 
                                           sheets = c("2020-2021", "2021-2022", "2022-2023", 
                                                      "2023-2024", "2024-2025", "2025-2026"),
-                                          new_names = c("No Aplican Disposiciones Ley148", 
+                                          new_names = c("No aplican disposiciones Ley148", 
                                                         "No ha lugar archivo de petición",
-                                                        "No Prueban Elementos",
+                                                        "No prueban elementos",
                                                         "Otros")) {
   
   df_list <- lapply(sheets, function(sheet_name) {
@@ -1435,8 +1418,8 @@ cleanSheet_OP_LEY148Denegadas <- function(file,
 cleanSheet_OP_LEY148FinalEmitidas <- function(file, 
                                               sheets = c("2020-2021", "2021-2022", "2022-2023",
                                                          "2023-2024", "2024-2025", "2025-2026"),
-                                              new_names = c("Total", "Agresión Sexual", "Acoso Sexual",
-                                                            "Actos Lascivos", "Incesto")) {
+                                              new_names = c("Total", "Agresión sexual", "Acoso sexual",
+                                                            "Actos lascivos", "Incesto")) {
   
   df_list <- lapply(sheets, function(sheet_name) {
     read_excel(file, sheet = sheet_name) %>%
@@ -1522,9 +1505,9 @@ cleanSheet_OP_LEY148Genero <- function(file, sheets = c("2020-2021", "2021-2022"
 cleanSheet_tribCasosCrim <- function(file, 
                                      sheets = c("2019-2020", "2020-2021", "2021-2022", 
                                                 "2022-2023", "2023-2024", "2024-2025", "2025-2026"),
-                                     new_names = c("Delito", "Pendiente Inicio", "Presentados", 
-                                                   "A Resolver", "Condenas", "Absoluciones", 
-                                                   "Archivos", "Traslados", "Otros", "Total", "Pendiente Final")) {
+                                     new_names = c("Delito", "Pendiente inicio", "Presentados", 
+                                                   "A resolver", "Condenas", "Absoluciones", 
+                                                   "Archivos", "Traslados", "Otros", "Total", "Pendiente final")) {
   
   df_list <- lapply(sheets, function(sheet_name) {
     read_excel(file, sheet = sheet_name) %>%
@@ -1547,8 +1530,8 @@ cleanSheet_tribCasosCrim <- function(file,
     bind_rows() %>%
     mutate(
       Delito = factor(Delito),
-      Casos = factor(Casos, levels = c("A Resolver", "Absoluciones", "Archivos", "Condenas", 
-                                       "Pendiente Inicio", "Pendiente Final", "Presentados",
+      Casos = factor(Casos, levels = c("A resolver", "Absoluciones", "Archivos", "Condenas", 
+                                       "Pendiente inicio", "Pendiente final", "Presentados",
                                        "Traslados", "Otros"), ordered = TRUE),
       AñoFiscal = recode(AñoFiscal,
                          "2019-2020" = "2020",
@@ -1571,7 +1554,7 @@ cleanSheet_tribCasosCrim <- function(file,
 
 
 
-#### Centro de Ayuda a Victimas de Violencia ####
+#### Instituto de Ciencias Forences ####
 #### cleansheet_safekitsDF ####
 cleansheet_safekitsDF <- function(file){
   
@@ -1677,8 +1660,8 @@ cleansheet_safekitsDF_analizados <- function(file){
     mutate(
       Laboratorio = factor(Laboratorio, 
                            levels = c("Laboratorio Forense", 
-                                      "Laboratorios Externos: BODE",
-                                      "Laboratorios Externos: DNA Solutions")),
+                                      "Laboratorios externos: BODE",
+                                      "Laboratorios externos: DNA Solutions")),
       Año = factor(Año)
     )
   
@@ -1700,8 +1683,8 @@ cleansheet_safekitsDF_analizados <- function(file){
     mutate(
       Laboratorio = factor(Laboratorio, 
                            levels = c("Laboratorio Forense", 
-                                      "Laboratorios Externos: BODE",
-                                      "Laboratorios Externos: DNA Solutions")),
+                                      "Laboratorios externos: BODE",
+                                      "Laboratorios externos: DNA Solutions")),
       Año = factor(Año)
     )
   
@@ -2305,7 +2288,8 @@ renderBarPlot_facets <- function(data, x, y, fill, xlab, ylab, fillLab = fill, c
         axis.text.x = element_text(angle = 45, hjust = 1),
         panel.border = element_rect(colour = "black", fill = NA, size = 1),
         plot.margin = margin(t = 105, r = 50, b = 100, l = 50),
-        panel.grid.major.x = element_blank() # Elimina el grid line por defacto en el eje de X
+        panel.grid.major.x = element_blank(), # Elimina el grid line por defacto en el eje de X
+        axis.title.x = element_text(margin = margin(t = 15))
       ) 
     if (length(unique(data_df[[x]])) > 1) {
       p <- p + geom_vline(xintercept = seq(1.5, length(unique(data_df[[x]])) - 0.5, by = 1), #Grid line en x
