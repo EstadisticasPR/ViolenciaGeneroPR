@@ -73,7 +73,7 @@ server <- function(input, output, session) {
     } else {
       # Si todas las opciones están seleccionadas, crear la gráfica
       p <- renderBarPlot_facets(homiEdad_filt, "Año", "Casos", "Edad",
-                         "Año", "Cantidad de víctimas", fillLab = "Grupo de edad", colorFill = homiEdad_fill_edad, 
+                         "Año", "Número de víctimas", fillLab = "Grupo de edad", colorFill = homiEdad_fill_edad, 
                          emptyMessage = "Seleccione Grupo de Edad y Año(s) a visualizar",barWidth = 0, xGap = 0)
  
       p <- convert_to_plotly(p, tooltip = "text") %>% layout(height = 450)
@@ -83,13 +83,13 @@ server <- function(input, output, session) {
     
     # Crear la gráfica vacía con mensaje
     empty_plot <- create_empty_plot_with_message(homiEdad_filt, "Año", "Casos", "Edad",
-                                                 "Año", "Cantidad de víctimas", message)
+                                                 "Año", "Número de víctimas", message)
     convert_to_plotly(empty_plot, tooltip = "text")
   })
   
   #Titulo de la Grafica
   output$plot_title_homiEdad <- renderUI({
-    title <- "Homicidios de mujeres por grupo de edad y año"
+    title <- "Homicidios de mujeres por grupo de edad y años"
   })
 
   
@@ -449,7 +449,7 @@ server <- function(input, output, session) {
   
   #Titulo de la Grafica
   output$plot_title_dfMalt <- renderUI({
-    title <- "Casos anuales de maltrato infantil por sexo y tipo"
+    title <- "Casos anuales de maltrato infantil por sexo y tipo de maltrato"
   })
   
   dfMalt_filt_rename <- reactive({
@@ -685,7 +685,7 @@ server <- function(input, output, session) {
     if (!has_año || !has_delito) {
       message <- HTML("Seleccione Delito y Año(s) a visualizar")
       empty_plot <- create_empty_plot_with_message(data = dfDeli_filt, x = "Año", y = "Casos", fill = "Delito",
-                                                   xlab = "Año", ylab = "Cantidad de casos", message)
+                                                   xlab = "Año", ylab = "Número de casos", message)
       
       #Titulo de la Grafica
       output$plot_title_dfDeli <- renderUI({
@@ -698,7 +698,7 @@ server <- function(input, output, session) {
     # Si NO hay región seleccionada, usar el dataset agregado
     if (!has_distrito) {
       p <- renderBarPlot_facets(dfDeli_filt_total, x = "Año", y = "Casos", fill = "Delito",
-                                xlab = "Año", ylab = "Cantidad de casos",
+                                xlab = "Año", ylab = "Número de casos",
                                 fillLab = "Artículo de Ley 54", colorFill = dfDeli_fill_Delito,
                                 emptyMessage = HTML("Seleccione Articulo(s) de Ley 54, Año(s) y Distrito(s)"))
       
@@ -720,7 +720,7 @@ server <- function(input, output, session) {
     })
     
     p <- renderBarPlot_facets(dfDeli_filt, x = "Año", y = "Casos", fill = "Delito",
-                              xlab = "Año", ylab = "Cantidad de casos",
+                              xlab = "Año", ylab = "Número de casos",
                               fillLab = "Artículo de Ley 54", colorFill = dfDeli_fill_Delito,
                               emptyMessage = HTML("Seleccione Articulo(s) de Ley 54, Año(s) y Distrito(s)"))
     #Altura predeterminada para la grafica.
@@ -754,7 +754,8 @@ server <- function(input, output, session) {
         "Los datos representados en esta gráfica corresponden al
       total de casos radicados por Artículo
       de la Ley 54 desde el año natural 2020 al 2026.
-      Los datos para el año 2026 son preliminares."
+      Los datos para el año 2026 son preliminares
+        hasta el mes de junio."
       )
       
     } else {
@@ -1036,7 +1037,7 @@ server <- function(input, output, session) {
       message <- "Seleccione Región de Vivienda y Año(s) a visualizar"
       # Crear la gráfica vacía con mensaje
       empty_plot <- create_empty_plot_with_message(data = dfAvp_region_soli_filt, x = "Año", y = "Cantidad", fill = "Estado",
-                                                   xlab = "Año", ylab = "Cantidad de viviendas públicas solicitadas", message)
+                                                   xlab = "Año", ylab = "Viviendas solicitadas", message)
 
       #Titulo de la Grafica
       output$plot_title_dfAvp_soli <- renderUI({
@@ -1049,7 +1050,7 @@ server <- function(input, output, session) {
     # Si NO hay región seleccionada, usar el dataset agregado
     if (!has_region) {
       p <- renderBarPlot_facets(dfAvp_region_soli_filt_total, x = "Año", y = "Cantidad", fill = "Estado",
-                                xlab = "Año", ylab = "Cantidad de viviendas públicas solicitadas", fillLab = "Estado de la vivienda",
+                                xlab = "Año", ylab = "Viviendas solicitadas", fillLab = "Estado de la vivienda",
                                 colorFill = dfAvp_fill_status,
                                 emptyMessage = "Seleccione Región de Vivienda y Año(s) a visualizar")
    
@@ -1074,7 +1075,7 @@ server <- function(input, output, session) {
     })
     
     p <- renderBarPlot_facets(dfAvp_region_soli_filt, x = "Año", y = "Cantidad", fill = "Estado",
-                              xlab = "Año", ylab = "Cantidad de viviendas públicas solicitadas", fillLab = "Estado de la vivienda",
+                              xlab = "Año", ylab = "Viviendas solicitadas", fillLab = "Estado de la vivienda",
                               colorFill = dfAvp_fill_status,
                               emptyMessage = "Seleccione Región de Vivienda y Año(s) a visualizar")
     #Altura predeterminada para la grafica.
@@ -1113,7 +1114,8 @@ server <- function(input, output, session) {
         "Los datos representados en esta gráfica corresponden al
       total de viviendas públicas solicitadas por
       violencia de la Administración de Vivienda Pública
-      desde el año natural 2017 al 2026."
+      desde el año natural 2017 al 2026. Los datos para el
+        2026 son preliminares hasta el mes de septiembre."
       )
       
     } else {
@@ -1224,7 +1226,7 @@ server <- function(input, output, session) {
       message <- "Seleccione Región de Vivienda y Año(s) a visualizar"
       # Crear la gráfica vacía con mensaje
       empty_plot <- create_empty_plot_with_message(data = dfAvp_region_asig_filt, x = "Año", y = "Cantidad", fill = "Estado",
-                                                   xlab = "Año", ylab = "Cantidad de viviendas públicas asignadas", message)
+                                                   xlab = "Año", ylab = "Viviendas asignadas", message)
       
       #Titulo de la Grafica
       output$plot_title_dfAvp_asig <- renderUI({
@@ -1237,7 +1239,7 @@ server <- function(input, output, session) {
     # Si NO hay región seleccionada, usar el dataset agregado
     if (!has_region) {
       p <- renderBarPlot_facets(dfAvp_region_asig_filt_total, x = "Año", y = "Cantidad", fill = "Estado",
-                                xlab = "Año", ylab = "Cantidad de viviendas públicas asignadas", fillLab = "Estado de la vivienda",
+                                xlab = "Año", ylab = "Viviendas asignadas", fillLab = "Estado de la vivienda",
                                 colorFill = dfAvp_fill_status,
                                 emptyMessage = "Seleccione Región de Vivienda y Año(s) a visualizar")
       
@@ -1262,7 +1264,7 @@ server <- function(input, output, session) {
     })
     
     p <- renderBarPlot_facets(dfAvp_region_asig_filt, x = "Año", y = "Cantidad", fill = "Estado",
-                              xlab = "Año", ylab = "Cantidad de viviendas públicas asignadas", fillLab = "Estado de la vivienda",
+                              xlab = "Año", ylab = "Viviendas asignadas", fillLab = "Estado de la vivienda",
                               colorFill = dfAvp_fill_status,
                               emptyMessage = "Seleccione Región de Vivienda y Año(s) a visualizar")
     #Altura predeterminada para la grafica.
@@ -1301,7 +1303,8 @@ server <- function(input, output, session) {
         "Los datos representados en esta gráfica corresponden al
       total de viviendas públicas asignadas por
       violencia de la Administración de Vivienda Pública
-      desde el año natural 2017 al 2026."
+      desde el año natural 2017 al 2026.Los datos para el
+        2026 son preliminares hasta el mes de septiembre."
       )
       
     } else {
@@ -1310,7 +1313,8 @@ server <- function(input, output, session) {
         "Los datos representados en esta gráfica corresponden al
       total de viviendas públicas asignadas por
       violencia doméstica por región de la Administración de Vivienda Pública
-      desde el año natural 2017 al 2026."
+      desde el año natural 2017 al 2026. Los datos para el
+        2026 son preliminares hasta el mes de septiembre."
       )
       
     }
@@ -1638,7 +1642,7 @@ server <- function(input, output, session) {
       # Si todas las opciones están seleccionadas, crear la gráfica
       p <- renderBarPlot_stack(despDF_filt_Adultas, x = "Año", y = "Casos", fill = "Estado",
                                title = HTML(""),
-                               xlab = "Año", ylab = "Cantidad de víctimas", fillLab = "Estado de la víctima",
+                               xlab = "Año", ylab = "Número de víctimas", fillLab = "Estado de la víctima",
                                colorFill = despDF_fill_categoria_adultas,
                                emptyMessage = "Seleccione Estado de la Víctima y Año(s) a visualizar")
       
@@ -1648,7 +1652,7 @@ server <- function(input, output, session) {
     }
     # Crear la gráfica vacía con mensaje
     empty_plot <- create_empty_plot_with_message(despDF_filt_Adultas, x = "Año", y = "Casos", fill = "Estado", 
-                                                 xlab = "Año", ylab = "Cantidad de víctimas", message)
+                                                 xlab = "Año", ylab = "Número de víctimas", message)
     
     convert_to_plotly(empty_plot, tooltip = "text")
   })
@@ -1680,7 +1684,7 @@ server <- function(input, output, session) {
       # Si todas las opciones están seleccionadas, crear la gráfica
       p <- renderBarPlot_stack(despDF_filt_Menores, x = "Año", y = "Casos", fill = "Estado",
                                title = HTML(""),
-                               xlab = "Año", ylab = "Cantidad de víctimas", fillLab = "Estado de la víctima",
+                               xlab = "Año", ylab = "Número de víctimas", fillLab = "Estado de la víctima",
                                colorFill = despDF_fill_categoria_menores,
                                emptyMessage = "Seleccione Estado de la Víctima y Año(s) a visualizar")
       
@@ -1690,7 +1694,7 @@ server <- function(input, output, session) {
     }
     # Crear la gráfica vacía con mensaje
     empty_plot <- create_empty_plot_with_message(despDF_filt_Menores, x = "Año", y = "Casos", fill = "Estado", 
-                                                 xlab = "Año", ylab = "Cantidad de víctimas", message)
+                                                 xlab = "Año", ylab = "Número de víctimas", message)
     
     convert_to_plotly(empty_plot, tooltip = "text")
   })
@@ -1816,7 +1820,7 @@ server <- function(input, output, session) {
     } else {
       # Si todas las opciones están seleccionadas, crear la gráfica
       p <- renderBarPlot_facets(vEdad_filt, x = "Año", y = "Casos", fill = "Edad",
-                         xlab = "Año", ylab = "Cantidad de víctimas", fillLab = "Grupo de edad",
+                         xlab = "Año", ylab = "Número de víctimas", fillLab = "Grupo de edad",
                          colorFill = vEdad_fill_edad,
                          emptyMessage = HTML("Seleccione Grupo(s) de Edad, Sexo de \n la Víctima y Año(s) a visualizar"),barWidth = 0, xGap = 0)
       #Altura predeterminada para la grafica.
@@ -1834,7 +1838,7 @@ server <- function(input, output, session) {
     
     # Crear la gráfica vacía con mensaje
     empty_plot <- create_empty_plot_with_message(data = vEdad_filt, x = "Año", y = "Casos", fill = "Edad",
-                                                 xlab = "Año", ylab = "Cantidad de víctimas", message)
+                                                 xlab = "Año", ylab = "Número de víctimas", message)
     convert_to_plotly(empty_plot, tooltip = "text")
   })
 
@@ -2068,7 +2072,7 @@ server <- function(input, output, session) {
     } else {
       # Si todas las opciones están seleccionadas, crear la gráfica
       p <- renderBarPlot_facets(maltPoli_filt, x = "Año", y = "Casos", fill = "Maltrato",
-                                xlab = "Año", ylab = "Cantidad de víctimas", fillLab = "Maltrato",
+                                xlab = "Año", ylab = "Número de víctimas", fillLab = "Maltrato",
                                 colorFill = maltPoli_fill_malt,
                                 emptyMessage = HTML("Seleccione Grupo(s) de Edad, Sexo de \n la Víctima y Año(s) a visualizar"),barWidth = 0, xGap = 0)
       #Altura predeterminada para la grafica.
@@ -2086,7 +2090,7 @@ server <- function(input, output, session) {
     
     # Crear la gráfica vacía con mensaje
     empty_plot <- create_empty_plot_with_message(data = maltPoli_filt, x = "Año", y = "Casos", fill = "Maltrato",
-                                                 xlab = "Año", ylab = "Cantidad de víctimas", message)
+                                                 xlab = "Año", ylab = "Número de víctimas", message)
     convert_to_plotly(empty_plot, tooltip = "text")
   })
   
@@ -2273,7 +2277,7 @@ server <- function(input, output, session) {
         y = "Casos",
         fill = "Sexo",
         xlab = "Año",
-        ylab = "Cantidad de víctimas",
+        ylab = "Número de víctimas",
         fillLab = "Sexo",
         colorFill = pprDS_totales_victimas_fill,
         emptyMessage = HTML(
@@ -2298,7 +2302,7 @@ server <- function(input, output, session) {
       y = "Casos",
       fill = "Sexo",
       xlab = "Año",
-      ylab = "Cantidad de víctimas",
+      ylab = "Número de víctimas",
       message
     )
     
@@ -2338,7 +2342,7 @@ server <- function(input, output, session) {
         y = "Casos",
         fill = "Edad",
         xlab = "Año",
-        ylab = "Cantidad de víctimas",
+        ylab = "Número de víctimas",
         fillLab = "Edad",
         colorFill = pprDS_victima_fill,
         emptyMessage = HTML(
@@ -2380,7 +2384,7 @@ server <- function(input, output, session) {
       y = "Casos",
       fill = "Edad",
       xlab = "Año",
-      ylab = "Cantidad de víctimas",
+      ylab = "Número de víctimas",
       message
     )
     
@@ -2592,7 +2596,7 @@ server <- function(input, output, session) {
         y = "Casos",
         fill = "Sexo",
         xlab = "Año",
-        ylab = "Cantidad de ofensores",
+        ylab = "Número de ofensores",
         fillLab = "Sexo",
         colorFill = pprDS_totales_ofensores_fill,
         emptyMessage = HTML(
@@ -2617,7 +2621,7 @@ server <- function(input, output, session) {
       y = "Casos",
       fill = "Sexo",
       xlab = "Año",
-      ylab = "Cantidad de ofensores",
+      ylab = "Número de ofensores",
       message
     )
     
@@ -2656,7 +2660,7 @@ server <- function(input, output, session) {
         y = "Casos",
         fill = "Edad",
         xlab = "Año",
-        ylab = "Cantidad de ofensores",
+        ylab = "Número de ofensores",
         fillLab = "Edad",
         colorFill = pprDS_ofensores_fill,
         emptyMessage = HTML(
@@ -2698,7 +2702,7 @@ server <- function(input, output, session) {
       y = "Casos",
       fill = "Edad",
       xlab = "Año",
-      ylab = "Cantidad de ofensores",
+      ylab = "Número de ofensores",
       message
     )
     
@@ -2967,7 +2971,7 @@ server <- function(input, output, session) {
       # Si todas las opciones están seleccionadas, crear la gráfica
       
       p <- renderBarPlot_facets(pprDS_victimas_agrupados_filt, x = "Año", y = "Casos", fill = "Edad",
-                                xlab = "Año", ylab = "Cantidad de víctimas", fillLab = "Edad",
+                                xlab = "Año", ylab = "Número de víctimas", fillLab = "Edad",
                                 colorFill = pprDS_victimas_agrupados_fill,
                                 emptyMessage = HTML("Seleccione Grupo(s) de Edad, Sexo y Año(s) que desea visualizar"),barWidth = 0, xGap = 0)
       #Altura predeterminada para la grafica.
@@ -3016,7 +3020,7 @@ server <- function(input, output, session) {
       # Si todas las opciones están seleccionadas, crear la gráfica
       
       p <- renderBarPlot_facets(pprDS_ofensores_agrupados_filt, x = "Año", y = "Casos", fill = "Edad",
-                                xlab = "Año", ylab = "Cantidad de ofensores", fillLab = "Edad",
+                                xlab = "Año", ylab = "Número de ofensores", fillLab = "Edad",
                                 colorFill = pprDS_victimas_agrupados_fill,
                                 emptyMessage = HTML("Seleccione Grupo(s) de Edad, Sexo y Año(s) que desea visualizar"),barWidth = 0, xGap = 0)
       #Altura predeterminada para la grafica.
@@ -3487,8 +3491,8 @@ server <- function(input, output, session) {
          tras haber sido reportadas como desaparecidas. Pueden haber sido vistas por última vez en circunstancias desconocidas,
          y su ubicación actual sigue siendo un misterio."),
     list(word = "Incidencia", definition = "Número de incidentes o delitos reportados o registrados por las fuerzas policiales
-         durante un período específico en una determinada área geográfica. Usada por autoridades para medir y analizar la 
-         cantidad y tipo de delitos en una comunidad."),
+         durante un período específico en una determinada área geográfica. Usada por autoridades para medir y analizar el
+         número y tipo de delitos en una comunidad."),
     list(word = "Menores desaparecidas", definition = "Menores femeninas cuya ubicación y paradero son desconocidos y no pueden
          ser determinados por familiares, amigos, o autoridades competentes. Esto puede surgir por razones como accidentes, 
          secuestros, desastres naturales, o decisiones voluntarias de abandonar su entorno sin dejar rastro."),
@@ -3679,7 +3683,7 @@ server <- function(input, output, session) {
     } else {
       # Si todas las opciones están seleccionadas, crear la gráfica
       p <- renderBarPlot_facets(opmAgresores_filt, x = "Año", y = "Cantidad", fill = "Razón",
-                                xlab = "Año", ylab = "Cantidad de agresores", fillLab = "Tipo de situación",
+                                xlab = "Año", ylab = "Número de agresores", fillLab = "Tipo de situación",
                                 colorFill = opm_fill_tipo,
                                 emptyMessage = "Seleccione Tipo de Situación y Año(s) a visualizar")
       p <- convert_to_plotly(p, tooltip = "text") %>% layout(height = 450)
@@ -3689,7 +3693,7 @@ server <- function(input, output, session) {
     
     # Crear la gráfica vacía con mensaje
     empty_plot <- create_empty_plot_with_message(data = opmAgresores_filt, x = "Año", y = "Cantidad", fill = "Razón",
-                                                 xlab = "Año", ylab = "Cantidad de agresores", message)
+                                                 xlab = "Año", ylab = "Número de agresores", message)
     convert_to_plotly(empty_plot, tooltip = "text")
   })
   
@@ -3798,7 +3802,7 @@ server <- function(input, output, session) {
     } else {
       # Si todas las opciones están seleccionadas, crear la gráfica
       p <- renderBarPlot_facets(opmCasos_filt, x = "Año", y = "Cantidad", fill = "Razón",
-                         xlab = "Año", ylab = "Cantidad de personas atendidas", fillLab = "Razón para consulta",
+                         xlab = "Año", ylab = "Número de personas atendidas", fillLab = "Razón para consulta",
                          colorFill = opm_fill_tipo,
                          emptyMessage = "Seleccione Razón de la consulta y Año(s) a visualizar")
       p <- convert_to_plotly(p, tooltip = "text") %>% layout(height = 450)
@@ -3808,7 +3812,7 @@ server <- function(input, output, session) {
     
     # Crear la gráfica vacía con mensaje
     empty_plot <- create_empty_plot_with_message(data = opmCasos_filt, x = "Año", y = "Cantidad", fill = "Razón",
-                                                 xlab = "Año", ylab = "Cantidad de personas atendidas", message)
+                                                 xlab = "Año", ylab = "Número de personas atendidas", message)
     convert_to_plotly(empty_plot, tooltip = "text")
   })
   
@@ -3911,7 +3915,7 @@ server <- function(input, output, session) {
       message <- "Seleccione Género y Año(s) a visualizar"
     } else {
       p <- renderBarPlot_facets(opmVic_filt, x = "Año", y = "Víctimas", fill = "Género",
-                         xlab = "Año", ylab = "Cantidad de víctimas", fillLab = "Género de la víctima",
+                         xlab = "Año", ylab = "Número de víctimas", fillLab = "Género de la víctima",
                          colorFill = opmVic_fill_género,
                          emptyMessage = "Seleccione Género y Año(s) a visualizar")
       p <- convert_to_plotly(p, tooltip = "text") %>% layout(height = 450)
@@ -3921,7 +3925,7 @@ server <- function(input, output, session) {
     
     # Crear la gráfica vacía con mensaje
     empty_plot <- create_empty_plot_with_message(data = opmVic_filt, x = "Año", y = "Víctimas", fill = "Género",
-                                                 xlab = "Año", ylab = "Cantidad de víctimas", message)
+                                                 xlab = "Año", ylab = "Número de víctimas", message)
     convert_to_plotly(empty_plot, tooltip = "text")
   })
   
@@ -4019,7 +4023,7 @@ server <- function(input, output, session) {
       message <- "Seleccione Medio de Orientación y Año(s) a visualizar"
     } else {
       p <- renderBarPlot_facets(opmMedio_filt, x = "Año", y = "Cantidad", fill = "Orientación",
-                         xlab = "Año", ylab = "Cantidad de personas orientadas", fillLab = "Medio de orientación",
+                         xlab = "Año", ylab = "Número de personas orientadas", fillLab = "Medio de orientación",
                          colorFill = opmMedio_fill_medio,
                          emptyMessage = "Seleccione Medio de Orientación y Año(s) a visualizar")
       p <- convert_to_plotly(p, tooltip = "text") %>% layout(height = 450)
@@ -4029,7 +4033,7 @@ server <- function(input, output, session) {
     
     # Crear la gráfica vacía con mensaje
     empty_plot <- create_empty_plot_with_message(data = opmMedio_filt, x = "Año", y = "Cantidad", fill = "Orientación",
-                                                 xlab = "Año", ylab = "Cantidad de personas orientadas", message)
+                                                 xlab = "Año", ylab = "Número de personas orientadas", message)
     convert_to_plotly(empty_plot, tooltip = "text")
   })
   
@@ -4133,7 +4137,7 @@ server <- function(input, output, session) {
       message <- "Seleccione Tipo de servicio y Año(s) a visualizar"
     } else {
       p <- renderBarPlot_facets(opmServiciosMes_filt, x = "Año", y = "Cantidad", fill = "Servicio",
-                         xlab = "Año", ylab = "Cantidad de servicios ofrecidos", fillLab = "Tipo de servicio",
+                         xlab = "Año", ylab = "Servicios ofrecidos", fillLab = "Tipo de servicio",
                          colorFill = opmServiciosMes_fill_tipo,
                          emptyMessage = "Seleccione Tipo de servicio y Año(s) a visualizar")
       p <- convert_to_plotly(p, tooltip = "text") %>% layout(height = 450)
@@ -4143,7 +4147,7 @@ server <- function(input, output, session) {
     
     # Crear la gráfica vacía con mensaje
     empty_plot <- create_empty_plot_with_message(data = opmServiciosMes_filt, x = "Año", y = "Cantidad", fill = "Servicio",
-                                                 xlab = "Año", ylab = "Cantidad de servicios ofrecidos", message)
+                                                 xlab = "Año", ylab = "Servicios ofrecidos", message)
     convert_to_plotly(empty_plot, tooltip = "text")
   })
   
@@ -5302,8 +5306,8 @@ server <- function(input, output, session) {
     fiscal para todas las regiones judiciales de Puerto Rico.
     Los datos para cada año fiscal se identifican con el
     año en que finaliza el mismo, por ejemplo, para los datos
-    del año fiscal 2020-2021, los datos son presentados como
-    año fiscal 2021. Los datos del 2026 son preliminares."
+    del año fiscal 2025-2026, los datos son presentados como
+    año fiscal 2026."
       )
       
     } else {
@@ -5314,8 +5318,8 @@ server <- function(input, output, session) {
     bajo la Ley 148, según grupo de edad, región judicial y año fiscal.
     Los datos para cada año fiscal se identifican con el
     año en que finaliza el mismo, por ejemplo, para los datos
-    del año fiscal 2020-2021, los datos son presentados como
-    año fiscal 2021. Los datos del 2026 son preliminares."
+    del año fiscal 2025-2026, los datos son presentados como
+    año fiscal 2026. "
       )
       
     }
@@ -5536,8 +5540,8 @@ server <- function(input, output, session) {
         judiciales de Puerto Rico.
         Los datos para cada año fiscal se identifican con el
         año en que finaliza el mismo, por ejemplo, para los datos
-        del año fiscal 2020-2021, los datos son presentados como 
-        año fiscal 2021."
+        del año fiscal 2024-2025, los datos son presentados como 
+        año fiscal 2025."
       )
     } else {
       tags$p(
@@ -5546,8 +5550,8 @@ server <- function(input, output, session) {
         según delito cometido, region judicial y año fiscal.
         Los datos para cada año fiscal se identifican con el
         año en que finaliza el mismo, por ejemplo, para los datos
-        del año fiscal 2020-2021, los datos son presentados como 
-        año fiscal 2021. "
+        del año fiscal 2024-2025, los datos son presentados como 
+        año fiscal 2025."
       )
     }
   })
@@ -5754,8 +5758,8 @@ server <- function(input, output, session) {
         por razón y año fiscal para todas las regiones judiciales
         a nivel de Puerto Rico. Los datos para cada año fiscal se
         identifican con el año en que finaliza el mismo, por 
-        ejemplo, para los datos del año fiscal 2020-2021, los datos
-        son presentados como año fiscal 2021."
+        ejemplo, para los datos del año fiscal 2025-2026, los datos
+        son presentados como año fiscal 2026. "
       )
     } else {
       tags$p(
@@ -5764,8 +5768,8 @@ server <- function(input, output, session) {
         por razón, región judicial y año fiscal.
         Los datos para cada año fiscal se identifican con el
         año en que finaliza el mismo, por ejemplo, para los datos
-        del año fiscal 2020-2021, los datos son presentados como 
-        año fiscal 2021."
+        del año fiscal 2025-2026, los datos son presentados como 
+        año fiscal 2026. "
       )
     }
   })
@@ -5979,8 +5983,8 @@ server <- function(input, output, session) {
         las regiones judiciales de Puerto Rico.
         Los datos para cada año fiscal se identifican con el
         año en que finaliza el mismo, por ejemplo, para los datos
-        del año fiscal 2020-2021, los datos son presentados como 
-        año fiscal 2021."
+        del año fiscal 2025-2026, los datos son presentados como 
+        año fiscal 2026."
       )
     } else {
       tags$p(
@@ -5989,8 +5993,8 @@ server <- function(input, output, session) {
         bajo la Ley 148 por razón de denegación, región judicial y año
         fiscal. Los datos para cada año fiscal se identifican con el
         año en que finaliza el mismo, por ejemplo, para los datos
-        del año fiscal 2020-2021, los datos son presentados como 
-        año fiscal 2021."
+        del año fiscal 2025-2026, los datos son presentados como 
+        año fiscal 2026."
       )
     }
   })
@@ -6204,8 +6208,8 @@ server <- function(input, output, session) {
         cometido y año fiscal para todas las regiones judiciales
         de Puerto Rico. Los datos para cada
         año fiscal se identifican con el año en que finaliza
-        el mismo, por ejemplo, para los datos del año fiscal 2020-2021,
-        los datos son presentados como año fiscal 2021."
+        el mismo, por ejemplo, para los datos del año fiscal 2025-2026,
+        los datos son presentados como año fiscal 2026."
       )
     } else {
       tags$p(
@@ -6213,8 +6217,8 @@ server <- function(input, output, session) {
         las órdenes de protección emitidas bajo la Ley 148 por delito
         cometido, región judicial y año fiscal. Los datos para cada
         año fiscal se identifican con el año en que finaliza
-        el mismo, por ejemplo, para los datos del año fiscal 2020-2021,
-        los datos son presentados como año fiscal 2021."
+        el mismo, por ejemplo, para los datos del año fiscal 2025-2026,
+        los datos son presentados como año fiscal 2026."
       )
     }
   })
@@ -7030,7 +7034,7 @@ server <- function(input, output, session) {
   # Data Table
   # Con Server = FALSE, todos los datos se envían al cliente, mientras que solo los datos mostrados se envían al navegador con server = TRUE.
   output$dataTable_mapaICF <- renderDT(server = FALSE, {
-    renderDataTable(mapaICF_filt_rename(), "Datos: Cantidad de kits recibidos por region policiaca")
+    renderDataTable(mapaICF_filt_rename(), "Datos: Número de kits recibidos por region policiaca")
   })
   
   # Crear Card con Fuentes

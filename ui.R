@@ -524,7 +524,8 @@ ui <-
                   p(
                     "Los datos representados en esta gráfica corresponden a los
                 homicidios de mujeres por grupo de edad desde el año natural
-                2017 al 2026. Los datos del año 2026 son preliminares."
+                2017 al 2026. Los datos del año 2026 son preliminares hasta 
+                    el mes de octubre."
                   )
                 ),
                 # FUENTE
@@ -649,9 +650,10 @@ ui <-
                   ),
                   
                   p(
-                    "Los datos representados en esta gráfica corresponden a la
-                cantidad de incidentes violentos, según su tipo, desde el año
-                natural 2017 al 2026. Los datos del año 2026 son preliminares."
+                    "Los datos representados en esta gráfica corresponden al
+                número de incidentes violentos, según su tipo, desde el año
+                natural 2017 al 2026. Los datos del año 2026 son preliminares
+                    el mes de septiembre."
                   )
                 ),
                 
@@ -848,7 +850,7 @@ ui <-
                   ),
                   
                   p(
-                    "Las cantidades podrían representar conteos duplicados de
+                    "Los números podrían representar conteos duplicados de
                     las victimas de maltrato menores de edad .
                     Esto es, debido a que el menor se cuenta cada vez que él o ella son
                     parte de uno o múltiples referidos. Este conteo es conocido por el 
@@ -1858,9 +1860,10 @@ ui <-
                   ),
                   
                   p(
-                    "Los datos representados en estas gráficas corresponden a la 
-                    cantidad de mujeres desaparecidas y localizadas (adultas y menores)
-                    desde el año natural 2020 al 2026. Los datos para el año 2026 son preliminares."
+                    "Los datos representados en estas gráficas corresponden al
+                    número de mujeres desaparecidas y localizadas (adultas y menores)
+                    desde el año natural 2020 al 2026. Los datos para el 2026 son 
+                    preliminares hasta el mes de septiembre."
                   )
                 ),
                 
@@ -2004,7 +2007,7 @@ ui <-
                       "Hombre trans: para el 2024 (2 víctimas), 2025 (5 víctimas) ",
                       "y 2026 (4 víctimas); Mujer trans: para el 2024 (1 víctima) ",
                       "y 2025 (3 víctimas); y No binario: para el 2025 (1 víctima). ",
-                      "Los datos para el año 2026 son preliminares."
+                      "Los datos para el 2026 son preliminares hasta el mes de septiembre."
                     )
                   )
                 ),
@@ -2035,7 +2038,7 @@ ui <-
         
         #### tab para el barplot de incidentes de maltrato por sexo de la víctima (maltPoli) ####
         tabPanel(
-          lowercaseTitle("Tipos de Maltrato por sexo"),
+          lowercaseTitle("Tipos de Maltrato por género"),
           
           div(
             class = "dashboard-container",
@@ -2092,7 +2095,7 @@ ui <-
                   class = "filter-box",
                   
                   createPickerFilter(
-                    label = HTML("Seleccione<br>Sexo de las Víctimas:"),
+                    label = HTML("Seleccione<br>Género de las Víctimas:"),
                     choices = maltPoli$Sexo,
                     selected = maltPoli$Sexo[1:2],
                     id = "poli_Malt_sexo"
@@ -2147,7 +2150,7 @@ ui <-
                       "natural 2021 al 2025. Los datos de los incidentes en mujeres ",
                       "trans, hombres trans, no binario y desconocido se visualizan ",
                       "independientemente de las categorías hombres y mujeres, debido ",
-                      "a la gran diferencia en la cantidad de casos entre las categorías."
+                      "a la gran diferencia en el número de casos entre las categorías."
                     )
                   )
                 ),
@@ -2292,7 +2295,7 @@ ui <-
                       "Los datos representados corresponden a las víctimas",
                       "de delitos sexuales por sexo y grupo de edad,",
                       "desde el año natural 2019 al 2026.",
-                      "Los datos de 2026 son preliminares."
+                      "Los datos para el 2026 son preliminares hasta el mes de septiembre."
                     )
                   )
                 ),
@@ -2437,7 +2440,7 @@ ui <-
                       "Los datos representados corresponden a los ofensores",
                       "de delitos sexuales por sexo y grupo de edad,",
                       "desde el año natural 2019 al 2026.",
-                      "Los datos de 2026 son preliminares."
+                      "Los datos para el 2026 son preliminares hasta el mes de septiembre."
                     )
                   )
                 ),
@@ -2583,7 +2586,7 @@ ui <-
                       "Los datos representados corresponden a las víctimas",
                       "y ofensores de delitos sexuales por sexo y grupo de edad,",
                       "desde el año natural 2019 al 2026.",
-                      "Los datos de 2026 son preliminares."
+                      "Los datos para el 2026 son preliminares hasta el mes de septiembre."
                     )
                   )
                 ),
@@ -2734,7 +2737,7 @@ ui <-
                     "Los datos representados en estos mapas corresponden al
             total de casos de delitos sexuales por región la Policia de 
             Puerto Rico desde el año natural 2019 al 2026.
-            Los datos de 2026 son preliminares."
+            Los datos para el 2026 son preliminares hasta el mes de septiembre."
                   )
                 ),
                 
@@ -2866,7 +2869,9 @@ ui <-
                     "Los datos representados en esta gráfica corresponden a
                       la tasa de asesinatos de mujeres por violencia doméstica,
                       desde el año natural 1990 al 2025
-                      (tasa por cada 100,000 mujeres)."
+                      (tasa por cada 100,000 mujeres). Los datos se encuentran
+                    hasta 2025 pero la ultima actualización se realizo en 
+                    el mes de septiembre de 2026."
                   )
                 ),
                 
@@ -2996,7 +3001,7 @@ ui <-
                       "Los datos representados en esta gráfica corresponden a los ",
                       "casos de víctimas de delitos sexuales por sexo y tipo de delito ",
                       "a nivel Isla, desde el año natural 2019 al 2026. ",
-                      "Los datos del 2026 son preliminares."
+                      "Los datos para el 2026 son preliminares hasta el mes de septiembre."
                     )
                   )
                 ),
@@ -3174,9 +3179,11 @@ ui <-
                   
                   p(
                     "Los datos representados en esta gráfica corresponden a
-            la tasa de asesinatos de mujeres por violencia doméstica,
-            desde el año natural 1990 al 2025
-            (tasa por cada 100,000 mujeres)."
+                    la tasa de asesinatos de mujeres por violencia doméstica,
+                    desde el año natural 1990 al 2025
+                    (tasa por cada 100,000 mujeres). Los datos se encuentran hasta 
+                    el 2025 pero la ultima actualización de esta seccion se
+                    realizo en el mes de agosto de 2026"
                   )
                 ),
                 
@@ -3291,7 +3298,8 @@ ui <-
                   p(
                     "Los datos representados en esta gráfica corresponden a
             los agresores según el tipo de situación en el que
-            estuvieron involucrados."
+            estuvieron involucrados. Los datos para el
+        2026 son preliminares hasta el mes de octubre."
                   )
                 ),
                 
@@ -3405,8 +3413,9 @@ ui <-
                   
                   p(
                     "Los datos representados en esta gráfica corresponden a
-            la población atendida mediante el programa CRIAS según
-            razón para consulta."
+                     la población atendida mediante el programa CRIAS según
+                     razón para consulta.Los datos para el
+                     2026 son preliminares hasta el mes de octubre."
                   )
                 ),
                 
@@ -3520,8 +3529,9 @@ ui <-
                   
                   p(
                     "Los datos representados en esta gráfica corresponden a
-            la identidad de género de víctimas asistidas por el
-            programa CRIAS."
+                     la identidad de género de víctimas asistidas por el
+                     programa CRIAS.Los datos para el
+                     2026 son preliminares hasta el mes de octubre."
                   )
                 ),
                 
@@ -3635,7 +3645,8 @@ ui <-
                   
                   p(
                     "Los datos representados en esta gráfica corresponden a
-            las orientaciones ofrecidas mediante el programa CRIAS."
+                     las orientaciones ofrecidas mediante el programa CRIAS. Los datos para el
+                     2026 son preliminares hasta el mes de octubre."
                   )
                 ),
                 
@@ -3749,9 +3760,10 @@ ui <-
                   
                   p(
                     "Los datos representados en esta gráfica corresponden a
-            la población atendida, servicios ofrecidos y seguimientos
-            de casos mediante el programa CRIAS. Una misma persona
-            pudo haber recibido más de un servicio a lo largo de los años."
+                     la población atendida, servicios ofrecidos y seguimientos
+                     de casos mediante el programa CRIAS. Una misma persona
+                     pudo haber recibido más de un servicio a lo largo de los años.
+                    Los datos para el 2026 son preliminares hasta el mes de octubre."
                   )
                 ),
                 
@@ -3932,7 +3944,8 @@ ui <-
                   "Los datos representados en esta gráfica corresponden al ",
                   "promedio anual de confinados por delito de violencia doméstica ",
                   "y tipo de supervisión bajo Programas Alternos al Confinamiento ",
-                  "(Comunidad) desde el año natural 2024 al 2026."
+                  "(Comunidad) desde el año natural 2024 al 2026.Los datos para el
+                   2026 son preliminares hasta el mes de julio."
                 )
               )
             ),
@@ -4065,7 +4078,8 @@ ui <-
                   "Los datos representados en esta gráfica corresponden al ",
                   "promedio anual de confinados por delito de violencia doméstica ",
                   "y tipo de supervisión bajo Programa de Servicios con Antelación ",
-                  "al Juicio desde el año natural 2024 al 2026"
+                  "al Juicio desde el año natural 2024 al 2026.Los datos para el
+                  2026 son preliminares hasta el mes de octubre."
                 )
               )
             ),
@@ -4183,8 +4197,8 @@ ui <-
                 "Los datos representados en esta gráfica corresponden al
             resumen de casos activos al finalizar el año para el 
             Programa de Evaluación y Asesoramiento y los cuatro
-            tipos de tratamientos grupales e individuales. Los datos
-            del 2026 son preliminares."
+            tipos de tratamientos grupales e individuales. Los datos para el
+            2026 son preliminares hasta el mes de julio."
               )
             ),
             
@@ -4329,7 +4343,8 @@ ui <-
                   "resumen de casos activos al finalizar el año para el ",
                   "tratamiento Aprendiendo a Vivir sin Violencia (AAVSV) bajo ",
                   "el Programa de Evaluación y Asesoramiento. ",
-                  "Los datos del 2025 son preliminares (junio)"
+                  "Los datos del 2025 son preliminares (junio) pero la última
+                  actualización de este sección se realizó en el mes de julio de 2026."
                 )
               )
             ),
@@ -4474,7 +4489,8 @@ ui <-
                   "resumen de casos activos al finalizar el año para el ",
                   "tratamiento Conviviendo sin Violencia en Comunidad (CSVC) bajo ",
                   "el Programa de Evaluación y Asesoramiento. ",
-                  "Los datos del 2025 son preliminares (junio)"
+                  "Los datos del 2025 son preliminares (junio) pero la última
+                  actualización de este sección se realizó en el mes de julio de 2026."
                 )
               )
             ),
@@ -5342,8 +5358,8 @@ ui <-
             las órdenes de protección emitidas bajo la Ley 148,
             por sexo, la parte y año fiscal. Los datos para cada año
             fiscal se identifican con el año en que finaliza el mismo,
-            por ejemplo, para los datos del año fiscal 2020-2021,
-            los datos son presentados como año fiscal 2021."
+            por ejemplo, para los datos del año fiscal 2025-2026,
+            los datos son presentados como año fiscal 2026."
                   )
                 ),
                 
@@ -5485,8 +5501,8 @@ ui <-
             el Tribunal de Primera Instancia según la Ley Núm. 54, 
             por delito cometido y año fiscal. Los datos para cada año 
             fiscal se identifican con el año en que finaliza el mismo,
-            por ejemplo, para los datos del año fiscal 2020-2021, 
-            los datos son presentados como año fiscal 2021. Los datos 
+            por ejemplo, para los datos del año fiscal 2025-2026, 
+            los datos son presentados como año fiscal 2026. Los datos 
             del 2026 son preliminares."
                   )
                 ),
@@ -5657,8 +5673,8 @@ ui <-
                   "Los datos representados en esta gráfica corresponden a la
                 tendencia del equipo de recolecta de evidencia de los
                 SAKs Kits en casos de violencia sexual, según el estado de
-                querella, desde el año 2019 al 2026. Los datos para el año
-                2026 son preliminares."
+                querella, desde el año 2019 al 2026. Los datos para el 2026 son preliminares
+                hasta el mes de octubre."
                 )
               ),
               
@@ -5779,7 +5795,7 @@ ui <-
             SAKs Kits en casos de violencia sexual para aquellos casos
             con querellas, según la clasificación del individuo
             (menor de edad o mayor de edad), desde el año 2019 al 2026.
-            Los datos para el año 2026 son preliminares."
+            Los datos para el 2026 son preliminares hasta el mes de octubre."
                 )
               ),
               
@@ -5893,10 +5909,10 @@ ui <-
                 ),
                 
                 p(
-                  "Los datos representados en esta gráfica corresponden a la
-            cantidad de kits de agresión sexual que han sido analizados
-            desde el año 2021 al 2026. Los datos para el año 2026
-            son preliminares."
+                  "Los datos representados en esta gráfica corresponden al
+            número de kits de agresión sexual que han sido analizados
+            desde el año 2021 al 2026. Los datos para el 2026 son preliminares
+                hasta el mes de octubre."
                 )
               ),
               
@@ -6001,10 +6017,10 @@ ui <-
                 ),
                 
                 p(
-                  "Los datos representados en este mapa corresponden a
-            la cantidad de kits recibidos por región policiaca
-            desde el 2021 al 2026. Los datos para el año 2026
-            son preliminares."
+                  "Los datos representados en este mapa corresponden al
+            número de kits recibidos por región policiaca
+            desde el 2021 al 2026. Los datos para el 2026 son preliminares
+                hasta el mes de octubre."
                 )
               ),
               
@@ -6106,86 +6122,552 @@ ui <-
       icon = icon("info-circle"),
       tabsetPanel(
         
-        # tab de los autores del proyecto
+        # # tab de los autores del proyecto
+        # tabPanel(
+        #   lowercaseTitle("Autores"),
+        #   div(
+        #     authorTag(
+        #       nombre = 'Génesis N. Pérez González',
+        #       email = 'genesis.perez@estadisticas.pr',
+        #       puesto = 'Programadora Estadística',
+        #       grados = c(
+        #         'BS Ciencia de Datos, Universidad de Puerto Rico Humacao',
+        #         'BS Matemáticas Computacionales, Universidad de Puerto Rico Humacao'
+        #       )
+        #     ),
+        #     
+        #     authorTag(
+        #       nombre = 'Félix A. Báez Santiago',
+        #       email = 'felix.baez@estadisticas.pr',
+        #       puesto = 'Programador Estadístico',
+        #       grados = 'BS Ciencia de Datos, Iowa State University'
+        #     ),
+        #     
+        #     authorTag(
+        #       nombre = 'Orlando Hernández',
+        #       email = 'orlando.hernandez@estadisticas.pr',
+        #       puesto = 'Asistente de Proyectos Estadísticos',
+        #       grados = 'BBA Contabilidad y Estadísticas, Universidad de Puerto Rico Rio Piedras'
+        #     ),
+        #     
+        #     authorTag(
+        #       nombre = 'Aisha M. Cruz De Jesús',
+        #       email = 'aisha.cruz@estadisticas.pr',
+        #       puesto = 'Programadora Estadística',
+        #       grados = 'BS Ciencias de Computos, Universidad de Puerto Rico Arecibo'
+        #     ),
+        #     
+        #     authorTag(
+        #       nombre = 'Manuel Mangual Martínez',
+        #       email = 'manuel.mangual@estadisticas.pr',
+        #       puesto = 'Gerente de Proyectos: Prevención, Apoyo, Rescate y Educación de la Violencia de Género',
+        #       grados = c('MS Investigación y Evaluación de la Salud, Universidad de Puerto Rico',
+        #                  'BS Biología, Universidad de Puerto Rico')
+        #     ),
+        #     
+        #     authorTag(
+        #       nombre = 'Frankie Rodríguez Rivera',
+        #       email = 'frankie.rodriguez@estadisticas.pr',
+        #       puesto = 'Analista de Datos',
+        #       grados = c('MS Administración de Agencias Públicas, Universidad del Turabo',
+        #                  'BS Trabajo Social, Universidad Interamericana')
+        #     ),
+        #     
+        #     authorTag(
+        #       nombre = 'Mariluz Bezares Salinas',
+        #       email = 'mariluz.bezares@estadisticas.pr',
+        #       puesto = 'Gerente de Proyectos Estadísticos',
+        #       grados = c('MS Ciencias en Demografía, Universidad de Puerto Rico',
+        #                  'BA Ciencias Sociales - Geografía, Universidad de Puerto Rico')
+        #     ),
+        #     
+        #     authorTag(
+        #       nombre = 'Raúl Figueroa Rodríguez',
+        #       email = 'raul.figueroa@estadisticas.pr',
+        #       puesto = 'Analista de Datos: Proyectos de Prevención, Apoyo, Rescate y Educación de la Violencia de Género',
+        #       grados = c('MS Demografía, Universidad de Puerto Rico',
+        #                  'BS Ciencias Naturales, Universidad de Puerto Rico')
+        #     ),
+        #     
+        #     authorTag(
+        #       nombre = 'Dr. Orville M. Disdier Flores',
+        #       email = 'orville.disdier@estadisticas.pr',
+        #       puesto = 'Director Ejecutivo',
+        #       grados = c(
+        #         'Ed.D Liderazgo Educativo, Universidad del Turabo',
+        #         'MS Epidemiología, Universidad de Puerto Rico',
+        #         'BS Ciencias Naturales, Universidad de Puerto Rico'
+        #       )
+        #     ), 
+        #   )
+        #   ),
+        
+        
+        
+        
+        # =========================================================
+        # TAB: EQUIPO DE TRABAJO
+        # =========================================================
+        
         tabPanel(
           lowercaseTitle("Autores"),
+          
           div(
-            authorTag(
-              nombre = 'Génesis N. Pérez González',
-              email = 'genesis.perez@estadisticas.pr',
-              puesto = 'Programadora Estadística',
-              grados = c(
-                'BS Ciencia de Datos, Universidad de Puerto Rico Humacao',
-                'BS Matemáticas Computacionales, Universidad de Puerto Rico Humacao'
+            style = "
+      width: 100%;
+      max-width: 1500px;
+      margin: 0 auto;
+      padding: 30px 20px;
+    ",
+            
+            # =====================================================
+            # ENCABEZADO
+            # =====================================================
+            
+            div(
+              style = "
+        text-align: center;
+        margin-bottom: 40px;
+        padding: 25px 15px;
+      ",
+              
+              h2(
+                "Equipo de trabajo",
+                style = "
+          color: #245B70;
+          font-size: 30px;
+          font-weight: 700;
+          margin-bottom: 15px;
+        "
+              ),
+              
+              p(
+                "Profesionales responsables del desarrollo, programación,
+        análisis y coordinación del proyecto de Estadísticas de
+        Violencia de Género en Puerto Rico.",
+                style = "
+          color: #667781;
+          font-size: 16px;
+          max-width: 850px;
+          margin: 0 auto;
+          line-height: 1.7;
+        "
               )
             ),
             
-            authorTag(
-              nombre = 'Félix A. Báez Santiago',
-              email = 'felix.baez@estadisticas.pr',
-              puesto = 'Programador Estadístico',
-              grados = 'BS Ciencia de Datos, Iowa State University'
+            # =====================================================
+            # EQUIPO ACTUAL
+            # =====================================================
+            
+            h3(
+              "Equipo actual",
+              style = "
+        color: #245B70;
+        font-size: 23px;
+        font-weight: 700;
+        border-bottom: 3px solid #1FA8B5;
+        padding-bottom: 12px;
+        margin-bottom: 25px;
+      "
             ),
             
-            authorTag(
-              nombre = 'Orlando Hernández',
-              email = 'orlando.hernandez@estadisticas.pr',
-              puesto = 'Asistente de Proyectos Estadísticos',
-              grados = 'BBA Contabilidad y Estadísticas, Universidad de Puerto Rico Rio Piedras'
-            ),
-            
-            authorTag(
-              nombre = 'Aisha M. Cruz De Jesús',
-              email = 'aisha.cruz@estadisticas.pr',
-              puesto = 'Programadora Estadística',
-              grados = 'BS Ciencias de Computos, Universidad de Puerto Rico Arecibo'
-            ),
-            
-            authorTag(
-              nombre = 'Manuel Mangual Martínez',
-              email = 'manuel.mangual@estadisticas.pr',
-              puesto = 'Gerente de Proyectos: Prevención, Apoyo, Rescate y Educación de la Violencia de Género',
-              grados = c('MS Investigación y Evaluación de la Salud, Universidad de Puerto Rico',
-                         'BS Biología, Universidad de Puerto Rico')
-            ),
-            
-            authorTag(
-              nombre = 'Frankie Rodríguez Rivera',
-              email = 'frankie.rodriguez@estadisticas.pr',
-              puesto = 'Analista de Datos',
-              grados = c('MS Administración de Agencias Públicas, Universidad del Turabo',
-                         'BS Trabajo Social, Universidad Interamericana')
-            ),
-            
-            authorTag(
-              nombre = 'Mariluz Bezares Salinas',
-              email = 'mariluz.bezares@estadisticas.pr',
-              puesto = 'Gerente de Proyectos Estadísticos',
-              grados = c('MS Ciencias en Demografía, Universidad de Puerto Rico',
-                         'BA Ciencias Sociales - Geografía, Universidad de Puerto Rico')
-            ),
-            
-            authorTag(
-              nombre = 'Raúl Figueroa Rodríguez',
-              email = 'raul.figueroa@estadisticas.pr',
-              puesto = 'Analista de Datos: Proyectos de Prevención, Apoyo, Rescate y Educación de la Violencia de Género',
-              grados = c('MS Demografía, Universidad de Puerto Rico',
-                         'BS Ciencias Naturales, Universidad de Puerto Rico')
-            ),
-            
-            authorTag(
-              nombre = 'Dr. Orville M. Disdier Flores',
-              email = 'orville.disdier@estadisticas.pr',
-              puesto = 'Director Ejecutivo',
-              grados = c(
-                'Ed.D Liderazgo Educativo, Universidad del Turabo',
-                'MS Epidemiología, Universidad de Puerto Rico',
-                'BS Ciencias Naturales, Universidad de Puerto Rico'
+            fluidRow(
+              
+              # ---------------------------------------------------
+              # GÉNESIS N. PÉREZ GONZÁLEZ
+              # ---------------------------------------------------
+              
+              column(
+                width = 4,
+                
+                div(
+                  class = "panel panel-default",
+                  style = "
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid #E1E8EC;
+            box-shadow: 0 3px 12px rgba(35,65,80,0.08);
+            min-height: 290px;
+          ",
+                  
+                  div(
+                    style = "
+              background: #1FA8B5;
+              padding: 18px;
+              color: white;
+            ",
+                    
+                    h4(
+                      "Génesis N. Pérez González",
+                      style = "font-weight: 700; margin: 0;"
+                    ),
+                    
+                    p(
+                      "Programadora Estadística",
+                      style = "margin: 8px 0 0; font-size: 14px;"
+                    )
+                  ),
+                  
+                  div(
+                    style = "padding: 20px;",
+                    
+                    p(
+                      strong("Preparación académica"),
+                      style = "color: #245B70;"
+                    ),
+                    
+                    tags$ul(
+                      tags$li("BS Ciencia de Datos, Universidad de Puerto Rico en Humacao"),
+                      tags$li("BS Matemáticas Computacionales, Universidad de Puerto Rico en Humacao"),
+                      style = "padding-left: 20px; line-height: 1.7;"
+                    ),
+                    
+                    tags$hr(style = "border-top: 1px solid #E1E8EC; margin: 15px 0;"),
+                    
+                    p(
+                      strong("Correo electrónico"),
+                      style = "color: #245B70; margin-bottom: 5px;"
+                    ),
+                    
+                    tags$a(
+                      href = "mailto:genesis.perez@estadisticas.pr",
+                      "genesis.perez@estadisticas.pr",
+                      style = "color: #1FA8B5; text-decoration: none; font-size: 14px;"
+                    )
+                    
+                  )
+                )
+              ),
+              
+              # ---------------------------------------------------
+              # AISHA M. CRUZ DE JESÚS
+              # ---------------------------------------------------
+              
+              column(
+                width = 4,
+                
+                div(
+                  class = "panel panel-default",
+                  style = "
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid #E1E8EC;
+            box-shadow: 0 3px 12px rgba(35,65,80,0.08);
+            min-height: 290px;
+          ",
+                  
+                  div(
+                    style = "
+              background: #1FA8B5;
+              padding: 18px;
+              color: white;
+            ",
+                    
+                    h4(
+                      "Aisha M. Cruz De Jesús",
+                      style = "font-weight: 700; margin: 0;"
+                    ),
+                    
+                    p(
+                      "Programadora Estadística",
+                      style = "margin: 8px 0 0; font-size: 14px;"
+                    )
+                  ),
+                  
+                  div(
+                    style = "padding: 20px;",
+                    
+                    p(
+                      strong("Preparación académica"),
+                      style = "color: #245B70;"
+                    ),
+                    
+                    tags$ul(
+                      tags$li("BS Ciencias de Computación, Universidad de Puerto Rico en Arecibo"),
+                      style = "padding-left: 20px; line-height: 1.7;"
+                    ),
+                    
+                    tags$hr(style = "border-top: 1px solid #E1E8EC; margin: 15px 0;"),
+                    
+                    p(
+                      strong("Correo electrónico"),
+                      style = "color: #245B70; margin-bottom: 5px;"
+                    ),
+                    
+                    tags$a(
+                      href = "mailto:aisha.cruz@estadisticas.pr",
+                      "aisha.cruz@estadisticas.pr",
+                      style = "color: #1FA8B5; text-decoration: none; font-size: 14px;"
+                    )
+                  )
+                )
+              ),
+              
+              # ---------------------------------------------------
+              # NORBERTO TOLEDO
+              # ---------------------------------------------------
+              
+              column(
+                width = 4,
+                div(
+                  class = "panel panel-default",
+                  style = "
+                            border-radius: 12px;
+                            overflow: hidden;
+                            border: 1px solid #E1E8EC;
+                            box-shadow: 0 3px 12px rgba(35,65,80,0.08);
+                            min-height: 290px;
+                          ",
+                  div(
+                    style = "background: #1FA8B5; padding: 18px; color: white;",
+                    h4(
+                      "Norberto Toledo",
+                      style = "font-weight: 700; margin: 0;"
+                    ),
+                    p(
+                      "Analista de Datos",
+                      style = "margin: 6px 0 0 0; font-size: 14px;"
+                    )
+                  ),
+                  div(
+                    style = "padding: 20px;",
+                    h5(
+                      "Educación",
+                      style = "color: #245B70; font-weight: 700; margin-top: 0;"
+                    ),
+                    tags$ul(
+                      tags$li("BS Biología General, Universidad de Puerto Rico en Cayey"),
+                      tags$li("MS Bioestadística, Universidad de Puerto Rico Recinto de Ciencias Médicas"),
+                      style = "padding-left: 20px; line-height: 1.7;"
+                    ),
+                    
+                    tags$hr(style = "border-top: 1px solid #E1E8EC; margin: 15px 0;"),
+                    
+                    p(
+                      strong("Correo electrónico"),
+                      style = "color: #245B70; margin-bottom: 5px;"
+                    ),
+                    
+                    tags$a(
+                      href = "mailto:norberto.toledo@estadisticas.pr",
+                      "norberto.toledo@estadisticas.pr",
+                      style = "color: #1FA8B5; text-decoration: none; font-size: 14px;"
+                    )
+                    
+                  )
+                )
               )
-            ), 
+            ),
+            
+            fluidRow(
+              
+              # ---------------------------------------------------
+              # MARILUZ BEZARES SALINAS
+              # ---------------------------------------------------
+              
+              column(
+                width = 4,
+                
+                div(
+                  class = "panel panel-default",
+                  style = "
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid #E1E8EC;
+            box-shadow: 0 3px 12px rgba(35,65,80,0.08);
+            min-height: 290px;
+          ",
+                  
+                  div(
+                    style = "
+              background: #245B70;
+              padding: 18px;
+              color: white;
+            ",
+                    
+                    h4(
+                      "Mariluz Bezares Salinas",
+                      style = "font-weight: 700; margin: 0;"
+                    ),
+                    
+                    p(
+                      "Gerente de Proyectos Estadísticos",
+                      style = "margin: 8px 0 0; font-size: 14px;"
+                    )
+                  ),
+                  
+                  div(
+                    style = "padding: 20px;",
+                    
+                    p(
+                      strong("Preparación académica"),
+                      style = "color: #245B70;"
+                    ),
+                    
+                    tags$ul(
+                      tags$li("MS Ciencias en Demografía, Universidad de Puerto Rico"),
+                      tags$li("BA Ciencias Sociales - Geografía, Universidad de Puerto Rico"),
+                      style = "padding-left: 20px; line-height: 1.7;"
+                    ),
+                    
+                    tags$hr(style = "border-top: 1px solid #E1E8EC; margin: 15px 0;"),
+                    
+                    p(
+                      strong("Correo electrónico"),
+                      style = "color: #245B70; margin-bottom: 5px;"
+                    ),
+                    
+                    tags$a(
+                      href = "mailto:mariluz.bezares@estadisticas.pr",
+                      "mariluz.bezares@estadisticas.pr",
+                      style = "color: #1FA8B5; text-decoration: none; font-size: 14px;"
+                    )
+                    
+                  )
+                )
+              ),
+              
+              # ---------------------------------------------------
+              # DR. ORVILLE M. DISDIER FLORES
+              # ---------------------------------------------------
+              
+              column(
+                width = 4,
+                
+                div(
+                  class = "panel panel-default",
+                  style = "
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid #E1E8EC;
+            box-shadow: 0 3px 12px rgba(35,65,80,0.08);
+            min-height: 290px;
+          ",
+                  
+                  div(
+                    style = "
+              background: #245B70;
+              padding: 18px;
+              color: white;
+            ",
+                    
+                    h4(
+                      "Dr. Orville M. Disdier Flores",
+                      style = "font-weight: 700; margin: 0;"
+                    ),
+                    
+                    p(
+                      "Director Ejecutivo",
+                      style = "margin: 8px 0 0; font-size: 14px;"
+                    )
+                  ),
+                  
+                  div(
+                    style = "padding: 20px;",
+                    
+                    p(
+                      strong("Preparación académica"),
+                      style = "color: #245B70;"
+                    ),
+                    
+                    tags$ul(
+                      tags$li("Ed.D Liderazgo Educativo, Universidad del Turabo"),
+                      tags$li("MS Epidemiología, Universidad de Puerto Rico"),
+                      tags$li("BS Ciencias Naturales, Universidad de Puerto Rico"),
+                      style = "padding-left: 20px; line-height: 1.7;"
+                    ),
+                    
+                    tags$hr(style = "border-top: 1px solid #E1E8EC; margin: 15px 0;"),
+                    
+                    p(
+                      strong("Correo electrónico"),
+                      style = "color: #245B70; margin-bottom: 5px;"
+                    ),
+                    
+                    tags$a(
+                      href = "mailto:orville.disdier@estadisticas.pr",
+                      "orville.disdier@estadisticas.pr",
+                      style = "color: #1FA8B5; text-decoration: none; font-size: 14px;"
+                    )
+                    
+                  )
+                )
+              )
+            ),
+            
+            # =====================================================
+            # COLABORADORES ANTERIORES
+            # =====================================================
+            
+            div(
+              style = "
+                        margin-top: 45px;
+                        padding: 25px;
+                        padding-top: 35px;
+                        background: #F3F7F9;
+                        border-left: 5px solid #E96B35;
+                        border-radius: 10px;
+                      ",
+              
+              h3(
+                "Colaboradores adicionales",
+                style = "
+                        color: #245B70;
+                        font-size: 22px;
+                        font-weight: 700;
+                        margin-top: 0;
+                        margin-bottom: 25px;
+                      "
+                                ),
+                                
+              # Primera fila: tres colaboradores
+              fluidRow(
+                column(
+                  width = 4,
+                  p(
+                    strong("Manuel Mangual Martínez"),
+                    style = "margin: 0; padding: 12px; background: white; border-radius: 8px; text-align: center;"
+                  )
+                ),
+                column(
+                  width = 4,
+                  p(
+                    strong("Orlando Hernández"),
+                    style = "margin: 0; padding: 12px; background: white; border-radius: 8px; text-align: center;"
+                  )
+                ),
+                column(
+                  width = 4,
+                  p(
+                    strong("Frankie Rodríguez Rivera"),
+                    style = "margin: 0; padding: 12px; background: white; border-radius: 8px; text-align: center;"
+                  )
+                )
+              ),
+              
+              # Segunda fila: dos colaboradores centrados
+              fluidRow(
+                column(width = 2),
+                column(
+                  width = 4,
+                  p(
+                    strong("Félix A. Báez Santiago"),
+                    style = "margin: 0; margin-top:10px; padding: 12px; background: white; border-radius: 8px; text-align: center;"
+                  )
+                ),
+                column(
+                  width = 4,
+                  p(
+                    strong("Raúl Figueroa Rodríguez"),
+                    style = "margin: 0; margin-top:10px; padding: 12px; background: white; border-radius: 8px; text-align: center;"
+                  )
+                ),
+                column(width = 2)
+              )
+            )
           )
-          ),
-
+        ),
+        
         
         # tab de la información de contacto del Proyecto
         tabPanel(
