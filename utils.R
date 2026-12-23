@@ -457,6 +457,8 @@ cleanSheet_vEdad <- function(file, years = 2021:2026) {
       names_to = "Sexo",
       values_to = "Casos"
     ) %>%
+    filter(Sexo != "Desconocido",
+           Sexo != "Ambos sexos") %>%
     mutate(
       Edad = str_replace_all(Edad, c(
         "^< 16$" = "Menos de 16 años",
@@ -473,7 +475,7 @@ cleanSheet_vEdad <- function(file, years = 2021:2026) {
       Año = factor(Año),
       Sexo = factor(
         Sexo,
-        levels = c("Hombres", "Mujeres", "Ambos sexos", "Desconocido"),
+        levels = c("Hombres", "Mujeres"),
         ordered = TRUE
       )
     ) %>%
@@ -504,6 +506,7 @@ cleanSheet_maltPoli <- function(file, years = 2021:2025) {
       names_to = "Sexo",
       values_to = "Casos"
     ) %>%
+    filter(Sexo != "Otros") %>%
     mutate(
       Maltrato = factor(
         Maltrato,
@@ -517,8 +520,7 @@ cleanSheet_maltPoli <- function(file, years = 2021:2025) {
       Sexo = factor(
         Sexo,
         levels = c(
-          "Hombres", "Mujeres", "Mujer trans", "Hombre trans",
-          "No binario", "Desconocido"
+          "Hombres", "Mujeres"
         ),
         ordered = TRUE
       )

@@ -2002,12 +2002,16 @@ ui <-
                   p(
                     paste0(
                       "Los datos representados en esta gráfica corresponden a las ",
-                      "víctimas de violencia doméstica por edad de la víctima, ",
-                      "desde el año natural 2021 al 2026. Se reportaron otros casos: ",
-                      "Hombre trans: para el 2024 (2 víctimas), 2025 (5 víctimas) ",
-                      "y 2026 (4 víctimas); Mujer trans: para el 2024 (1 víctima) ",
-                      "y 2025 (3 víctimas); y No binario: para el 2025 (1 víctima). ",
-                      "Los datos para el 2026 son preliminares hasta el mes de septiembre."
+                      "víctimas de violencia doméstica por edad, ",
+                      "desde el año natural 2021 al 2026. La categoría «Otros» ",
+                      "agrupa las categorías minoritarias Hombre trans, Mujer trans, ",
+                      "No binario y Desconocido. Esta categoría registró 10 víctimas ",
+                      "en 2022, 7 víctimas en 2024, 22 víctimas en 2025 y 21 víctimas en 2026. ",
+                      "Estos valores no se presentan gráficamente, ya que la diferencia en ",
+                      "la cantidad de casos entre las categorías Hombres y Mujeres es considerable, ",
+                      "lo que dificultaría la visualización e interpretación de los valores de ",
+                      "las categorías de minoría. Los datos para el 2026 son preliminares ",
+                      "hasta el mes de septiembre."
                     )
                   )
                 ),
@@ -2146,11 +2150,15 @@ ui <-
                   p(
                     paste0(
                       "Los datos representados en esta gráfica corresponden a las ",
-                      "víctimas de maltrato por sexo de la víctima desde el año ",
-                      "natural 2021 al 2025. Los datos de los incidentes en mujeres ",
-                      "trans, hombres trans, no binario y desconocido se visualizan ",
-                      "independientemente de las categorías hombres y mujeres, debido ",
-                      "a la gran diferencia en el número de casos entre las categorías."
+                      "víctimas de maltrato por sexo desde el año ",
+                      "natural 2021 al 2025. La categoría «Otros» agrupa los casos ",
+                      "correspondientes a Mujer Trans, Hombre Trans, No Binario y ",
+                      "Desconocido. Esta categoría registró 14 casos en 2024 y ",
+                      "38 casos en 2025. Estos valores no se presentan gráficamente, ",
+                      "ya que la diferencia en la cantidad de casos entre las ",
+                      "categorías Hombres y Mujeres es considerable, lo que dificultaría ",
+                      "la visualización e interpretación de los valores de las categorías ",
+                      "de minoría"
                     )
                   )
                 ),
