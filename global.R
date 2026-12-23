@@ -179,9 +179,13 @@ dfDeli <- cleanSheet_dfDeli(
 # Crear un dataframe con las coordenadas de las fiscalías policiacas y combinar 
 # los datos de delitos con los datos geográficos de los distritos fiscales
 #### mapaDeli ####
+dfDeli_mapa <- cleanSheet_dfDeli_mapa(
+  file_path = paste0(djus, "djDelitos.xlsx")
+)
+
 maps <- cleanMap_dfDeli(
   shp_distritos = paste0(maps_fol, "/distritos_fiscales.shp"),
-  dfDeli = dfDeli,
+  dfDeli = dfDeli_mapa,
   shp_municipios = paste0(maps_fol, "/municipios.shp")
 )
 
